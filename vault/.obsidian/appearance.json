@@ -1,0 +1,9 @@
+{
+  "accentColor": "#441eae",
+  "baseFontSize": 16,
+  "interfaceFontFamily": "",
+  "textFontFamily": "",
+  "monospaceFontFamily": "JetBrains Mono, Cascadia Code, monospace",
+  "showRibbon": true,
+  "theme": "obsidian"
+}
