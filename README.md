@@ -1,2 +1,38 @@
-# agentplace
-Repositório destinado ao projeto AgentPlace do programa Sebrae Supernova, na qual contém os materiais, documentações e MVP do projeto. A ideia consiste em uma empresa agêntica que analisa a sua operação e destina agentes específicos para cada processo da sua empresa, reduzindo gargalos operacionais, custos manuais e bloqueios que surgem diariamente
+# AgentPlace
+
+Marketplace B2B de agentes de IA — programa **Sebrae Supernova**.
+
+> Your AI Agents, All in One Place.
+
+A plataforma conecta necessidades operacionais de empresas a agentes especializados de fornecedores externos. O diferencial é o **AgentPlace Pulse**: diagnóstico operacional (trial ≤ 7 dias), experimentação supervisionada, relatório com ROI, intermediação no marketplace, monitoring mensal e recalibragem contínua (AIOps operacional).
+
+## Estrutura
+
+```text
+agentplace/
+├── vault/           # Obsidian vault — memória de produto e agentes
+├── docs/            # Documentação estável
+├── changelogs/      # Keep a Changelog
+├── scope/           # Escopo bruto
+├── deliverables/    # Entregáveis Supernova
+├── transcriptions/  # MDs brutos de reuniões → memória em vault/09-Meetings/
+├── .cursor/         # Rules, skills, agents (Cursor)
+├── .agents/         # Espelho de agents/skills
+└── AGENTS.md        # Guia para agentes de IA
+```
+
+## Começar
+
+1. Abra `vault/` no **Obsidian** (Open folder as vault)
+2. Leia `vault/00-Home/Home.md` e `AGENTS.md`
+3. Consulte ADRs em `vault/05-ADRs/` ou `docs/adrs/`
+
+## Agentes de desenvolvimento
+
+Frontend · Backend · Infra · Docs · ADR Steward · Product · Memory Curator  
+
+Detalhes: [`AGENTS.md`](AGENTS.md) · `.cursor/agents/` · `.agents/agents/`
+
+## Licença / programa
+
+Projeto no contexto Sebrae Supernova. Escopo inicial em `scope/Ideia do AgentPlace.docx`.
