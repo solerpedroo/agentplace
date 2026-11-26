@@ -1,0 +1,13 @@
+{
+  "alwaysUpdateLinks": true,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "04-Agents-Memory/sessions",
+  "attachmentFolderPath": "_meta/attachments",
+  "showFrontmatter": true,
+  "useMarkdownLinks": false,
+  "strictLineBreaks": false,
+  "readableLineLength": true,
+  "defaultViewMode": "source",
+  "promptDelete": true,
+  "showUnsupportedFiles": false
+}
