@@ -28,7 +28,8 @@ learnings / ADRs / product notes
 
 ## Naming
 
-`YYYY-MM-DD-<slug>.md` — mesmo slug do arquivo em `transcriptions/` quando possível.
+`YYYY-MM-DD-<slug>.md` — ou o **mesmo basename** do arquivo em `transcriptions/` (videoaulas Supernova).
 
 Template: [[TPL Meeting Memory]]  
-MOC: [[MOC Meetings]]
+MOC: [[MOC Meetings]]  
+Índice curricular: [[2026-11-26-supernova-curriculum-index]]
