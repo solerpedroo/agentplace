@@ -1,3 +1,13 @@
+---
+tags: [transcription, meeting, supernova, videoaula]
+date: 2026-11-26
+title: "M0.2 — Conceitos de Startup"
+participants: []
+source: "youtube / Sebrae Supernova"
+status: processed
+vault_note: "vault/09-Meetings/modulo-0-videoaula-2-conceitos-de-startup.md"
+---
+
 # Módulo 0 | Videoaula 2: Conceitos de Startup!
 
 Channel: Ideias de Futuro
