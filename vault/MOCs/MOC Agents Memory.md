@@ -1,0 +1,36 @@
+---
+tags: [moc, memory, agents]
+created: 2026-11-25
+status: active
+---
+
+# MOC Agents Memory
+
+## Protocolo
+
+- [[Vault Protocol]]
+- [[AGENTS Index]]
+
+## Personas de desenvolvimento
+
+- [[Persona Frontend Engineer]]
+- [[Persona Backend Engineer]]
+- [[Persona Infra Engineer]]
+- [[Persona Docs Architect]]
+- [[Persona ADR Steward]]
+- [[Persona Product Strategist]]
+- [[Persona Memory Curator]]
+
+## Coleções
+
+- Sessions → `04-Agents-Memory/sessions/`
+- Learnings → `04-Agents-Memory/learnings/`
+- Handoffs → `04-Agents-Memory/handoffs/`
+- Meetings → [[MOC Meetings]] (`transcriptions/` → `09-Meetings/`)
+
+## Templates
+
+- [[TPL Session Memory]]
+- [[TPL Learning]]
+- [[TPL Handoff]]
+- [[TPL Meeting Memory]] · [[TPL Transcription]]
