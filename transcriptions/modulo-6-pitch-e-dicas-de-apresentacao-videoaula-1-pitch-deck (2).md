@@ -1,3 +1,13 @@
+---
+tags: [transcription, meeting, supernova, videoaula]
+date: 2026-11-26
+title: "M6.1 — Pitch Deck (duplicata do canônico)"
+participants: []
+source: "youtube / Sebrae Supernova"
+status: processed
+vault_note: "vault/09-Meetings/modulo-6-pitch-e-dicas-de-apresentacao-videoaula-1-pitch-deck (2).md"
+---
+
 # Módulo 6:  Pitch e Dicas de Apresentação | Videoaula 1: Pitch Deck
 
 Channel: Ideias de Futuro
