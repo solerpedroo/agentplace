@@ -14,14 +14,15 @@ Plataforma B2B de marketplace de agentes de IA (Sebrae Supernova). Diferencial: 
 3. Respeitar bounded contexts (`vault/02-Architecture/Bounded Contexts.md`)
 4. Não inventar escopo fora de `Product Vision` sem flag explícita
 
-## Memória
+## Memória (Work Sync — obrigatório)
 
+- **Tudo que for feito no projeto atualiza o vault** (`vault/00-Home/Work Sync.md`)
 - Sessões relevantes → `vault/04-Agents-Memory/sessions/`
 - Aprendizados duráveis → `learnings/`
-- Reuniões: bruto em `transcriptions/` → **TRANSCRIPTION_GATE** (`meeting-transcriptions`) → `vault/09-Meetings/`
-- Se hook/contexto sinalizar `TRANSCRIPTION_GATE` ou houver MD `raw` em `transcriptions/`, processar **antes** de outras tarefas
-- Decisões de arquitetura → ADR (skill `write-adr`)
-- Mudança externa → `changelogs/` + vault changelog
+- Reuniões: bruto em `transcriptions/` → **TRANSCRIPTION_GATE** → `vault/09-Meetings/`
+- Se `TRANSCRIPTION_GATE` / MD `raw` → processar **antes** de outras tarefas
+- Decisões → ADR; impacto externo → changelog; automação nova → `Automations.md` + `AGENTS.md` se contrato mudar
+- Espelhar skills/agents em `.agents/` quando alterar `.cursor/`
 - Nunca gravar segredos, tokens ou PII de clientes no vault
 
 ## Qualidade
@@ -29,3 +30,4 @@ Plataforma B2B de marketplace de agentes de IA (Sebrae Supernova). Diferencial: 
 - Preferir mudanças pequenas e alinhadas ao domínio
 - Português OK em docs/vault; código e IDs em inglês
 - Delegar a agentes especializados (frontend/backend/infra/docs/adr/product/memory) quando o pedido for claramente de uma área
+- DoD: trabalho + vault sync (+ MOC/changelog/automations conforme matriz)
