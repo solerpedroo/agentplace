@@ -1,3 +1,13 @@
+---
+tags: [transcription, meeting, supernova, videoaula]
+date: 2026-11-26
+title: "M3.3 — Prototipação com IA"
+participants: []
+source: "youtube / Sebrae Supernova"
+status: processed
+vault_note: "vault/09-Meetings/modulo-3-mvp-videoaula-3-prototipacao-com-ia.md"
+---
+
 # Módulo 3 | MVP: Videoaula 3: Prototipação com IA.
 
 Channel: Ideias de Futuro
