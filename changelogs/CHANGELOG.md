@@ -9,6 +9,7 @@ e este projeto adere a [Semantic Versioning](https://semver.org/lang/pt-BR/) qua
 
 ### Added
 
+- Memória processada das videoaulas Sebrae Supernova (módulos 0–6) em `vault/09-Meetings/` via TRANSCRIPTION_GATE, com índice curricular e implicações para o AgentPlace
 - Vault Obsidian (`vault/`) com MOCs, domínio Pulse/Marketplace, templates e protocolo de memória de agentes
 - `.cursor/rules`, `.cursor/skills` e `.cursor/agents` para desenvolvimento assistido
 - `.agents/` com espelho de agentes/skills e link para o vault
