@@ -1,3 +1,13 @@
+---
+tags: [transcription, meeting, supernova, videoaula]
+date: 2026-11-26
+title: "M3.1 — Prototipação e MVP"
+participants: []
+source: "youtube / Sebrae Supernova"
+status: processed
+vault_note: "vault/09-Meetings/modulo-3-mvp-videoaula-1-prototipacao-e-mvp.md"
+---
+
 # Módulo 3 | MVP: Videoaula 1: Prototipação e MVP.
 
 Channel: Ideias de Futuro
