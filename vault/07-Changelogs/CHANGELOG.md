@@ -19,5 +19,6 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/). Versionament
 - `AGENTS.md`, `docs/` base e `changelogs/`
 - Pipeline reuniões: `transcriptions/` → `09-Meetings/` + skill `meeting-transcriptions`
 - TRANSCRIPTION_GATE com hooks Cursor + scan documentado em `AGENTS.md`
+- Work Sync obrigatório + Automations + Collaborator Onboarding no vault
 
 Fonte versionada espelhada: `../../changelogs/CHANGELOG.md`
