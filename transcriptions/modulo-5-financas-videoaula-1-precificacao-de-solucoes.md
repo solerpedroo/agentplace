@@ -1,3 +1,13 @@
+---
+tags: [transcription, meeting, supernova, videoaula]
+date: 2026-11-26
+title: "M5.1 — Precificação de Soluções"
+participants: []
+source: "youtube / Sebrae Supernova"
+status: processed
+vault_note: "vault/09-Meetings/modulo-5-financas-videoaula-1-precificacao-de-solucoes.md"
+---
+
 # Módulo 5 | Finanças: Videoaula 1: Precificação de soluções!
 
 Channel: Ideias de Futuro
