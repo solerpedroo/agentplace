@@ -1,3 +1,13 @@
+---
+tags: [transcription, meeting, supernova, videoaula]
+date: 2026-11-26
+title: "M2.3 — Negócios de Impacto"
+participants: []
+source: "youtube / Sebrae Supernova"
+status: processed
+vault_note: "vault/09-Meetings/modulo-2-bmc-videoaula-3-negocios-de-impacto.md"
+---
+
 # Módulo 2 | BMC: Videoaula 3: Négocios de Impacto.
 
 Channel: Ideias de Futuro
