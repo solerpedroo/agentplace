@@ -1,3 +1,13 @@
+---
+tags: [transcription, meeting, supernova, videoaula]
+date: 2026-11-26
+title: "M2.5 — DeepTech"
+participants: []
+source: "youtube / Sebrae Supernova"
+status: processed
+vault_note: "vault/09-Meetings/modulo-2-bmc-videoaula-5-deeptech.md"
+---
+
 # Módulo 2 | BMC: Videoaula 5: DeepTech.
 
 Channel: Ideias de Futuro
