@@ -24,8 +24,9 @@ agentplace/
 ## Começar
 
 1. Abra `vault/` no **Obsidian** (Open folder as vault)
-2. Leia `vault/00-Home/Home.md` e `AGENTS.md`
-3. Consulte ADRs em `vault/05-ADRs/` ou `docs/adrs/`
+2. Leia `AGENTS.md` + `vault/00-Home/Collaborator Onboarding.md`
+3. Lembrete: **tudo que for feito no projeto atualiza o vault** (`Work Sync`)
+4. Consulte ADRs em `vault/05-ADRs/` ou `docs/adrs/` e automações em `vault/00-Home/Automations.md`
 
 ## Agentes de desenvolvimento
 
