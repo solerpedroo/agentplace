@@ -1,0 +1,16 @@
+---
+description: Protocolo do vault Obsidian e memória de agentes
+globs: vault/**/*.md
+alwaysApply: false
+---
+
+# Vault Memory
+
+- Frontmatter: `tags`, `created`/`date`, `status`
+- Wikilinks entre conceitos relacionados
+- Uma ideia principal por nota
+- Sessions: `YYYY-MM-DD-<agent>-<topic>.md`
+- Meetings: bruto `transcriptions/` · memória `09-Meetings/` · `YYYY-MM-DD-slug.md`
+- ADRs: `ADR-NNNN-slug.md`
+- Seguir `vault/00-Home/Vault Protocol.md`
+- Usar templates em `vault/Templates/`
