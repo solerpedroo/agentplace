@@ -1,3 +1,13 @@
+---
+tags: [transcription, meeting, supernova, videoaula]
+date: 2026-11-26
+title: "M1.2 — Público-alvo"
+participants: []
+source: "youtube / Sebrae Supernova"
+status: processed
+vault_note: "vault/09-Meetings/modulo-1-ideacao-e-validacao-videoaula-2-publico-alvo.md"
+---
+
 # Módulo 1 | Ideação e Validação: Videoaula 2: Público-Alvo
 
 Channel: Ideias de Futuro
