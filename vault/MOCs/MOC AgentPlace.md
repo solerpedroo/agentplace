@@ -30,3 +30,6 @@ Hub de Mapas de Conteúdo.
 - [[MOC Meetings]]
 - [[MOC Changelogs]]
 - [[Vault Protocol]]
+- [[Work Sync]]
+- [[Automations]]
+- [[Collaborator Onboarding]]
