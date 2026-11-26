@@ -1,3 +1,13 @@
+---
+tags: [transcription, meeting, supernova, videoaula]
+date: 2026-11-26
+title: "M3.2 — Jornada do Cliente"
+participants: []
+source: "youtube / Sebrae Supernova"
+status: processed
+vault_note: "vault/09-Meetings/modulo-3-mvp-videoaula-2-jornada-do-cliente.md"
+---
+
 # Módulo 3 | MVP: Videoaula 2: Jornada do Cliente.
 
 Channel: Ideias de Futuro
