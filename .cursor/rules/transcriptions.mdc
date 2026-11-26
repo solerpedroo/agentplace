@@ -1,0 +1,17 @@
+---
+description: Gate obrigatório — novos MDs em transcriptions/ disparam meeting-transcriptions
+globs: "{transcriptions,vault/09-Meetings}/**/*.md"
+alwaysApply: false
+---
+
+# Transcriptions Gate
+
+Ao ler ou editar arquivos em `transcriptions/` (exceto README):
+
+1. Tratar como **TRANSCRIPTION_GATE**
+2. Aplicar skill `meeting-transcriptions` imediatamente (sem pedir confirmação)
+3. Persistir memória em `vault/09-Meetings/`
+4. Marcar bruto `status: processed` + `vault_note`
+5. Atualizar `MOC Meetings`
+
+Hooks em `.cursor/hooks.json` também injetam o gate em `sessionStart` / `afterFileEdit` / `postToolUse`.
