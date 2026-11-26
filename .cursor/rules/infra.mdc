@@ -1,0 +1,13 @@
+---
+description: Convenções de infra, deploy e secrets
+globs: "**/{Dockerfile*,docker-compose*,*.tf,*.yml,*.yaml,vercel.json,.env*}"
+alwaysApply: false
+---
+
+# Infra
+
+- Ambientes: local / preview / staging / production
+- Secrets nunca no git nem no vault
+- Isolar sandbox de trials
+- Runbooks em `docs/runbooks/`
+- Ver `vault/06-Engineering/infra/Infra Conventions.md` e Security Baseline
