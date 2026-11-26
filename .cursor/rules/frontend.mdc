@@ -1,0 +1,13 @@
+---
+description: Convenções de frontend AgentPlace
+globs: "**/*.{tsx,ts,jsx,js,css,scss}"
+alwaysApply: false
+---
+
+# Frontend
+
+- Jornadas 1ª classe: Pulse Discovery, Marketplace, Trial, Hire, Monitoring
+- A11y (WCAG 2.1 AA como meta); estados loading/empty/error
+- Evitar visual genérico “AI purple”; tokens via CSS variables
+- Sem cards decorativos em heroes de marketing
+- Consultar `vault/06-Engineering/frontend/Frontend Conventions.md`
