@@ -23,6 +23,9 @@ Vault canônico de memória do produto, arquitetura, decisões e sessões de age
 | Engenharia | [[MOC Engineering]] |
 | Reuniões | [[MOC Meetings]] |
 | Changelogs | [[MOC Changelogs]] |
+| Work Sync (obrigatório) | [[Work Sync]] |
+| Automações | [[Automations]] |
+| Onboarding do time | [[Collaborator Onboarding]] |
 
 ## Norte do produto
 
@@ -55,11 +58,13 @@ flowchart LR
 
 ## Protocolo de memória
 
-1. Toda sessão relevante de agente gera nota em `04-Agents-Memory/sessions/`
-2. Aprendizados duráveis vão para `04-Agents-Memory/learnings/`
-3. Decisões arquiteturais viram ADR em `05-ADRs/`
-4. Mudanças de produto/engenharia entram no changelog
-5. Reuniões: MD bruto em `transcriptions/` + memória processada em `09-Meetings/`
-6. Links `[[wikilinks]]` são obrigatórios entre conceitos relacionados
+1. **Tudo que for feito no projeto atualiza o vault** ([[Work Sync]])
+2. Toda sessão relevante gera nota em `04-Agents-Memory/sessions/`
+3. Aprendizados duráveis vão para `04-Agents-Memory/learnings/`
+4. Decisões arquiteturais viram ADR em `05-ADRs/`
+5. Mudanças de produto/engenharia entram no changelog
+6. Reuniões: MD bruto em `transcriptions/` + memória processada em `09-Meetings/`
+7. Automações novas/alteradas → [[Automations]] (+ `AGENTS.md` se contrato mudar)
+8. Links `[[wikilinks]]` são obrigatórios entre conceitos relacionados
 
-Ver: [[Vault Protocol]] · [[AGENTS Index]]
+Ver: [[Vault Protocol]] · [[AGENTS Index]] · [[Collaborator Onboarding]]
