@@ -1,0 +1,13 @@
+---
+description: Convenções de backend e domínio AgentPlace
+globs: "**/*.{ts,js,py,go,rs}"
+alwaysApply: false
+---
+
+# Backend
+
+- Respeitar bounded contexts; não vazar modelo entre Pulse/Marketplace/Billing
+- AuthZ por tenant; least privilege em dados operacionais
+- Idempotência em billing/webhooks; logs sem PII
+- Contratos em `docs/api/`; decisões → ADR
+- Ver `vault/06-Engineering/backend/Backend Conventions.md`
