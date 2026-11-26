@@ -7,19 +7,22 @@ description: Gerencia memória no vault Obsidian do AgentPlace — sessions, lea
 
 ## Quando usar
 
-- Fechar uma sessão de trabalho não trivial
+- **Sempre** após trabalho não trivial (Work Sync — ver `vault/00-Home/Work Sync.md`)
+- Fechar uma sessão de trabalho
 - Registrar aprendizado durável
-- Passar contexto entre agentes (handoff)
+- Passar contexto entre agentes/pessoas (handoff)
 - Reorganizar/higienizar o vault
+- Documentar automação nova em `vault/00-Home/Automations.md`
 - (Reuniões) Preferir skill `meeting-transcriptions` se a fonte for `transcriptions/`
 
 ## Protocolo
 
-1. Ler `vault/00-Home/Vault Protocol.md`
-2. Escolher tipo: session | learning | handoff | meeting
-3. Copiar template de `vault/Templates/`
-4. Salvar no path correto
+1. Ler `Vault Protocol` + `Work Sync`
+2. Escolher tipo: session | learning | handoff | meeting | domain/product update | automations
+3. Preferir **atualizar nota canônica** existente; senão criar session
+4. Copiar template de `vault/Templates/` quando criar
 5. Linkar MOCs, ADRs e artefatos
+6. Se mudou hook/skill/agent → atualizar `Automations.md` e espelho `.agents/`
 
 ## Paths
 
