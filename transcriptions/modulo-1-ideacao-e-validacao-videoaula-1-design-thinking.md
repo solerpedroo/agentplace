@@ -1,3 +1,13 @@
+---
+tags: [transcription, meeting, supernova, videoaula]
+date: 2026-11-26
+title: "M1.1 — Design Thinking"
+participants: []
+source: "youtube / Sebrae Supernova"
+status: processed
+vault_note: "vault/09-Meetings/modulo-1-ideacao-e-validacao-videoaula-1-design-thinking.md"
+---
+
 # Módulo 1 | Ideação e Validação: Videoaula 1: Design Thinking
 
 Channel: Ideias de Futuro
