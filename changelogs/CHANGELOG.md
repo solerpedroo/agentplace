@@ -1,0 +1,18 @@
+# Changelog
+
+Todas as mudanças notáveis deste projeto estão documentadas aqui.
+
+O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
+e este projeto adere a [Semantic Versioning](https://semver.org/lang/pt-BR/) quando houver releases.
+
+## [Unreleased]
+
+### Added
+
+- Vault Obsidian (`vault/`) com MOCs, domínio Pulse/Marketplace, templates e protocolo de memória de agentes
+- `.cursor/rules`, `.cursor/skills` e `.cursor/agents` para desenvolvimento assistido
+- `.agents/` com espelho de agentes/skills e link para o vault
+- ADRs 0001–0003 (ADRs, vault memory, bounded contexts)
+- `AGENTS.md`, estrutura base de `docs/` e este changelog
+- Pipeline de reuniões: `transcriptions/` (bruto) → `vault/09-Meetings/` (memória), skill `meeting-transcriptions`, MOC Meetings e templates
+- **TRANSCRIPTION_GATE**: skill gate + hooks (`sessionStart` / `afterFileEdit` / `postToolUse`) + scan `.cursor/hooks/transcription-gate-scan.py`; documentado em `AGENTS.md`
