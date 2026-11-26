@@ -1,3 +1,13 @@
+---
+tags: [transcription, meeting, supernova, videoaula]
+date: 2026-11-26
+title: "M2.2 — Análise de Concorrência"
+participants: []
+source: "youtube / Sebrae Supernova"
+status: processed
+vault_note: "vault/09-Meetings/modulo-2-bmc-videoaula-2-analise-de-concorrencia.md"
+---
+
 # Módulo 2 | BMC: Videoaula 2: Análise de Concorrência
 
 Channel: Ideias de Futuro
