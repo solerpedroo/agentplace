@@ -16,3 +16,4 @@ e este projeto adere a [Semantic Versioning](https://semver.org/lang/pt-BR/) qua
 - `AGENTS.md`, estrutura base de `docs/` e este changelog
 - Pipeline de reuniões: `transcriptions/` (bruto) → `vault/09-Meetings/` (memória), skill `meeting-transcriptions`, MOC Meetings e templates
 - **TRANSCRIPTION_GATE**: skill gate + hooks (`sessionStart` / `afterFileEdit` / `postToolUse`) + scan `.cursor/hooks/transcription-gate-scan.py`; documentado em `AGENTS.md`
+- **Work Sync obrigatório**: tudo que for feito no projeto atualiza o vault; onboarding colaborativo e catálogo de [[Automations]] (`AGENTS.md` + `vault/00-Home/`)
