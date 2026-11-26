@@ -17,8 +17,9 @@ description: Arquitetura de documentação AgentPlace — sync docs↔vault, run
 
 ## Workflow
 
-1. Determinar canônico
-2. Escrever/atualizar
+1. Determinar canônico (`docs/` vs `vault/` — ver Work Sync)
+2. Escrever/atualizar **sempre** o vault para contexto do time
 3. Linkar do vault (MOC) se for conceito de produto/arquitetura
 4. Evitar duplicação longa; preferir link
-5. Manter `AGENTS.md` e `vault/00-Home/AGENTS Index.md` alinhados
+5. Manter alinhados: `AGENTS.md`, `AGENTS Index`, `Automations`, `Collaborator Onboarding`
+6. Se mudou automação: atualizar `vault/00-Home/Automations.md` + espelho `.agents/`
