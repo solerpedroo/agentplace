@@ -1,3 +1,13 @@
+---
+tags: [transcription, meeting, supernova, videoaula]
+date: 2026-11-26
+title: "M4.1 — Marketing e Funil de Vendas"
+participants: []
+source: "youtube / Sebrae Supernova"
+status: processed
+vault_note: "vault/09-Meetings/modulo-4-marketing-e-vendas-videoaula-1-estrategia-de-marketing-e-funil-de-vendas.md"
+---
+
 # Módulo 4 | Marketing e Vendas: Videoaula 1: Estratégia de Marketing e Funil de Vendas
 
 Channel: Ideias de Futuro
