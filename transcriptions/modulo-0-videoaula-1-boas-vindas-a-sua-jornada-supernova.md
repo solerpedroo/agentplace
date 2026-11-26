@@ -1,3 +1,13 @@
+---
+tags: [transcription, meeting, supernova, videoaula]
+date: 2026-11-26
+title: "M0.1 — Boas-vindas à Jornada Supernova"
+participants: []
+source: "youtube / Sebrae Supernova"
+status: processed
+vault_note: "vault/09-Meetings/modulo-0-videoaula-1-boas-vindas-a-sua-jornada-supernova.md"
+---
+
 # Módulo 0 | Videoaula 1: Boas-vindas à sua Jornada Supernova!
 
 Channel: Ideias de Futuro
