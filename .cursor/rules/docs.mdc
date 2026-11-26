@@ -1,0 +1,13 @@
+---
+description: Documentação, changelogs e sync docs↔vault
+globs: "{docs,changelogs,vault}/**/*.md"
+alwaysApply: false
+---
+
+# Docs
+
+- `docs/` = artefatos estáveis/publicáveis
+- `vault/` = conhecimento vivo + memória de agentes
+- Changelogs: Keep a Changelog em `changelogs/` (+ índice no vault)
+- Não duplicar sem apontar canônico
+- Agente: `docs-architect`
