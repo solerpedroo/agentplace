@@ -13,13 +13,15 @@ Mapa dos agentes especializados do repositório.
 | `frontend-engineer` | UI, design system, UX do marketplace e Pulse | `.cursor/agents/frontend-engineer.md` |
 | `backend-engineer` | APIs, domínio, billing, orquestração | `.cursor/agents/backend-engineer.md` |
 | `infra-engineer` | Deploy, env, observabilidade, segurança de runtime | `.cursor/agents/infra-engineer.md` |
-| `docs-architect` | Docs, vault, runbooks, sync docs↔vault | `.cursor/agents/docs-architect.md` |
+| `docs-architect` | Docs, Work Sync, Automations, onboarding, runbooks | `.cursor/agents/docs-architect.md` |
 | `adr-steward` | Criar/revisar/superseder ADRs | `.cursor/agents/adr-steward.md` |
 | `product-strategist` | Escopo, LTV, Pulse, monetização | `.cursor/agents/product-strategist.md` |
-| `memory-curator` | Sessões, learnings, handoffs, transcriptions→meetings | `.cursor/agents/memory-curator.md` |
+| `memory-curator` | Work Sync, TRANSCRIPTION_GATE, sessions/learnings/handoffs | `.cursor/agents/memory-curator.md` |
 
-Espelho em `.agents/agents/`. Skills de suporte em `.cursor/skills/`.
+Espelho em `.agents/agents/`. Skills em `.cursor/skills/`.
 
-**Reuniões (TRANSCRIPTION_GATE):** bruto em `transcriptions/` → skill `meeting-transcriptions` → [[MOC Meetings]]. Hooks em `.cursor/hooks.json`. Ver `AGENTS.md`.
+**Work Sync:** tudo que for feito atualiza o vault — [[Work Sync]].  
+**Automações:** [[Automations]] · **Onboarding:** [[Collaborator Onboarding]].  
+**Reuniões (TRANSCRIPTION_GATE):** `transcriptions/` → `meeting-transcriptions` → [[MOC Meetings]].
 
-Antes de qualquer trabalho não trivial: ler [[Home]] + MOC da área + ADRs `accepted` (+ meetings recentes se aplicável).
+Antes de trabalho não trivial: [[Home]] + MOC + ADRs `accepted` (+ meetings). Ao terminar: sync no vault.
