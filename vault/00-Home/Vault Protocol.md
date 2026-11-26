@@ -10,12 +10,14 @@ Regras para humanos e agentes que leem/escrevem neste vault.
 
 ## Princípios
 
-1. **Uma verdade por conceito** — evitar notas duplicadas; preferir atualizar e linkar.
-2. **Frontmatter sempre** — `tags`, `created`, `status` (`draft` | `active` | `deprecated`).
-3. **Wikilinks** — relacionar domínio ↔ decisão ↔ código/docs.
-4. **Atomicidade** — uma ideia principal por nota.
-5. **Progressive disclosure** — resumo no topo; detalhes abaixo.
-6. **Sem segredos** — nunca credenciais, tokens, PII de clientes reais.
+1. **Work Sync** — tudo que for feito no projeto deve atualizar o vault ([[Work Sync]]); chat não é memória do time.
+2. **Uma verdade por conceito** — evitar notas duplicadas; preferir atualizar e linkar.
+3. **Frontmatter sempre** — `tags`, `created`, `status` (`draft` | `active` | `deprecated`).
+4. **Wikilinks** — relacionar domínio ↔ decisão ↔ código/docs.
+5. **Atomicidade** — uma ideia principal por nota.
+6. **Progressive disclosure** — resumo no topo; detalhes abaixo.
+7. **Sem segredos** — nunca credenciais, tokens, PII de clientes reais.
+8. **Automações documentadas** — hooks/skills/agents novos ou alterados → [[Automations]].
 
 ## Onde escrever
 
@@ -31,6 +33,7 @@ Regras para humanos e agentes que leem/escrevem neste vault.
 | Benchmarks, hipóteses | `08-Research/` |
 | Atas / reuniões **processadas** (memória) | `09-Meetings/` |
 | Entregáveis Supernova | `10-Deliverables/` |
+| Automações, onboarding, sync | `00-Home/` ([[Automations]], [[Collaborator Onboarding]], [[Work Sync]]) |
 
 ## Reuniões e transcriptions
 
@@ -50,11 +53,12 @@ Antes de trabalho que dependa de alinhamento recente: ler `[[MOC Meetings]]` e a
 ```
 1. Ler MOC relevante + ADRs ativos (+ meetings recentes se houver)
 2. Executar trabalho
-3. Criar Session Memory (template)
+3. Atualizar vault (Work Sync) — nota canônica e/ou Session Memory
 4. Promover learning se for durável
 5. Se mudou arquitetura → ADR
 6. Se mudou comportamento externo → Changelog
 7. Se houve reunião nova → processar transcription → 09-Meetings
+8. Se mudou automação → Automations.md (+ AGENTS.md / espelho .agents)
 ```
 
 ## Convenções de nome
