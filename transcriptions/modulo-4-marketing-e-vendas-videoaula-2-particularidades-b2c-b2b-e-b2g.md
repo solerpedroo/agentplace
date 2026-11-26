@@ -1,3 +1,13 @@
+---
+tags: [transcription, meeting, supernova, videoaula]
+date: 2026-11-26
+title: "M4.2 — Particularidades B2C, B2B e B2G"
+participants: []
+source: "youtube / Sebrae Supernova"
+status: processed
+vault_note: "vault/09-Meetings/modulo-4-marketing-e-vendas-videoaula-2-particularidades-b2c-b2b-e-b2g.md"
+---
+
 # Módulo 4 | Marketing e Vendas: Videoaula 2: Particularidades B2C, B2B, e B2G.
 
 Channel: Ideias de Futuro
