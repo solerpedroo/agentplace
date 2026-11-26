@@ -1,0 +1,31 @@
+---
+description: Normas centrais do AgentPlace (produto, vault, agentes)
+alwaysApply: true
+---
+
+# AgentPlace Core
+
+Plataforma B2B de marketplace de agentes de IA (Sebrae Supernova). Diferencial: **Pulse** (diagnóstico → trial → ROI → monitoring → recalibragem).
+
+## Antes de implementar
+
+1. Ler `vault/00-Home/Home.md` e o MOC da área
+2. Consultar ADRs `accepted` em `vault/05-ADRs/`
+3. Respeitar bounded contexts (`vault/02-Architecture/Bounded Contexts.md`)
+4. Não inventar escopo fora de `Product Vision` sem flag explícita
+
+## Memória
+
+- Sessões relevantes → `vault/04-Agents-Memory/sessions/`
+- Aprendizados duráveis → `learnings/`
+- Reuniões: bruto em `transcriptions/` → **TRANSCRIPTION_GATE** (`meeting-transcriptions`) → `vault/09-Meetings/`
+- Se hook/contexto sinalizar `TRANSCRIPTION_GATE` ou houver MD `raw` em `transcriptions/`, processar **antes** de outras tarefas
+- Decisões de arquitetura → ADR (skill `write-adr`)
+- Mudança externa → `changelogs/` + vault changelog
+- Nunca gravar segredos, tokens ou PII de clientes no vault
+
+## Qualidade
+
+- Preferir mudanças pequenas e alinhadas ao domínio
+- Português OK em docs/vault; código e IDs em inglês
+- Delegar a agentes especializados (frontend/backend/infra/docs/adr/product/memory) quando o pedido for claramente de uma área
