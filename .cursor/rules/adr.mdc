@@ -1,0 +1,14 @@
+---
+description: Regras para Architecture Decision Records
+globs: "**/ADR-*.md"
+alwaysApply: false
+---
+
+# ADR
+
+- Numeração sequencial `ADR-NNNN`
+- Status: proposed | accepted | deprecated | superseded
+- Espelhar em `vault/05-ADRs/` e `docs/adrs/`
+- Atualizar `vault/MOCs/MOC ADRs.md`
+- Template: `vault/Templates/TPL ADR.md`
+- Usar skill `write-adr` / agente `adr-steward`
