@@ -1,3 +1,13 @@
+---
+tags: [transcription, meeting, supernova, videoaula]
+date: 2026-11-26
+title: "M2.1 — Business Model Canvas"
+participants: []
+source: "youtube / Sebrae Supernova"
+status: processed
+vault_note: "vault/09-Meetings/modulo-2-bmc-videoaula-1-bussines-model-canvas.md"
+---
+
 # Módulo 2 | BMC: Videoaula 1: Bussines Model Canvas.
 
 Channel: Ideias de Futuro
