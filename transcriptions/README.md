@@ -1,25 +1,31 @@
 # Transcriptions
 
-Fonte **bruta** das reuniões do AgentPlace (Sebrae Supernova).
+Fonte **bruta** das reuniões e aulas do AgentPlace (Sebrae Supernova).
+
+## Estrutura
+
+| Pasta | Conteúdo |
+|-------|----------|
+| `transcriptions/videoaulas/` | Videoaulas assíncronas (módulos 0–6) |
+| `transcriptions/aulasAovivo/` | Aulas ao vivo / kickoff |
+| `transcriptions/README.md` | Este arquivo |
 
 ## Papel
 
 | Camada | Path | Conteúdo |
 |--------|------|----------|
-| Bruto | `transcriptions/` (aqui) | Markdown integral da reunião / transcript |
-| Memória | `vault/09-Meetings/` | Nota processada: resumo, decisões, ações, links |
+| Bruto | `transcriptions/**/*.md` | Transcript integral |
+| Memória | `vault/09-Meetings/` | Resumo, decisões, actions, links |
 
 Agentes **não** devem tratar o transcript bruto como única memória. Sempre promover contexto acionável para o vault.
 
 ## Convenção de arquivo
 
 ```text
-YYYY-MM-DD-<slug-curto>.md
+transcriptions/<tipo>/NN-slug.md
+# ou
+transcriptions/videoaulas/modulo-N-....md
 ```
-
-Exemplos:
-- `2026-11-25-kickoff-supernova.md`
-- `2026-12-02-pulse-mvp-scope.md`
 
 ## Frontmatter mínimo (bruto)
 
@@ -27,9 +33,9 @@ Exemplos:
 ---
 tags: [transcription, meeting]
 date: YYYY-MM-DD
-title: "Título da reunião"
+title: "Título"
 participants: []
-source: "zoom | meet | presencial | outra"
+source: "youtube | aula ao vivo | outra"
 status: raw          # raw | processed
 vault_note: ""       # path relativo no vault após processar
 ---
@@ -38,7 +44,7 @@ vault_note: ""       # path relativo no vault após processar
 ## Fluxo obrigatório (TRANSCRIPTION_GATE)
 
 ```text
-1. Salvar MD bruto em transcriptions/
+1. Salvar MD bruto em transcriptions/videoaulas/ ou transcriptions/aulasAovivo/
 2. Gate automático: hooks Cursor (sessionStart / afterFileEdit / postToolUse)
    ou agente aplica skill meeting-transcriptions imediatamente
 3. Memória em vault/09-Meetings/
@@ -46,7 +52,7 @@ vault_note: ""       # path relativo no vault após processar
 5. Promover decisões → ADR / product / learnings conforme impacto
 ```
 
-Scan de pendentes:
+Scan de pendentes (**recursivo** nas subpastas):
 
 ```bash
 python3 .cursor/hooks/transcription-gate-scan.py
