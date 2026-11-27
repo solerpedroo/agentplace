@@ -2,7 +2,7 @@
 tags: [meeting, memory, supernova, videoaula]
 date: 2026-11-26
 status: active
-transcription: "transcriptions/modulo-1-ideacao-e-validacao-videoaula-2-publico-alvo.md"
+transcription: "transcriptions/videoaulas/modulo-1-ideacao-e-validacao-videoaula-2-publico-alvo.md"
 module: "1 — Ideação e Validação"
 participants: ['Monalisa Medeiros']
 ---
@@ -34,7 +34,7 @@ Produto/GTM: foca marketplace e Pulse em um público claro (B2B). Ver também au
 
 ## Fonte
 
-- Transcript bruto: `transcriptions/modulo-1-ideacao-e-validacao-videoaula-2-publico-alvo.md`
+- Transcript bruto: `transcriptions/videoaulas/modulo-1-ideacao-e-validacao-videoaula-2-publico-alvo.md`
 - Canal: Ideias de Futuro
 - URL: https://www.youtube.com/watch?v=ZGrqYJYNP-c
 - Participantes / instrutores: Monalisa Medeiros
