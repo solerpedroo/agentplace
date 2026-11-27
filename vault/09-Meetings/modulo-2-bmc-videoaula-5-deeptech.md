@@ -2,7 +2,7 @@
 tags: [meeting, memory, supernova, videoaula]
 date: 2026-11-26
 status: active
-transcription: "transcriptions/modulo-2-bmc-videoaula-5-deeptech.md"
+transcription: "transcriptions/videoaulas/modulo-2-bmc-videoaula-5-deeptech.md"
 module: "2 — BMC"
 participants: ['Laura Gurgel']
 ---
@@ -33,7 +33,7 @@ Arquitetura/parcerias: reforça [[Integration MCP]] e isolamento de [[Trial Sand
 
 ## Fonte
 
-- Transcript bruto: `transcriptions/modulo-2-bmc-videoaula-5-deeptech.md`
+- Transcript bruto: `transcriptions/videoaulas/modulo-2-bmc-videoaula-5-deeptech.md`
 - Canal: Ideias de Futuro
 - URL: https://www.youtube.com/watch?v=QRkXhKe_Dxw
 - Participantes / instrutores: Laura Gurgel
