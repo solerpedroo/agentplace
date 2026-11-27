@@ -2,7 +2,7 @@
 tags: [meeting, memory, supernova, videoaula]
 date: 2026-11-26
 status: active
-transcription: "transcriptions/modulo-3-mvp-videoaula-1-prototipacao-e-mvp.md"
+transcription: "transcriptions/videoaulas/modulo-3-mvp-videoaula-1-prototipacao-e-mvp.md"
 module: "3 — MVP"
 participants: ['Especialista Supernova (MVP)']
 ---
@@ -34,7 +34,7 @@ Engenharia/produto: prioriza fatia vertical do [[System Overview]].
 
 ## Fonte
 
-- Transcript bruto: `transcriptions/modulo-3-mvp-videoaula-1-prototipacao-e-mvp.md`
+- Transcript bruto: `transcriptions/videoaulas/modulo-3-mvp-videoaula-1-prototipacao-e-mvp.md`
 - Canal: Ideias de Futuro
 - URL: https://www.youtube.com/watch?v=zAUHGcAycRE
 - Participantes / instrutores: Especialista Supernova (MVP)
