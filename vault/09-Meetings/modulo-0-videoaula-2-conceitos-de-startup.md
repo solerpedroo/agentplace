@@ -2,7 +2,7 @@
 tags: [meeting, memory, supernova, videoaula]
 date: 2026-11-26
 status: active
-transcription: "transcriptions/modulo-0-videoaula-2-conceitos-de-startup.md"
+transcription: "transcriptions/videoaulas/modulo-0-videoaula-2-conceitos-de-startup.md"
 module: "0 — Introdução"
 participants: ['Monalisa Medeiros']
 ---
@@ -33,7 +33,7 @@ Produto: reforça experimentação supervisionada do Pulse. Ver [[AgentPlace Pul
 
 ## Fonte
 
-- Transcript bruto: `transcriptions/modulo-0-videoaula-2-conceitos-de-startup.md`
+- Transcript bruto: `transcriptions/videoaulas/modulo-0-videoaula-2-conceitos-de-startup.md`
 - Canal: Ideias de Futuro
 - URL: https://www.youtube.com/watch?v=AICB6b8rcFM
 - Participantes / instrutores: Monalisa Medeiros
