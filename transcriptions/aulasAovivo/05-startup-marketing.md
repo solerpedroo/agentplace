@@ -1,3 +1,13 @@
+---
+tags: [transcription, meeting, supernova, aula-aovivo]
+date: 2026-11-27
+title: "Ao vivo — Marketing para startups"
+participants: []
+source: "aula ao vivo / Sebrae Supernova"
+status: processed
+vault_note: "vault/09-Meetings/05-startup-marketing.md"
+---
+
 # Marketing para startups
 
 Olá, turma. Bom dia. Tudo bem com vocês? Meu nome é Jaércio, eu sou facilitador aqui do programa Supernova. Ah, e trabalho com startups há 20 anos, né? Montei várias startups, vendi para grandes grupos, né? Vendi para a Nestlé, vendi para o Itaú. Ah, fiz graduação, mestrado e doutorado sempre eh nesse universo de startups, estudando modelos de negócios, estudando ah como as startups crescem, como elas podem se se divulgar, né? Então, sempre ah pegando a startup e a visão de crescimento da startup, né? Então, bom dia. Bom vocês estarem aqui. A gente vai falar um pouco de dessa desse universo de marketing, né? Que é tão importante, talvez o eixo mais importante eh para uma startup, né?
