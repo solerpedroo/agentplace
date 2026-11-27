@@ -15,6 +15,7 @@ Guia para **humanos e agentes de IA** que trabalham neste repositório (trabalho
 | Feature / bugfix relevante | Session em `04-Agents-Memory/sessions/` | Changelog se impacto externo |
 | Decisão de arquitetura / stack | ADR em `05-ADRs/` (+ espelho `docs/adrs/`) | Atualizar `MOC ADRs` |
 | Mudança de produto / escopo / LTV | Nota em `01-Product/` ou `08-Research/` | `MOC Product` |
+| Guias extras / PDFs de apoio | Nota + índice em `08-Research/` | Bruto em `docs/extraInformations/` |
 | Domínio Pulse / Marketplace / Billing / MCP / LGPD | `03-Domains/` | `MOC Domains` |
 | Padrão front / back / infra / security | `06-Engineering/` | `MOC Engineering` |
 | Learning reutilizável | `04-Agents-Memory/learnings/` | — |
@@ -38,7 +39,7 @@ Detalhes: `vault/00-Home/Work Sync.md` · `vault/00-Home/Vault Protocol.md`
 | Path | Função |
 |------|--------|
 | `vault/` | Obsidian vault — memória canônica (obrigatória) |
-| `docs/` | Documentação estável/publicável |
+| `docs/` | Documentação estável/publicável (`extraInformations/`, `regulation/`, …) |
 | `changelogs/` | Keep a Changelog |
 | `scope/` | Escopo bruto |
 | `deliverables/` | Entregáveis Supernova |
