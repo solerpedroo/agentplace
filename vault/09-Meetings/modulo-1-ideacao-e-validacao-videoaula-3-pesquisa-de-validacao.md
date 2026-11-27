@@ -2,7 +2,7 @@
 tags: [meeting, memory, supernova, videoaula]
 date: 2026-11-26
 status: active
-transcription: "transcriptions/modulo-1-ideacao-e-validacao-videoaula-3-pesquisa-de-validacao.md"
+transcription: "transcriptions/videoaulas/modulo-1-ideacao-e-validacao-videoaula-3-pesquisa-de-validacao.md"
 module: "1 — Ideação e Validação"
 participants: ['Monalisa Medeiros']
 ---
@@ -34,7 +34,7 @@ Produto + Pitch: frases reais alimentam storytelling e ROI narrative do Pulse.
 
 ## Fonte
 
-- Transcript bruto: `transcriptions/modulo-1-ideacao-e-validacao-videoaula-3-pesquisa-de-validacao.md`
+- Transcript bruto: `transcriptions/videoaulas/modulo-1-ideacao-e-validacao-videoaula-3-pesquisa-de-validacao.md`
 - Canal: Ideias de Futuro
 - URL: https://www.youtube.com/watch?v=0DShVALx7KE
 - Participantes / instrutores: Monalisa Medeiros
