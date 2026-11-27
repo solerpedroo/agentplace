@@ -15,3 +15,5 @@ status: active
 - [[Target Personas]]
 - [[2026-11-27-extra-informations-index]] — guias extras (mensagem, GTM, validação, time)
 - [[2026-11-27-extra-startup-discovery]] — one-liner e canais
+
+- [[Business Model Canvas]] — quadro de ideação, defesa para a banca e plano de validação.
