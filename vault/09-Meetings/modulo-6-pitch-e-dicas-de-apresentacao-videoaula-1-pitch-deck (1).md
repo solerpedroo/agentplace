@@ -2,7 +2,7 @@
 tags: [meeting, memory, supernova, videoaula]
 date: 2026-11-26
 status: active
-transcription: "transcriptions/modulo-6-pitch-e-dicas-de-apresentacao-videoaula-1-pitch-deck (1).md"
+transcription: "transcriptions/videoaulas/modulo-6-pitch-e-dicas-de-apresentacao-videoaula-1-pitch-deck (1).md"
 module: "6 — Pitch"
 participants: ['Especialista Supernova (apresentação)']
 ---
@@ -33,7 +33,7 @@ Qualidade da entrega aos jurados Supernova.
 
 ## Fonte
 
-- Transcript bruto: `transcriptions/modulo-6-pitch-e-dicas-de-apresentacao-videoaula-1-pitch-deck (1).md`
+- Transcript bruto: `transcriptions/videoaulas/modulo-6-pitch-e-dicas-de-apresentacao-videoaula-1-pitch-deck (1).md`
 - Canal: Ideias de Futuro
 - URL: https://www.youtube.com/watch?v=BCqrAcUzQ0U
 - Participantes / instrutores: Especialista Supernova (apresentação)
