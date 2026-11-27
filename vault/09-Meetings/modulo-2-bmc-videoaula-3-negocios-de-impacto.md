@@ -2,7 +2,7 @@
 tags: [meeting, memory, supernova, videoaula]
 date: 2026-11-26
 status: active
-transcription: "transcriptions/modulo-2-bmc-videoaula-3-negocios-de-impacto.md"
+transcription: "transcriptions/videoaulas/modulo-2-bmc-videoaula-3-negocios-de-impacto.md"
 module: "2 — BMC"
 participants: ['Especialista Supernova (impacto)']
 ---
@@ -33,7 +33,7 @@ Produto/narrativa: métricas de impacto se conectam ao Monitoring/Recalibration.
 
 ## Fonte
 
-- Transcript bruto: `transcriptions/modulo-2-bmc-videoaula-3-negocios-de-impacto.md`
+- Transcript bruto: `transcriptions/videoaulas/modulo-2-bmc-videoaula-3-negocios-de-impacto.md`
 - Canal: Ideias de Futuro
 - URL: https://www.youtube.com/watch?v=SmqcUcA2zMY
 - Participantes / instrutores: Especialista Supernova (impacto)
