@@ -2,7 +2,7 @@
 tags: [meeting, memory, supernova, videoaula]
 date: 2026-11-26
 status: active
-transcription: "transcriptions/modulo-1-ideacao-e-validacao-videoaula-1-design-thinking.md"
+transcription: "transcriptions/videoaulas/modulo-1-ideacao-e-validacao-videoaula-1-design-thinking.md"
 module: "1 — Ideação e Validação"
 participants: ['Monalisa Medeiros']
 ---
@@ -34,7 +34,7 @@ Produto: disciplina de problem-finding alimenta Pulse Discovery e recomendaçõe
 
 ## Fonte
 
-- Transcript bruto: `transcriptions/modulo-1-ideacao-e-validacao-videoaula-1-design-thinking.md`
+- Transcript bruto: `transcriptions/videoaulas/modulo-1-ideacao-e-validacao-videoaula-1-design-thinking.md`
 - Canal: Ideias de Futuro
 - URL: https://www.youtube.com/watch?v=JVTGRBfGik8
 - Participantes / instrutores: Monalisa Medeiros
