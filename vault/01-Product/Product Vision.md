@@ -11,6 +11,12 @@ source: scope/Ideia do AgentPlace.docx
 
 Marketplace B2B de agentes de IA que democratiza adoção de IA com diagnóstico operacional, experimentação supervisionada e otimização contínua.
 
+### Mensagem canônica (guia Supernova “ser encontrada”)
+
+> Para empresas B2B que não sabem onde aplicar IA nem se o ROI se materializa, o **AgentPlace** oferece um marketplace de agentes com o **Pulse**, que diagnostica a operação, testa soluções em sandbox e mensura resultados de ponta a ponta.
+
+Fonte: [[2026-11-27-extra-startup-discovery]]
+
 ## Problema
 
 Empresas não sabem **onde** aplicar IA, **quais** agentes contratar e **se** o ROI se materializa após a compra.
