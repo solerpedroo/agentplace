@@ -2,7 +2,7 @@
 tags: [meeting, memory, supernova, videoaula]
 date: 2026-11-26
 status: active
-transcription: "transcriptions/modulo-4-marketing-e-vendas-videoaula-1-estrategia-de-marketing-e-funil-de-vendas.md"
+transcription: "transcriptions/videoaulas/modulo-4-marketing-e-vendas-videoaula-1-estrategia-de-marketing-e-funil-de-vendas.md"
 module: "4 — Marketing e Vendas"
 participants: ['Jackson Fernandes']
 ---
@@ -33,7 +33,7 @@ GTM e [[LTV Strategy]] (aquisição via Discovery gratuito).
 
 ## Fonte
 
-- Transcript bruto: `transcriptions/modulo-4-marketing-e-vendas-videoaula-1-estrategia-de-marketing-e-funil-de-vendas.md`
+- Transcript bruto: `transcriptions/videoaulas/modulo-4-marketing-e-vendas-videoaula-1-estrategia-de-marketing-e-funil-de-vendas.md`
 - Canal: Ideias de Futuro
 - URL: https://www.youtube.com/watch?v=JbBYdlNrVl0
 - Participantes / instrutores: Jackson Fernandes
