@@ -9,6 +9,7 @@ e este projeto adere a [Semantic Versioning](https://semver.org/lang/pt-BR/) qua
 
 ### Added
 
+- Memória dos guias `docs/extraInformations/` no vault (`08-Research/`) com índice, one-liner AgentPlace e implicações para agentes
 - Memória das **aulas ao vivo** Supernova (`transcriptions/aulasAovivo/`) no vault + índice `2026-11-27-supernova-aulas-aovivo-index`
 - Memória processada das videoaulas Sebrae Supernova (módulos 0–6) em `vault/09-Meetings/` via TRANSCRIPTION_GATE, com índice curricular e implicações para o AgentPlace
 
