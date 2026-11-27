@@ -21,7 +21,7 @@ Pulse Discovery limitado → trial sandbox 1 agente → relatório ROI → soft 
 
 ## Artefatos seguintes
 
-- BMC AgentPlace (a criar)
+- [[Business Model Canvas]] — quadro e defesa disponíveis
 - Matriz de concorrentes (a criar)
 - Pitch deck em `deliverables/`
 - Roteiro de 3–5 entrevistas
