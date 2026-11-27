@@ -1,3 +1,13 @@
+---
+tags: [transcription, meeting, supernova, aula-aovivo]
+date: 2026-11-27
+title: "Ao vivo — Design thinking, público-alvo e validação"
+participants: []
+source: "aula ao vivo / Sebrae Supernova"
+status: processed
+vault_note: "vault/09-Meetings/02-design-thinking-target-audience-validation.md"
+---
+
 # Design thinking, público-alvo e pesquisa de validação
 
 Sim, senhoras e senhores, senhoritos e senhoritas, cheguei. Muito bom dia, meus amores. Espero que estejam todos incrivelmente bem. Sejam muito bem-vindos e muito bem-vindas ao nosso módulo um do Supernova. Estamos começando a nossa jornada, então vamos lá, coloquem os comentários de vocês, dúvidas de onde vocês são, que é bom saber, não é mesmo? Aqui no chat e vamos seguir. Vou começar me descrevendo aqui para os nossos colegas. Eu sou uma mulher branca de cabelos compridos e lisos, castanhos claros e estou e também tem horas castanhos claros, né? E estou aqui com a minha camisetinha branca com desenhos e detalhes em azul e atrás de mim uma maravilhosa estante com seus favoritos.
