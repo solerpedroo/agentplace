@@ -9,7 +9,12 @@ e este projeto adere a [Semantic Versioning](https://semver.org/lang/pt-BR/) qua
 
 ### Added
 
+- Memória das **aulas ao vivo** Supernova (`transcriptions/aulasAovivo/`) no vault + índice `2026-11-27-supernova-aulas-aovivo-index`
 - Memória processada das videoaulas Sebrae Supernova (módulos 0–6) em `vault/09-Meetings/` via TRANSCRIPTION_GATE, com índice curricular e implicações para o AgentPlace
+
+### Fixed
+
+- Scan do TRANSCRIPTION_GATE agora é **recursivo** (detecta subpastas `videoaulas/` e `aulasAovivo/`)
 - Vault Obsidian (`vault/`) com MOCs, domínio Pulse/Marketplace, templates e protocolo de memória de agentes
 - `.cursor/rules`, `.cursor/skills` e `.cursor/agents` para desenvolvimento assistido
 - `.agents/` com espelho de agentes/skills e link para o vault
