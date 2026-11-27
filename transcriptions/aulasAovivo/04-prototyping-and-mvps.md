@@ -1,3 +1,13 @@
+---
+tags: [transcription, meeting, supernova, aula-aovivo]
+date: 2026-11-27
+title: "Ao vivo — Prototipação e tipos de MVP"
+participants: []
+source: "aula ao vivo / Sebrae Supernova"
+status: processed
+vault_note: "vault/09-Meetings/04-prototyping-and-mvps.md"
+---
+
 # Prototipação e tipos de MVP
 
 Sim, senhoras e senhores, senhoritos e senhoritas e todos entre todos os espectros de existência, sejam muito bem-vindos e bem-vindas e bem-vindos a nossa aula de hoje. Eu sou Lara Gojel, vou acompanhá-los por este sábado incrível e antes de começar, eu vou me autodescrever para vocês. Eu sou uma mulher branca, tenho mais ou menos 1,70 m de altura, meus cabelos e olhos são castanhos claros, meus cabelos são lisos, bem compridos, vão até a minha cintura e hoje estão presos num rabo de cavalo, porque calor, não é mesmo? Estou usando uma camiseta preta, tenho uma correntinha com um olho grego aqui para nos proteger das bad vibes, que por aqui não ousam, não se atrevem, não passarão.
