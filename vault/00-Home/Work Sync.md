@@ -25,6 +25,7 @@ Várias pessoas (e vários agentes Cursor/Codex) trabalham no mesmo repo. Chat e
 | Reunião | `transcriptions/` + `09-Meetings/` | [[MOC Meetings]] |
 | Hook / skill / agent / CI | [[Automations]] | `AGENTS.md` na raiz |
 | Entregável | `10-Deliverables/` | `deliverables/` |
+| Material extra / guia PDF | Nota em `08-Research/` + índice | `docs/extraInformations/` permanece bruto |
 | Release / breaking change | `07-Changelogs/` | `changelogs/CHANGELOG.md` |
 
 ## DoD de tarefa
