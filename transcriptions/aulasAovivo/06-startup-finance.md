@@ -1,3 +1,13 @@
+---
+tags: [transcription, meeting, supernova, aula-aovivo]
+date: 2026-11-27
+title: "Ao vivo — Finanças para startups"
+participants: []
+source: "aula ao vivo / Sebrae Supernova"
+status: processed
+vault_note: "vault/09-Meetings/06-startup-finance.md"
+---
+
 # Finanças para startups
 
 \>\> Um excelente dia para vocês. Bom dia, bom dia, pessoal. Tudo bem com vocês? Como é que vocês estão? Como é que vocês estão chegando aqui? Eu quero saber como é que vocês estão chegando hoje, mas antes disso, eu quero saber de onde vocês falam. Então, já fica esse acordo entre nós aqui, esse acordo generoso do Jackson, tá? O acordo é o quanto vocês colocarem de comentário aqui vai ser o quanto eu vou amar vocês. É, eu gosto de ver os comentários de vocês. Então, vai colocando de onde vocês estão falando aqui para mim, porque assim eu já vou me identificando, porque eu acredito que pelo sotaque já deu para perceber que eu sou carioca, né?
