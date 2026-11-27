@@ -52,7 +52,8 @@ def scan() -> list[dict]:
     if not TRANSCRIPTIONS.exists():
         return []
     pending: list[dict] = []
-    for path in sorted(TRANSCRIPTIONS.glob("*.md")):
+    # Recursive: supports transcriptions/videoaulas/ and transcriptions/aulasAovivo/
+    for path in sorted(TRANSCRIPTIONS.rglob("*.md")):
         if path.name.lower() in SKIP_NAMES:
             continue
         ok_pending, reasons = is_pending(path)
