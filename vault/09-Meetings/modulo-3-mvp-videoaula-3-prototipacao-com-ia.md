@@ -2,7 +2,7 @@
 tags: [meeting, memory, supernova, videoaula]
 date: 2026-11-26
 status: active
-transcription: "transcriptions/modulo-3-mvp-videoaula-3-prototipacao-com-ia.md"
+transcription: "transcriptions/videoaulas/modulo-3-mvp-videoaula-3-prototipacao-com-ia.md"
 module: "3 — MVP"
 participants: ['Especialista Supernova (IA)']
 ---
@@ -33,7 +33,7 @@ Engenharia: acelera delivery; ética/qualidade alinhadas ao próprio produto de 
 
 ## Fonte
 
-- Transcript bruto: `transcriptions/modulo-3-mvp-videoaula-3-prototipacao-com-ia.md`
+- Transcript bruto: `transcriptions/videoaulas/modulo-3-mvp-videoaula-3-prototipacao-com-ia.md`
 - Canal: Ideias de Futuro
 - URL: https://www.youtube.com/watch?v=i2TLWXYfCHU
 - Participantes / instrutores: Especialista Supernova (IA)
