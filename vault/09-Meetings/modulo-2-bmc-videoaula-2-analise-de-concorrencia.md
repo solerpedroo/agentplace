@@ -2,7 +2,7 @@
 tags: [meeting, memory, supernova, videoaula]
 date: 2026-11-26
 status: active
-transcription: "transcriptions/modulo-2-bmc-videoaula-2-analise-de-concorrencia.md"
+transcription: "transcriptions/videoaulas/modulo-2-bmc-videoaula-2-analise-de-concorrencia.md"
 module: "2 — BMC"
 participants: ['Jackson Fernandes']
 ---
@@ -34,7 +34,7 @@ Produto/estratégia: sustenta pitch e roadmap de diferenciação.
 
 ## Fonte
 
-- Transcript bruto: `transcriptions/modulo-2-bmc-videoaula-2-analise-de-concorrencia.md`
+- Transcript bruto: `transcriptions/videoaulas/modulo-2-bmc-videoaula-2-analise-de-concorrencia.md`
 - Canal: Ideias de Futuro
 - URL: https://www.youtube.com/watch?v=XGO-VZqDu6g
 - Participantes / instrutores: Jackson Fernandes
