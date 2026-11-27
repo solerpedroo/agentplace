@@ -13,3 +13,5 @@ status: active
 - [[Marketplace Model]]
 - [[Monetization]]
 - [[Target Personas]]
+- [[2026-11-27-extra-informations-index]] — guias extras (mensagem, GTM, validação, time)
+- [[2026-11-27-extra-startup-discovery]] — one-liner e canais
