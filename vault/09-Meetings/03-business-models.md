@@ -21,7 +21,7 @@ Letícia (coordenação Ideias de Futuro) conduz BMC na prática com exemplos (e
 
 | Item | Dono | Prazo | Status |
 |------|------|-------|--------|
-| Criar BMC AgentPlace em `01-Product/` ou `08-Research/` | product-strategist | curto | pending |
+| Criar BMC AgentPlace | product-strategist | curto | concluído em [[Business Model Canvas]] |
 | Mapear concorrentes diretos/indiretos e diferencial Pulse | product-strategist | médio | pending |
 
 ## Open questions
