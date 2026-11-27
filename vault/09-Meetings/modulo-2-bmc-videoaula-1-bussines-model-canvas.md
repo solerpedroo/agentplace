@@ -2,7 +2,7 @@
 tags: [meeting, memory, supernova, videoaula]
 date: 2026-11-26
 status: active
-transcription: "transcriptions/modulo-2-bmc-videoaula-1-bussines-model-canvas.md"
+transcription: "transcriptions/videoaulas/modulo-2-bmc-videoaula-1-bussines-model-canvas.md"
 module: "2 — BMC"
 participants: ['Jackson Fernandes']
 ---
@@ -33,7 +33,7 @@ Produto: formaliza modelo; alinha com [[Monetization]] e [[Commissions Flow]].
 
 ## Fonte
 
-- Transcript bruto: `transcriptions/modulo-2-bmc-videoaula-1-bussines-model-canvas.md`
+- Transcript bruto: `transcriptions/videoaulas/modulo-2-bmc-videoaula-1-bussines-model-canvas.md`
 - Canal: Ideias de Futuro
 - URL: https://www.youtube.com/watch?v=HjtoPwKeOm8
 - Participantes / instrutores: Jackson Fernandes
