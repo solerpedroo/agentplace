@@ -2,7 +2,7 @@
 tags: [meeting, memory, supernova, videoaula]
 date: 2026-11-26
 status: active
-transcription: "transcriptions/modulo-3-mvp-videoaula-2-jornada-do-cliente.md"
+transcription: "transcriptions/videoaulas/modulo-3-mvp-videoaula-2-jornada-do-cliente.md"
 module: "3 — MVP"
 participants: ['Especialista Supernova (jornada)']
 ---
@@ -33,7 +33,7 @@ Frontend/UX e Pulse orchestration.
 
 ## Fonte
 
-- Transcript bruto: `transcriptions/modulo-3-mvp-videoaula-2-jornada-do-cliente.md`
+- Transcript bruto: `transcriptions/videoaulas/modulo-3-mvp-videoaula-2-jornada-do-cliente.md`
 - Canal: Ideias de Futuro
 - URL: https://www.youtube.com/watch?v=5nBiwHErY0U
 - Participantes / instrutores: Especialista Supernova (jornada)
