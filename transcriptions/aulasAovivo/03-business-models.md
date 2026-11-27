@@ -1,3 +1,13 @@
+---
+tags: [transcription, meeting, supernova, aula-aovivo]
+date: 2026-11-27
+title: "Ao vivo — Modelos de negócios"
+participants: []
+source: "aula ao vivo / Sebrae Supernova"
+status: processed
+vault_note: "vault/09-Meetings/03-business-models.md"
+---
+
 # Modelos de negócios
 
 Olá pessoal, bom dia, sejam muito bem-vindos a mais uma aula do Supernova, hoje a gente vai falar sobre modelo de negócios. Eu queria começar a aula me apresentando, meu nome é Letícia, eu sou uma das coordenadoras que trabalha junto com o pessoal do Supernova na ideia de futuro e é um prazer enorme estar aqui com vocês hoje, eu sou uma mulher branca de cabelo cor de rosa e é um prazer poder contar com a presença de todos vocês hoje, tá gente? Então vamos lá, começando a nossa aula, ah pessoal, se vocês quiserem fazer alguma pergunta no chat, eu tô de olho aqui então eu vou respondendo, é uma aula com bastante conteúdo, então a gente precisa ir se alinhando para que todo mundo consiga entender bem, tá bom?
