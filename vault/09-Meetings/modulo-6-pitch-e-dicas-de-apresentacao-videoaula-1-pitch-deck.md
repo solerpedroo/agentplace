@@ -2,7 +2,7 @@
 tags: [meeting, memory, supernova, videoaula]
 date: 2026-11-26
 status: active
-transcription: "transcriptions/modulo-6-pitch-e-dicas-de-apresentacao-videoaula-1-pitch-deck.md"
+transcription: "transcriptions/videoaulas/modulo-6-pitch-e-dicas-de-apresentacao-videoaula-1-pitch-deck.md"
 module: "6 — Pitch"
 participants: ['Laura Gurgel']
 ---
@@ -35,7 +35,7 @@ Deliverable Supernova crítico.
 
 ## Fonte
 
-- Transcript bruto: `transcriptions/modulo-6-pitch-e-dicas-de-apresentacao-videoaula-1-pitch-deck.md`
+- Transcript bruto: `transcriptions/videoaulas/modulo-6-pitch-e-dicas-de-apresentacao-videoaula-1-pitch-deck.md`
 - Canal: Ideias de Futuro
 - URL: https://www.youtube.com/watch?v=P2nUPXFBxVQ
 - Participantes / instrutores: Laura Gurgel
