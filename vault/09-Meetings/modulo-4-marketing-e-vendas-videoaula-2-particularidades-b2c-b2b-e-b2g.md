@@ -2,7 +2,7 @@
 tags: [meeting, memory, supernova, videoaula]
 date: 2026-11-26
 status: active
-transcription: "transcriptions/modulo-4-marketing-e-vendas-videoaula-2-particularidades-b2c-b2b-e-b2g.md"
+transcription: "transcriptions/videoaulas/modulo-4-marketing-e-vendas-videoaula-2-particularidades-b2c-b2b-e-b2g.md"
 module: "4 — Marketing e Vendas"
 participants: ['Jackson Fernandes']
 ---
@@ -33,7 +33,7 @@ Produto/vendas: alinha personas e ciclo Pulse ao buying committee B2B.
 
 ## Fonte
 
-- Transcript bruto: `transcriptions/modulo-4-marketing-e-vendas-videoaula-2-particularidades-b2c-b2b-e-b2g.md`
+- Transcript bruto: `transcriptions/videoaulas/modulo-4-marketing-e-vendas-videoaula-2-particularidades-b2c-b2b-e-b2g.md`
 - Canal: Ideias de Futuro
 - URL: https://www.youtube.com/watch?v=G4qf16prtjY
 - Participantes / instrutores: Jackson Fernandes
