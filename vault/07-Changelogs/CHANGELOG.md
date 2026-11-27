@@ -20,5 +20,6 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/). Versionament
 - Pipeline reuniões: `transcriptions/` → `09-Meetings/` + skill `meeting-transcriptions`
 - TRANSCRIPTION_GATE com hooks Cursor + scan documentado em `AGENTS.md`
 - Work Sync obrigatório + Automations + Collaborator Onboarding no vault
+- Extra Informations (PDFs Supernova) → memória em `08-Research/` + one-liner no Product Vision
 
 Fonte versionada espelhada: `../../changelogs/CHANGELOG.md`
