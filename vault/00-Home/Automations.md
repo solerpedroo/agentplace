@@ -19,7 +19,7 @@ Catálogo das automações do AgentPlace para humanos e agentes. Contrato humano
 | Espelho | `.agents/skills/meeting-transcriptions/` |
 | Hooks | `sessionStart`, `afterFileEdit`, `postToolUse` em `.cursor/hooks.json` |
 | Script | `.cursor/hooks/transcription-gate-scan.py` |
-| Entrada | `transcriptions/*.md` (`status: raw` ou sem `vault_note`) |
+| Entrada | `transcriptions/**/*.md` recursivo — `videoaulas/`, `aulasAovivo/` (`status: raw` ou sem `vault_note`) |
 | Saída | `vault/09-Meetings/*.md` + `MOC Meetings` |
 | Agente | `memory-curator` |
 
