@@ -33,3 +33,4 @@ Hub de Mapas de Conteúdo.
 - [[Work Sync]]
 - [[Automations]]
 - [[Collaborator Onboarding]]
+- [[2026-11-27-extra-informations-index]]
