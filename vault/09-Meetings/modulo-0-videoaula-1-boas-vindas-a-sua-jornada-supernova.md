@@ -2,7 +2,7 @@
 tags: [meeting, memory, supernova, videoaula]
 date: 2026-11-26
 status: active
-transcription: "transcriptions/modulo-0-videoaula-1-boas-vindas-a-sua-jornada-supernova.md"
+transcription: "transcriptions/videoaulas/modulo-0-videoaula-1-boas-vindas-a-sua-jornada-supernova.md"
 module: "0 — Introdução"
 participants: ['Monalisa Medeiros']
 ---
@@ -36,7 +36,7 @@ Product/processo: ancora o AgentPlace no calendário Supernova. Sem mudança de 
 
 ## Fonte
 
-- Transcript bruto: `transcriptions/modulo-0-videoaula-1-boas-vindas-a-sua-jornada-supernova.md`
+- Transcript bruto: `transcriptions/videoaulas/modulo-0-videoaula-1-boas-vindas-a-sua-jornada-supernova.md`
 - Canal: Ideias de Futuro
 - URL: https://www.youtube.com/watch?v=GMy7cxr7gig
 - Participantes / instrutores: Monalisa Medeiros
