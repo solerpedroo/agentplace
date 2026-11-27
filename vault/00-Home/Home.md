@@ -26,6 +26,7 @@ Vault canônico de memória do produto, arquitetura, decisões e sessões de age
 | Work Sync (obrigatório) | [[Work Sync]] |
 | Automações | [[Automations]] |
 | Onboarding do time | [[Collaborator Onboarding]] |
+| Extra Informations (guias Supernova) | [[2026-11-27-extra-informations-index]] |
 
 ## Norte do produto
 
@@ -49,8 +50,10 @@ flowchart LR
 
 ## Fontes canônicas fora do vault
 
-- Escopo bruto: `scope/Ideia do AgentPlace.docx`
+- Escopo bruto: `scope/Ideia do AgentPlace.docx` · `scope/ideia do agentplace.md`
 - Reuniões brutas: `transcriptions/` → memória em `09-Meetings/` ([[MOC Meetings]])
+- Guias extras Supernova: `docs/extraInformations/` → [[2026-11-27-extra-informations-index]]
+- Regulamento: `docs/regulation/`
 - Docs versionados: `docs/`
 - ADRs espelhados: `docs/adrs/` + `vault/05-ADRs/`
 - Changelogs: `changelogs/` + `vault/07-Changelogs/`
