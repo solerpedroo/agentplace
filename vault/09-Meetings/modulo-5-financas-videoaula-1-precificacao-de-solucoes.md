@@ -2,7 +2,7 @@
 tags: [meeting, memory, supernova, videoaula]
 date: 2026-11-26
 status: active
-transcription: "transcriptions/modulo-5-financas-videoaula-1-precificacao-de-solucoes.md"
+transcription: "transcriptions/videoaulas/modulo-5-financas-videoaula-1-precificacao-de-solucoes.md"
 module: "5 — Finanças"
 participants: ['Monalisa Medeiros']
 ---
@@ -34,7 +34,7 @@ Billing/LTV: conecta a [[Monetization]] e [[Commissions Flow]].
 
 ## Fonte
 
-- Transcript bruto: `transcriptions/modulo-5-financas-videoaula-1-precificacao-de-solucoes.md`
+- Transcript bruto: `transcriptions/videoaulas/modulo-5-financas-videoaula-1-precificacao-de-solucoes.md`
 - Canal: Ideias de Futuro
 - URL: https://www.youtube.com/watch?v=Xfsz5NcqI4Q
 - Participantes / instrutores: Monalisa Medeiros
