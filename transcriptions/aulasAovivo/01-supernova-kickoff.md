@@ -1,3 +1,13 @@
+---
+tags: [transcription, meeting, supernova, aula-aovivo]
+date: 2026-11-27
+title: "Ao vivo — Abertura do Supernova (Kickoff)"
+participants: []
+source: "aula ao vivo / Sebrae Supernova"
+status: processed
+vault_note: "vault/09-Meetings/01-supernova-kickoff.md"
+---
+
 # Abertura do Supernova
 
 Sim, senhoras e senhores, senhoritos e senhoritas, professores, estudantes, todos aqui presentes. É com muito orgulho e mais do que isso, com muita honra que eu chego aqui hoje junto com Su maravilhosa intérprete para falar com vocês sobre o melhor programa da estratosfera para empreendedorismo. Então vamos lá. Vou começar me autodescrevendo aqui para vocês. Eu sou uma mulher branca, tenho mais ou menos 1,70 de altura, tenho cabelos castanhos claros, bem compridos, são lisos, vão até a metade das minhas costas. Eh, estão presos numa trança hoje. Tenho olhos castanhos claros. Estou usando uma blusa regata vermelha com alguns desenhos azuis e brancos. e atrás de mim uma estante com os meus livros favoritos no mundo.
