@@ -2,7 +2,7 @@
 tags: [meeting, memory, supernova, videoaula]
 date: 2026-11-26
 status: active
-transcription: "transcriptions/modulo-2-bmc-videoaula-4-bioeconomia.md"
+transcription: "transcriptions/videoaulas/modulo-2-bmc-videoaula-4-bioeconomia.md"
 module: "2 — BMC"
 participants: ['Especialista Supernova (bioeconomia)']
 ---
@@ -33,7 +33,7 @@ Baixo no MVP. Contexto educacional Supernova.
 
 ## Fonte
 
-- Transcript bruto: `transcriptions/modulo-2-bmc-videoaula-4-bioeconomia.md`
+- Transcript bruto: `transcriptions/videoaulas/modulo-2-bmc-videoaula-4-bioeconomia.md`
 - Canal: Ideias de Futuro
 - URL: https://www.youtube.com/watch?v=iiWN3UQRb9E
 - Participantes / instrutores: Especialista Supernova (bioeconomia)
