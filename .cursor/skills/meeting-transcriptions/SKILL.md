@@ -10,10 +10,10 @@ description: Gate obrigatório de reuniões — detecta MDs novos/raw em transcr
 Rodar este gate **imediatamente** quando qualquer condição for verdadeira:
 
 1. Hook/`additional_context` com `TRANSCRIPTION_GATE`
-2. Novo ou editado `transcriptions/**/*.md` (exceto `README.md`)
+2. Novo ou editado `transcriptions/**/*.md` em qualquer subpasta (`videoaulas/`, `aulasAovivo/`, etc.), exceto `README.md`
 3. Arquivo com `status: raw` ou sem `vault_note`
-4. Existe MD em `transcriptions/` sem nota correspondente em `vault/09-Meetings/`
-5. Usuário menciona ata / transcript / reunião nova
+4. Existe MD sob `transcriptions/` (recursivo) sem nota correspondente em `vault/09-Meetings/`
+5. Usuário menciona ata / transcript / reunião / aula ao vivo nova
 
 Não pedir confirmação para processar — executar o gate e reportar o resultado.
 
@@ -55,7 +55,7 @@ Saída: lista de arquivos `pending` (raw / sem memória no vault).
 
 ## Detecção manual
 
-Pendentes = MDs em `transcriptions/` (≠ README) onde:
+Pendentes = MDs sob `transcriptions/` em qualquer subpasta (≠ README) onde:
 
 - `status` ≠ `processed`, **ou**
 - `vault_note` vazio, **ou**
