@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --font-sans: var(--font-geist-sans), Geist, system-ui, sans-serif;
+  --font-display: var(--font-geist-sans), Geist, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-pulse-surface: var(--pulse-surface);
+  --color-pulse-text: var(--pulse-text);
+  --color-pulse-accent: var(--pulse-accent);
+}
+
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  /* Brand kit · AgentPlace */
+  --ap-navy: #08152c;
+  --ap-cobalt: #225db9;
+  --ap-lime: #d4fb81;
+  --ap-ice: #eef4ff;
+  --ap-white: #ffffff;
+
+  --ap-background: #f6f8fc;
+  --ap-surface: var(--ap-white);
+  --ap-text: #12203a;
+  --ap-text-muted: #4b5e7b;
+  --ap-border: #d6e0ef;
+  --ap-input-border: #7c91ad;
+  --ap-action: var(--ap-cobalt);
+  --ap-action-hover: #194a98;
+  --ap-on-action: var(--ap-white);
+  --ap-focus: var(--ap-cobalt);
+  --ap-pulse-surface: var(--ap-navy);
+  --ap-pulse-text: var(--ap-ice);
+  --ap-pulse-accent: var(--ap-lime);
+
+  --ap-success: #146044;
+  --ap-success-surface: #e5f6ee;
+  --ap-warning: #79430a;
+  --ap-warning-surface: #fff1d6;
+  --ap-danger: #a12c3b;
+  --ap-danger-surface: #fce9ed;
+
+  --ap-radius-control: 8px;
+  --ap-radius-panel: 16px;
+  --ap-duration-fast: 160ms;
+  --ap-duration-normal: 240ms;
+  --ap-ease: cubic-bezier(0.22, 0.75, 0.25, 1);
+
+  --radius: var(--ap-radius-panel);
+
+  /* App token map (brandkit “Adoção no MVP”) */
+  --background: var(--ap-background);
+  --foreground: var(--ap-text);
+  --card: var(--ap-surface);
+  --card-foreground: var(--ap-text);
+
+  --brand: var(--ap-action);
+  --brand-foreground: var(--ap-on-action);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+
+  --secondary: var(--ap-ice);
+  --secondary-foreground: var(--ap-text);
+  --muted: #e8eef8;
+  --muted-foreground: var(--ap-text-muted);
+  --accent: var(--ap-ice);
+  --accent-foreground: var(--ap-navy);
+
+  --success: var(--ap-success);
+  --success-foreground: var(--ap-success);
+  --warning: var(--ap-warning);
+  --warning-foreground: var(--ap-warning);
+  --destructive: var(--ap-danger);
+
+  --border: var(--ap-border);
+  --input: var(--ap-input-border);
+  --ring: var(--ap-focus);
+
+  --sidebar: #f0f4fb;
+  --sidebar-foreground: var(--ap-text);
+  --sidebar-border: var(--ap-border);
+  --sidebar-accent: var(--ap-ice);
+
+  --pulse-surface: var(--ap-pulse-surface);
+  --pulse-text: var(--ap-pulse-text);
+  --pulse-accent: var(--ap-pulse-accent);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  min-height: 100vh;
+}
+
+.bg-atmosphere {
+  background-color: var(--ap-background);
+  background-image:
+    radial-gradient(1100px 520px at 8% -8%, color-mix(in srgb, var(--ap-cobalt) 18%, transparent), transparent 55%),
+    radial-gradient(800px 420px at 92% 4%, color-mix(in srgb, var(--ap-lime) 22%, transparent), transparent 50%),
+    radial-gradient(700px 380px at 50% 110%, color-mix(in srgb, var(--ap-ice) 70%, transparent), transparent 55%),
+    linear-gradient(165deg, var(--ap-white), var(--ap-background));
+}
+
+.bg-mesh {
+  background-image:
+    radial-gradient(at 0% 0%, color-mix(in srgb, var(--ap-cobalt) 16%, transparent) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, color-mix(in srgb, var(--ap-lime) 18%, transparent) 0px, transparent 45%),
+    radial-gradient(at 100% 100%, color-mix(in srgb, var(--ap-ice) 80%, transparent) 0px, transparent 45%);
+}
+
+.panel-glass {
+  background: color-mix(in srgb, var(--ap-surface) 88%, transparent);
+  backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in srgb, var(--ap-border) 85%, transparent);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--ap-white) 65%, transparent) inset,
+    0 18px 50px color-mix(in srgb, var(--ap-navy) 8%, transparent);
+}
+
+.font-display {
+  font-family: var(--font-geist-sans), Geist, system-ui, sans-serif;
+  font-weight: 650;
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-soft {
+  animation: float-soft 5.5s var(--ap-ease) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-soft {
+    animation: none;
+  }
+}
