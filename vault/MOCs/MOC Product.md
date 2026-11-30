@@ -17,3 +17,4 @@ status: active
 - [[2026-11-27-extra-startup-discovery]] — one-liner e canais
 
 - [[Business Model Canvas]] — quadro de ideação, defesa para a banca e plano de validação.
+- [[Identidade AgentPlace]] — brand kit, logo e tokens para a plataforma.
