@@ -11,3 +11,4 @@ status: active
 - [[Infra Conventions]]
 - [[Security Baseline]]
 - [[Testing Strategy]]
+- [[MVP Implementation Plan]] — ondas do MVP constituído
