@@ -9,12 +9,21 @@ e este projeto adere a [Semantic Versioning](https://semver.org/lang/pt-BR/) qua
 
 ### Added
 
+- **MVP web** em `apps/web`: landing, marketplace fixture, Pulse Discovery → Trial → Relatório ROI → soft hire, modo demo e metodologia ([[ADR-0004-mvp-web-stack]])
+- Brand kit oficial (cobalto/marinho/lima, Geist, logos) + demo guiada `/demo` com coach de primeiro contato
+
 - Memória dos guias `docs/extraInformations/` no vault (`08-Research/`) com índice, one-liner AgentPlace e implicações para agentes
 - Memória das **aulas ao vivo** Supernova (`transcriptions/aulasAovivo/`) no vault + índice `2026-11-27-supernova-aulas-aovivo-index`
 - Memória processada das videoaulas Sebrae Supernova (módulos 0–6) em `vault/09-Meetings/` via TRANSCRIPTION_GATE, com índice curricular e implicações para o AgentPlace
 
+### Changed
+
+- Mostra na página inicial uma prévia calculada do relatório demonstrativo. Dá prioridade às fichas no catálogo, com preço, precisão declarada, limitações e ordenação.
+- Mostra a próxima ação e o progresso no painel, mantém navegação no celular e conduz o usuário da preparação do teste à recomendação em português.
+
 ### Fixed
 
+- Preserva a sessão local ao abrir a introdução da demo. O exemplo só carrega ao ser selecionado.
 - Scan do TRANSCRIPTION_GATE agora é **recursivo** (detecta subpastas `videoaulas/` e `aulasAovivo/`)
 - Vault Obsidian (`vault/`) com MOCs, domínio Pulse/Marketplace, templates e protocolo de memória de agentes
 - `.cursor/rules`, `.cursor/skills` e `.cursor/agents` para desenvolvimento assistido
