@@ -24,6 +24,8 @@ status: active
 ## Coleções
 
 - Sessions → `04-Agents-Memory/sessions/`
+  - [[2026-11-30-frontend-demo-first-contact]] — demo guiada + coach first-contact
+  - [[2026-11-30-frontend-brand-kit]] — brand kit oficial em `apps/web`
 - Learnings → `04-Agents-Memory/learnings/`
 - Handoffs → `04-Agents-Memory/handoffs/`
 - Meetings → [[MOC Meetings]] (`transcriptions/` → `09-Meetings/`)
