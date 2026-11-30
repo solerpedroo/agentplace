@@ -10,6 +10,7 @@ A plataforma conecta necessidades operacionais de empresas a agentes especializa
 
 ```text
 agentplace/
+├── apps/web/        # Produto MVP (Next.js) — Pulse + marketplace
 ├── vault/           # Obsidian vault — memória de produto e agentes
 ├── docs/            # Documentação estável
 ├── changelogs/      # Keep a Changelog
@@ -21,7 +22,18 @@ agentplace/
 └── AGENTS.md        # Guia para agentes de IA
 ```
 
-## Começar
+## Produto (MVP)
+
+```bash
+cd apps/web
+npm install
+npm run dev
+```
+
+- Landing: `/` · Demo seed: `/demo` · App: `/app`  
+- Plano: `deliverables/mvp-implementation-plan.md` · ADR-0004  
+
+## Começar (memória / time)
 
 1. Abra `vault/` no **Obsidian** (Open folder as vault)
 2. Leia `AGENTS.md` + `vault/00-Home/Collaborator Onboarding.md`
