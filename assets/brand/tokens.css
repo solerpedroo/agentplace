@@ -1,0 +1,39 @@
+:root {
+  /* Marca */
+  --ap-navy: #08152c;
+  --ap-cobalt: #225db9;
+  --ap-lime: #d4fb81;
+  --ap-ice: #eef4ff;
+  --ap-white: #ffffff;
+
+  /* Interface clara */
+  --ap-background: #f6f8fc;
+  --ap-surface: var(--ap-white);
+  --ap-text: #12203a;
+  --ap-text-muted: #4b5e7b;
+  --ap-border: #d6e0ef;
+  --ap-input-border: #7c91ad;
+  --ap-action: var(--ap-cobalt);
+  --ap-action-hover: #194a98;
+  --ap-on-action: var(--ap-white);
+  --ap-focus: var(--ap-cobalt);
+  --ap-pulse-surface: var(--ap-navy);
+  --ap-pulse-text: var(--ap-ice);
+  --ap-pulse-accent: var(--ap-lime);
+
+  /* Estados. Use o texto sobre a superfície do próprio estado. */
+  --ap-success: #146044;
+  --ap-success-surface: #e5f6ee;
+  --ap-warning: #79430a;
+  --ap-warning-surface: #fff1d6;
+  --ap-danger: #a12c3b;
+  --ap-danger-surface: #fce9ed;
+
+  --ap-font-sans: Geist, system-ui, sans-serif;
+  --ap-font-mono: "Geist Mono", ui-monospace, monospace;
+  --ap-radius-control: 8px;
+  --ap-radius-panel: 16px;
+  --ap-duration-fast: 160ms;
+  --ap-duration-normal: 240ms;
+  --ap-ease: cubic-bezier(.22, .75, .25, 1);
+}
