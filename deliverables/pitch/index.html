@@ -7,113 +7,235 @@
 <title>AgentPlace · Pitch Supernova</title>
 <link rel="icon" type="image/svg+xml" href="../../assets/brand/simbolo-agentplace.svg">
 <link rel="stylesheet" href="../../assets/brand/tokens.css">
-<link rel="stylesheet" href="slides.css">
-<script src="slides.js" defer></script>
+<link rel="stylesheet" href="slides.css?v=grafico-projecao">
+<script src="slides.js?v=12" defer></script>
 </head>
 <body>
 <main class="stage" aria-label="Pitch do AgentPlace">
-  <section class="slide dark photo opening" data-name="A decisão" data-time="0:00" data-note="Você contrataria este agente de IA? Imagine uma loja testando uma ferramenta para organizar seus chamados. Ela acelera a triagem, mas manda um pagamento duplicado e urgente para a fila geral. O AgentPlace ajuda o gestor a decidir se vale pagar por essa automação.">
-    <header><img class="brand-logo" src="../../assets/brand/logo-agentplace-inverso.svg" alt="AgentPlace"><span>SEBRAE SUPERNOVA · IDEAÇÃO</span></header>
-    <div class="split cover">
-      <div><h1>Você contrataria<br>este agente de IA?</h1><p>O agente acelera a triagem de uma loja, mas manda um chamado urgente à fila errada.</p></div>
-      <div class="ticket">
-        <small>CHAMADO FICTÍCIO · 027</small>
-        <h3>Pagamento duplicado</h3>
-        <dl><dt>Fila sugerida pelo agente</dt><dd>Atendimento geral</dd><dt>Fila esperada pelo operador</dt><dd class="expected-queue">Financeiro · urgente</dd></dl>
+  <section class="slide light opening" data-name="A decisão" data-time="0:00" data-note="Você contrataria este agente? No fechamento mensal, um recibo borrado deveria ir para o financeiro. O agente enviou para operações. Alguém ainda precisa encontrar o erro e corrigir a classificação. Criamos o AgentPlace para ajudar o gestor a decidir se vale automatizar essa rotina.">
+    <header><img class="brand-logo" src="../../assets/brand/logo-agentplace.svg" alt="AgentPlace"><span>SEBRAE SUPERNOVA · IDEAÇÃO</span></header>
+    <div class="cover-composition">
+      <div><p class="cover-context">Triagem de documentos</p><h1>Você contrataria<br>este agente?</h1></div>
+      <div class="receipt-story" role="img" aria-label="O recibo borrado deveria ir para Financeiro. O agente o classificou como Operações.">
+        <div class="receipt" aria-hidden="true">
+          <small>RECIBO C04</small>
+          <div class="receipt-lines"><i></i><i></i><i></i><i></i></div>
+          <span>Imagem borrada</span>
+          <div class="receipt-barcode"></div>
+        </div>
+        <div class="label-stack" aria-hidden="true">
+          <div class="route wrong"><small>Classificação do agente</small><b>Operações</b></div>
+          <div class="route right"><small>Resposta esperada</small><b>Financeiro</b></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="slide light" data-name="Quem compra" data-time="0:19" data-note="Quem aprova a compra quer saber quanto trabalho a equipe ainda terá. Quem executa a tarefa sabe quais erros viram retrabalho. Isso vale para uma loja que organiza chamados, para o financeiro que confere pagamentos e para um time de software que investiga falhas.">
+  <section class="slide light" data-name="Quem compra" data-time="0:19" data-note="No fechamento mensal, o analista confere o que falta e o que veio de outro mês. O sócio decide se contratará ajuda para essa rotina. Em Capanema, quinze de dezoito respondentes de uma pesquisa local de 2017 disseram complementar documentos após o recebimento.">
     <header><img class="brand-logo" src="../../assets/brand/logo-agentplace.svg" alt="AgentPlace"><span>PROBLEMA E PÚBLICO</span></header>
-    <div class="audience-layout">
-      <div>
-        <h2>Quanto trabalho ainda sobra?</h2>
-        <p>O gestor aprova a compra. Quem faz a tarefa sabe quais erros viram retrabalho.</p>
-        <p class="footnote">O piloto depende de uma tarefa recorrente, um operador e um comprador acessível.</p>
-      </div>
-      <dl class="routine-list">
-        <div><dt>Atendimento</dt><dd>Encaminhar chamados sem atrasar urgências.</dd></div>
-        <div><dt>Finanças</dt><dd>Conferir pagamentos e identificar divergências.</dd></div>
-        <div><dt>Software</dt><dd>Agrupar relatos duplicados antes de investigar falhas.</dd></div>
-      </dl>
+    <h2>O gargalo está na rotina</h2>
+    <ol class="work-flow" aria-label="Rotina de conferência documental">
+      <li><span class="work-symbol papers" aria-hidden="true"><i></i><i></i><i></i></span><strong>Receber</strong><small>Notas, recibos, contratos</small></li>
+      <li><span class="work-symbol categorize" aria-hidden="true"><i></i><i></i><i></i></span><strong>Conferir</strong><small>Identificar o que falta</small></li>
+      <li><span class="work-symbol rework" aria-hidden="true">↶</span><strong>Reabrir</strong><small>Cobrar ou corrigir pendências</small></li>
+    </ol>
+    <p class="strip-caption research-evidence"><b>15/18</b><span>respondentes indicaram que complementavam documentos após o recebimento.</span></p>
+    <p class="appendix-source research-reference"><a href="https://congressousp.fipecafi.org/anais/18UspInternational/ArtigosDownload/747.pdf#page=8">Araújo e Cruz · Congresso USP de Contabilidade</a> · Capanema-PA, amostra intencional de 2017</p>
+  </section>
+
+  <section class="slide light product" data-name="Marketplace e Pulse" data-time="0:41" data-note="Fornecedores publicam agentes com tarefa, preço e integrações. O Pulse, produto do AgentPlace, compara um agente por vez com a rotina atual. A demo guiada apresenta catálogo, teste e relatório. O gestor decide se compra. Com a contratação, o Pulse revê os resultados após trinta dias de uso.">
+    <header><img class="brand-logo" src="../../assets/brand/logo-agentplace.svg" alt="AgentPlace"><span>SOLUÇÃO</span></header>
+    <h2>Do catálogo <em>ao teste</em></h2>
+    <div class="product-composition">
+      <figure class="product-shot">
+        <div class="capture-frame"><img src="assets/captura-catalogo-mvp.webp" alt="Catálogo do MVP com três agentes de triagem documental, preços e precisão declarada."></div>
+        <figcaption>Catálogo do MVP · agentes fictícios · Demo guiada em 3 etapas</figcaption>
+      </figure>
+      <ol class="actors">
+        <li><span>01</span><div><strong>Fornecedor</strong><small>Publica o agente</small></div></li>
+        <li class="pulse-actor"><span>02</span><div><strong>Pulse</strong><small>Compara custo e qualidade</small></div></li>
+        <li><span>03</span><div><strong>Comprador</strong><small>Decide se contrata</small></div></li>
+      </ol>
     </div>
   </section>
 
-  <section class="slide dark" data-name="Marketplace e Pulse" data-time="0:41" data-note="Desenvolvedores e empresas de software publicam seus agentes no AgentPlace com preço e integrações. O Pulse, produto do AgentPlace, mede a rotina e testa um agente compatível. O gestor decide se contrata. Após trinta dias de implantação, o Pulse compara o resultado real com o previsto.">
-    <header><img class="brand-logo" src="../../assets/brand/logo-agentplace-inverso.svg" alt="AgentPlace"><span>SOLUÇÃO</span></header>
-    <h2>O fornecedor cria o agente.<br><em>O Pulse testa se ele serve ao cliente.</em></h2>
-    <div class="columns process">
-      <article><small>01 · FORNECEDOR</small><h3>Publica</h3><p>Publica tarefa, preço, limites e sistemas compatíveis. Mantém o agente após a venda.</p></article>
-      <article><small>02 · PULSE</small><h3>Compara</h3><p>Em até sete dias, mede a rotina, testa com dados autorizados ou fictícios e estima o retorno.</p></article>
-      <article><small>03 · COMPRADOR</small><h3>Decide</h3><p>Aprova a compra. Após 30 dias, o Pulse compara o ganho real com o previsto e sugere ajustes.</p></article>
-    </div>
-  </section>
-
-  <section class="slide dark" data-name="Demonstração" data-time="1:02" data-note="Neste exemplo simulado, a triagem cai de oitenta para cinquenta minutos, incluindo a revisão humana. Só que uma urgência vai para a fila errada. O gestor definiu que nenhuma poderia passar. Por isso, o Pulse recomenda adiar a compra, corrigir a triagem e repetir o teste.">
-    <header><img class="brand-logo" src="../../assets/brand/logo-agentplace-inverso.svg" alt="AgentPlace"><span>DEMONSTRAÇÃO ILUSTRATIVA · DADOS FICTÍCIOS</span></header>
-    <h2>O teste ficou mais rápido.<br>Você compraria?</h2>
-    <div class="split demo">
-      <div class="metrics">
-        <p>Mesmo lote fictício de 20 chamados</p>
-        <div class="time-row"><span>Triagem manual <b>80 min</b></span><div class="time-track" aria-hidden="true"><i></i></div></div>
-        <div class="time-row assisted"><span>Agente + revisão humana <b>50 min</b></span><div class="time-track" aria-hidden="true"><i></i></div></div>
-        <span class="error-row">Urgências na fila errada <b>1</b></span>
-      </div>
-      <div class="decision">
-        <small>RECOMENDAÇÃO DO PULSE</small>
-        <h3>Adiar a compra</h3>
-        <p>O gestor aceita zero urgências na fila errada neste lote. Corrigir a triagem e repetir o teste.</p>
+  <section class="slide light proof-slide" data-name="Demonstração" data-time="1:02" data-note="No teste fictício, o agente acerta dez de doze, abaixo da meta de noventa por cento. Mesmo com custo mensal estimado de mil e quatrocentos reais, ante vinte mil na rotina simulada, o Pulse recomenda ajustar e retestar. Os custos dependem das premissas de volume e revisão.">
+    <header><img class="brand-logo" src="../../assets/brand/logo-agentplace.svg" alt="AgentPlace"><span>DEMONSTRAÇÃO ILUSTRATIVA · DADOS FICTÍCIOS</span></header>
+    <h2>Mais barato. <em>Abaixo da meta.</em></h2>
+    <div class="proof-composition">
+      <figure class="product-shot report-shot">
+        <div class="capture-frame"><img src="assets/captura-relatorio-mvp.webp" alt="Relatório do MVP para o DocTriage Prime. O custo estimado passa de R$ 20.000 para R$ 1.409 por mês."></div>
+        <figcaption class="report-caption"><strong>R$ 20.000 → R$ 1.409</strong><a href="assets/captura-relatorio-mvp.webp">Projeção do MVP · 2.000 documentos/mês</a></figcaption>
+      </figure>
+      <div class="proof">
+        <div class="proof-score"><b>10/12</b><small>acertos · meta 90%</small></div>
+        <div class="document-grid" aria-hidden="true">
+          <i></i><i></i><i></i><i class="miss"></i><i></i><i></i><i class="miss"></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <span class="error-row"><span>2 classificações incorretas</span><span>0 erros críticos</span></span>
+        <div class="decision"><small>Pulse recomenda</small><h3>Ajustar e retestar</h3></div>
       </div>
     </div>
   </section>
 
-  <section class="slide light" data-name="Modelo de receita" data-time="1:24" data-note="Nesta simulação, o cliente paga quinhentos reais. Quatrocentos vão ao fornecedor e cem são a comissão do AgentPlace. Após os custos variáveis, sobram cinquenta e cinco reais por mês. Se cinco testes gerarem uma venda, levamos cerca de cinco meses e meio para recuperar só o custo dos testes.">
+  <section class="slide light finance" data-name="Modelo de receita" data-time="1:24" data-note="No cenário comercial, dois mil documentos a quarenta e dois centavos somam oitocentos e quarenta reais. Seiscentos e setenta e dois vão ao fornecedor. A contribuição da plataforma seria de noventa e oito reais por mês. Com custo de aquisição de trezentos e cinquenta por conta, a recuperação estimada é de três meses e meio.">
     <header><img class="brand-logo" src="../../assets/brand/logo-agentplace.svg" alt="AgentPlace"><span>MODELO DE NEGÓCIO</span></header>
-    <h2>Quanto sobra de uma venda?</h2>
-    <div class="sales-breakdown">
-      <div class="total"><b>R$ 500</b><span>pagos pelo cliente</span></div>
-      <div class="revenue-split">
-        <div class="revenue-bar" aria-hidden="true"><i></i><i></i></div>
-        <div class="revenue-labels"><span><b>R$ 400</b> · Repasse ao fornecedor</span><span><b>R$ 100</b> · Receita do AgentPlace</span></div>
+    <h2>Para onde vão os R$ 840?</h2>
+    <p class="price-basis">2.000 documentos × R$ 0,42 · cenário hipotético</p>
+    <div class="payment-visual">
+      <div class="payment-track">
+        <div><b>R$ 672</b><small>Fornecedor · 80%</small></div>
+        <div><b>R$ 168</b><small>AgentPlace · 20%</small></div>
+      </div>
+      <div class="payment-outcomes">
+        <div><span>− R$ 70 custos variáveis</span><b>R$ 98</b><small>Contribuição por mês</small></div>
+        <div><span>R$ 350 de aquisição ÷ R$ 98/mês</span><b>~3,6 meses</b><small>Para recuperar a aquisição</small></div>
       </div>
     </div>
-    <div class="margin-detail">
-      <div><small>CONTRIBUIÇÃO MENSAL</small><p><strong>R$ 55</strong> após R$ 45 de custo variável por conta</p></div>
-      <div><small>RECUPERAÇÃO DOS TESTES</small><p><strong>~5,5 meses</strong> se 5 testes de R$ 60 gerarem uma venda</p></div>
-    </div>
-    <p class="footnote">Simulação com comissão de 20%. Exclui custos fixos e demais custos de aquisição.</p>
+    <p class="fineprint"><a href="https://registro.br/dominio">Domínio .br R$ 40/ano</a> · <a href="https://vercel.com/pricing">Vercel Pro a partir de US$ 20/mês</a> · <a href="../modelo-financeiro-agentplace.xlsx">Modelo financeiro e fontes</a></p>
   </section>
 
-  <section class="slide light growth" data-name="Entrada e expansão" data-time="1:47" data-note="Começamos por indicação e contato direto com gestores. Escolhemos uma tarefa recorrente, encontramos um fornecedor compatível e apresentamos o resultado ao comprador. Depois, buscamos um segundo cliente com a mesma rotina para medir o que conseguimos reaproveitar e quanto custa adaptar a integração.">
+  <section class="slide light growth" data-name="Entrada e expansão" data-time="1:47" data-note="Começamos com doze escritórios a abordar em Campinas e buscamos repetir a operação em um segundo cliente. No cenário financeiro, dez contas geram mil seiscentos e oitenta reais em comissão mensal. Com cem contas, seriam dezesseis mil e oitocentos reais. São projeções, sujeitas à validação comercial.">
     <header><img class="brand-logo" src="../../assets/brand/logo-agentplace.svg" alt="AgentPlace"><span>ENTRADA E EXPANSÃO</span></header>
-    <h2>A segunda venda mostra<br>o que conseguimos repetir</h2>
-    <div class="columns process">
-      <article><small>PRIMEIRO CLIENTE</small><h3>Uma tarefa</h3><p>Contato direto ou indicação. Confirmar dor, volume e orçamento.</p></article>
-      <article><small>PRIMEIRO FORNECEDOR</small><h3>Um teste útil</h3><p>Escolher um agente compatível e levar o resultado ao decisor.</p></article>
-      <article><small>SEGUNDO CLIENTE</small><h3>Uma repetição</h3><p>Reaproveitar o protocolo de teste e medir quanto custa adaptar a integração.</p></article>
+    <h2>Da primeira prova à repetição</h2>
+    <ol class="roadmap">
+      <li><small>Agora</small><div class="road-dot" aria-hidden="true"></div><strong>MVP</strong><span>Teste sintético</span></li>
+      <li><small>Dias 1–30 · meta</small><div class="road-dot" aria-hidden="true"></div><strong>Piloto</strong><span>12 escritórios a abordar<br>Teste supervisionado + proposta</span></li>
+      <li><small>Dias 31–90 · meta</small><div class="road-dot" aria-hidden="true"></div><strong>Replicação</strong><span>Segundo cliente<br>Latência, carga e custo</span></li>
+    </ol>
+    <figure class="growth-chart" aria-label="Comissão mensal projetada de 1.680 reais para 10 contas e 16.800 reais para 100 contas">
+      <figcaption>Comissão mensal projetada <small>Cenários hipotéticos · sem prazo definido</small></figcaption>
+      <div class="growth-bars">
+        <div><span>10 contas</span><i><b style="width:10%"></b></i><strong>R$ 1.680</strong></div>
+        <div><span>100 contas</span><i><b style="width:100%"></b></i><strong>R$ 16.800</strong></div>
+      </div>
+    </figure>
+    <p class="appendix-source research-reference">Recrutamento em Campinas e região · <a href="https://sesconcampinas.org.br/regiao-de-campinas/">Diretório Sescon Campinas</a></p>
+  </section>
+
+  <section class="slide light validation" data-name="O piloto" data-time="2:07" data-note="Primeiro vamos medir o retrabalho atual. Depois, o operador compara os lotes com e sem ajuda, e o gestor responde a uma proposta. Para usar documentos reais, definimos finalidade, acesso e descarte. O operador revisa o resultado antes de qualquer ação.">
+    <header><img class="brand-logo" src="../../assets/brand/logo-agentplace.svg" alt="AgentPlace"><span>VALIDAÇÃO · ETAPAS PLANEJADAS</span></header>
+    <h2>O que o piloto precisa provar</h2>
+    <ol class="evidence-flow">
+      <li><span class="evidence-mark" aria-hidden="true"></span><strong>Dor recorrente</strong><small>Último caso de retrabalho</small></li>
+      <li><span class="evidence-mark" aria-hidden="true"></span><strong>Ganho líquido</strong><small>Tempo com revisão e erros</small></li>
+      <li><span class="evidence-mark" aria-hidden="true"></span><strong>Decisão de compra</strong><small>Resposta a uma proposta</small></li>
+    </ol>
+    <p class="strip-caption"><b>Dados do piloto</b> <span aria-hidden="true">·</span> Finalidade, acesso mínimo e descarte acordados.</p>
+  </section>
+
+  <section class="slide light closing" data-name="Convite ao piloto" data-time="2:28" data-note="Buscamos um gestor com uma rotina de conferência recorrente e um fornecedor com um agente pronto para teste supervisionado. Com uma amostra e um critério de aceitação, mostramos o que precisaria melhorar para a compra fazer sentido.">
+    <header><img class="brand-logo" src="../../assets/brand/logo-agentplace.svg" alt="AgentPlace"><span>CONVITE AO PILOTO</span></header>
+    <h2>Vamos testar <em>na sua rotina?</em></h2>
+    <div class="pilot-flow">
+      <dl class="pilot-inputs">
+        <div>
+          <dt><span class="pilot-icon pilot-document" aria-hidden="true"></span>Escritório contábil</dt>
+          <dd>Uma rotina e uma amostra</dd>
+        </div>
+        <div>
+          <dt><span class="pilot-icon pilot-chip" aria-hidden="true"></span>Fornecedor</dt>
+          <dd>Um agente pronto para teste</dd>
+        </div>
+      </dl>
+      <div class="pilot-join" aria-hidden="true"></div>
+      <div class="pilot-outcome">
+        <img src="../../assets/brand/simbolo-agentplace.svg" alt="">
+        <div><strong>Teste supervisionado</strong><span>O gestor define o critério de aceitação</span></div>
+      </div>
     </div>
   </section>
-
-  <section class="slide dark" data-name="O piloto" data-time="2:07" data-note="Estamos em ideação. Primeiro, vamos confirmar com compradores e operadores onde o erro gera retrabalho. Depois, vamos comparar a rotina atual com o agente e medir tempo e falhas. Por fim, o gestor recebe uma proposta com preço. Se houver implantação, voltamos após trinta dias.">
-    <header><img class="brand-logo" src="../../assets/brand/logo-agentplace-inverso.svg" alt="AgentPlace"><span>VALIDAÇÃO · ETAPAS PLANEJADAS</span></header>
-    <h2>O que o primeiro piloto<br>precisa demonstrar</h2>
-    <ol class="check"><li><b>A dor se repete.</b><span>Entrevistas sobre o último caso e seu custo.</span></li><li><b>O teste supera a rotina atual.</b><span>Comparar com a rotina manual ou a função que o cliente já usa. Medir tempo líquido e erros críticos.</span></li><li><b>O gestor decide diante do preço.</b><span>Registrar aceite ou recusa. Se houver implantação, repetir a medição após 30 dias.</span></li></ol>
+  <section class="slide light appendix competition" data-name="Concorrentes e alternativas" data-note="O MVP mostra critérios, revisão caso a caso, comparação de custo e recomendação de compra ou reteste. A equipe também informa a entrega da revisão em trinta dias. Os X se referem ao escopo dos fluxos de coleta e validação publicados. Os traços indicam que a pesquisa não verificou a função.">
+    <header><img class="brand-logo" src="../../assets/brand/logo-agentplace.svg" alt="AgentPlace"><span>APOIO · CONCORRÊNCIA</span></header>
+    <h2>A vantagem do Pulse na decisão de compra</h2>
+    <p class="competitive-scope">Pulse comparado aos fluxos publicados de coleta e validação documental.</p>
+    <table class="comparison-matrix" aria-label="Comparação documental dos concorrentes">
+      <colgroup><col class="feature-column"><col class="our-column"><col span="5"></colgroup>
+      <thead><tr><th scope="col">Capacidade</th><th scope="col"><img src="../../assets/brand/logo-agentplace.svg" alt="AgentPlace"></th><th scope="col"><a href="https://www.dominiosistemas.com.br/solucoes/dominio-pro/modulos/portal-do-cliente/"><img src="assets/concorrentes/dominio.webp" alt=""><span>Domínio/ONVIO</span></a></th><th scope="col"><a href="https://ajuda.omie.com.br/pt-BR/articles/15209365-omie-g-click-obrigacao-conhecendo-a-solicitacao-e-cobranca-automatica-de-documentos"><img src="assets/concorrentes/omie.webp" alt=""><span>Omie.G-Click</span></a></th><th scope="col"><a href="https://acessorias.com/site/funcionalidade/acessorias-docs/"><img src="assets/concorrentes/acessorias.webp" alt=""><span>Acessórias Docs</span></a></th><th scope="col"><a href="https://ajuda.nibo.com.br/pt-BR/articles/9882191-envio-de-documentos-pelo-cliente-do-contador"><img src="assets/concorrentes/nibo.webp" alt=""><span>Nibo Docs</span></a></th><th scope="col"><a href="https://bentifiles.com/docs/enviar/como-funciona-a-validacao"><img src="assets/concorrentes/bentifiles.webp" alt=""><span>Bentifiles</span></a></th></tr></thead>
+      <tbody>
+        <tr class="competitive-edge"><th scope="row">Critérios antes do teste</th><td><span class="matrix-mark yes" role="img" aria-label="Documentado ou demonstrado" title="Documentado ou demonstrado">✓</span></td><td><span class="matrix-mark unknown" role="img" aria-label="Não verificado" title="Não verificado">—</span></td><td><span class="matrix-mark unknown" role="img" aria-label="Não verificado" title="Não verificado">—</span></td><td><span class="matrix-mark unknown" role="img" aria-label="Não verificado" title="Não verificado">—</span></td><td><span class="matrix-mark unknown" role="img" aria-label="Não verificado" title="Não verificado">—</span></td><td><span class="matrix-mark unknown" role="img" aria-label="Não verificado" title="Não verificado">—</span></td></tr>
+        <tr class="competitive-edge"><th scope="row">Revisão caso a caso</th><td><span class="matrix-mark yes" role="img" aria-label="Documentado ou demonstrado" title="Documentado ou demonstrado">✓</span></td><td><span class="matrix-mark unknown" role="img" aria-label="Não verificado" title="Não verificado">—</span></td><td><span class="matrix-mark unknown" role="img" aria-label="Não verificado" title="Não verificado">—</span></td><td><span class="matrix-mark unknown" role="img" aria-label="Não verificado" title="Não verificado">—</span></td><td><span class="matrix-mark unknown" role="img" aria-label="Não verificado" title="Não verificado">—</span></td><td><span class="matrix-mark unknown" role="img" aria-label="Não verificado" title="Não verificado">—</span></td></tr>
+        <tr class="competitive-edge"><th scope="row">Compara custo antes da compra</th><td><span class="matrix-mark yes" role="img" aria-label="Documentado ou demonstrado" title="Documentado ou demonstrado">✓</span></td><td><span class="matrix-mark unknown" role="img" aria-label="Não verificado" title="Não verificado">—</span></td><td><span class="matrix-mark unknown" role="img" aria-label="Não verificado" title="Não verificado">—</span></td><td><span class="matrix-mark unknown" role="img" aria-label="Não verificado" title="Não verificado">—</span></td><td><span class="matrix-mark unknown" role="img" aria-label="Não verificado" title="Não verificado">—</span></td><td><span class="matrix-mark no" role="img" aria-label="Fora do fluxo documentado" title="A validação documentada do Bentifiles verifica apenas a legibilidade da imagem">×</span></td></tr>
+        <tr class="competitive-edge decision-row"><th scope="row">Recomenda contratar ou retestar</th><td><span class="matrix-mark yes" role="img" aria-label="Documentado ou demonstrado" title="Documentado ou demonstrado">✓</span></td><td><span class="matrix-mark no" role="img" aria-label="Fora do fluxo documentado" title="O Portal do Cliente documenta solicitações e compartilhamento de arquivos.">×</span></td><td><span class="matrix-mark no" role="img" aria-label="Fora do fluxo documentado" title="O fluxo de Obrigações documenta a coleta de anexos e a notificação ao responsável.">×</span></td><td><span class="matrix-mark no" role="img" aria-label="Fora do fluxo documentado" title="O fluxo do Acessórias Docs documenta solicitações, cobranças e acompanhamento de entregas.">×</span></td><td><span class="matrix-mark no" role="img" aria-label="Fora do fluxo documentado" title="O envio no Nibo Docs documenta anexos e status de conclusão por pedido.">×</span></td><td><span class="matrix-mark no" role="img" aria-label="Fora do fluxo documentado" title="A validação documentada do Bentifiles verifica apenas a legibilidade da imagem">×</span></td></tr>
+        <tr class="competitive-edge"><th scope="row">Revê o resultado após 30 dias</th><td><span class="matrix-mark yes" role="img" aria-label="Disponível segundo a equipe" title="Revisão após 30 dias informada como entregue pela equipe">✓</span></td><td><span class="matrix-mark unknown" role="img" aria-label="Não verificado" title="Não verificado">—</span></td><td><span class="matrix-mark unknown" role="img" aria-label="Não verificado" title="Não verificado">—</span></td><td><span class="matrix-mark unknown" role="img" aria-label="Não verificado" title="Não verificado">—</span></td><td><span class="matrix-mark unknown" role="img" aria-label="Não verificado" title="Não verificado">—</span></td><td><span class="matrix-mark unknown" role="img" aria-label="Não verificado" title="Não verificado">—</span></td></tr>
+      </tbody>
+    </table>
+    <ul class="matrix-legend" aria-label="Legenda">
+      <li><span class="matrix-mark yes" aria-hidden="true">✓</span> Disponível ou documentado</li>
+      <li><span class="matrix-mark unknown" aria-hidden="true">—</span> Não verificado</li>
+      <li><span class="matrix-mark no" aria-hidden="true">×</span> Fora do fluxo documentado</li>
+    </ul>
+    <p class="appendix-source">Fontes nos logos · <a href="../../docs/pesquisa_Mercado/publico_alvo/pesquisa-mercado-validacao-pulse.md">Pesquisa AgentPlace</a>, 30/11/2026 · Revisão de 30 dias informada pela equipe</p>
   </section>
 
-  <section class="slide dark photo closing" data-name="Convite ao piloto" data-time="2:28" data-note="Buscamos gestores com uma tarefa recorrente que possam medir e fornecedores com agentes prontos para um teste supervisionado. Com o Pulse, queremos ajudar cada gestor a decidir qual automação vale levar para a operação. Qual tarefa da sua equipe você colocaria à prova?">
-    <header><img class="brand-logo" src="../../assets/brand/logo-agentplace-inverso.svg" alt="AgentPlace"><span>CONVITE AO PILOTO</span></header>
-    <h2>Qual tarefa da sua equipe<br>você colocaria à prova?</h2>
-    <p>Buscamos gestores com uma rotina mensurável e fornecedores com agentes prontos para teste supervisionado.</p>
+  <section class="slide light appendix differentiation" data-name="Diferencial do Pulse" data-note="O Pulse testa o agente na rotina do cliente e compara o desempenho com as metas. No MVP, dez acertos em doze documentos sintéticos levaram à recomendação de ajustar e retestar. Se houver contratação, a revisão em trinta dias confronta a estimativa com o resultado em uso. Qualidade, tempo e custo orientam a decisão de manter ou ajustar a automação. Ainda precisamos medir esse ciclo em um cliente.">
+    <header><img class="brand-logo" src="../../assets/brand/logo-agentplace.svg" alt="AgentPlace"><span>APOIO · DIFERENCIAL</span></header>
+    <h2>O teste orienta a compra.<br><em>A revisão mede o resultado.</em></h2>
+    <div class="pulse-decision">
+      <div class="pulse-sample">
+        <small>TESTE SINTÉTICO DO MVP</small>
+        <strong>10<span>/12</span></strong>
+        <div class="sample-dots" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <p>Acertos · meta de 90%</p>
+      </div>
+      <div class="pulse-fork" aria-hidden="true"></div>
+      <div class="pulse-branches">
+        <div class="pulse-retest"><small>ABAIXO DA META · CASO DO MVP</small><strong>Ajustar e retestar</strong></div>
+        <div class="pulse-buy"><small>ATENDE AOS CRITÉRIOS</small><strong>Gestor decide se contrata</strong></div>
+      </div>
+      <div class="pulse-forward" aria-hidden="true">→</div>
+      <div class="pulse-review">
+        <small>SE HOUVER CONTRATAÇÃO</small>
+        <strong>30 <span>dias</span></strong>
+        <p>Previsto × observado</p>
+        <span>Qualidade · tempo · custo</span>
+      </div>
+    </div>
+    <p class="appendix-source"><a href="assets/captura-relatorio-mvp.webp">Relatório do teste sintético</a> · Revisão de 30 dias informada pela equipe</p>
+  </section>
+
+  <section class="slide light appendix market" data-name="Pesquisa de mercado" data-note="Em 30 de novembro de 2026, o CFC registrava 107.721 organizações contábeis ativas no Brasil e 29.933 em São Paulo. Isso contextualiza o setor. Para a primeira rodada, queremos abordar 12 escritórios de Campinas e região, usando o diretório do Sescon. A pesquisa de campo ainda vai medir quantos são elegíveis e quantos aceitam testar ou pagar.">
+    <header><img class="brand-logo" src="../../assets/brand/logo-agentplace.svg" alt="AgentPlace"><span>APOIO · MERCADO</span></header>
+    <h2>Onde faz sentido começar?</h2>
+    <div class="market-composition">
+      <figure class="market-base">
+        <figcaption>Organizações contábeis ativas</figcaption>
+        <div class="market-chart">
+          <div class="market-ring"><b>27,79%</b><span>em São Paulo</span></div>
+          <dl class="market-legend">
+            <div><dt>Brasil · total</dt><dd>107.721</dd></div>
+            <div><dt>São Paulo</dt><dd>29.933</dd></div>
+          </dl>
+        </div>
+      </figure>
+      <div class="market-local">
+        <small>CAMPINAS E REGIÃO</small>
+        <div class="market-target"><b>12</b><strong>escritórios<br>para abordar</strong></div>
+        <span>Meta da primeira rodada</span>
+        <div class="market-prospects" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <p class="appendix-source"><a href="https://www3.cfc.org.br/spw/crcs/ConselhoRegionalAtivo.aspx">CFC, consulta de 30/11/2026</a> · <a href="https://sesconcampinas.org.br/regiao-de-campinas/">Diretório Sescon Campinas</a></p>
+  </section>
+
+  <section class="slide light thank-you" data-name="Agradecimento" data-time="2:44" data-note="Agradecemos ao Sebrae Supernova e à banca pela atenção.">
+    <header><img class="brand-logo" src="../../assets/brand/logo-agentplace.svg" alt="AgentPlace"><span>SEBRAE SUPERNOVA</span></header>
+    <div class="thanks-composition">
+      <h2>Muito<br><em>obrigado.</em></h2>
+      <div class="thanks-mark" aria-hidden="true"><img src="../../assets/brand/simbolo-agentplace.svg" alt=""></div>
+    </div>
   </section>
 </main>
 
 <nav aria-label="Controles da apresentação">
-  <progress id="progress" aria-label="Progresso da apresentação" max="8" value="1"></progress>
+  <progress id="progress" aria-label="Progresso da apresentação" max="12" value="1"></progress>
   <button id="previous" aria-label="Slide anterior">←</button>
   <span id="counter" aria-live="polite"></span>
   <button id="next" aria-label="Próximo slide">→</button>
   <button id="replay" title="Repetir animações (R)">Repetir</button>
+  <button id="support" title="Abrir ou voltar do material de apoio (A)" aria-pressed="false">Apoio</button>
   <button id="notes">Notas</button>
   <button id="full">Tela cheia</button>
 </nav>

@@ -2,54 +2,58 @@
 
 **Duração-alvo: 2min48s.** Os horários indicam quando avançar. Use as indicações de cena durante o ensaio. Abra a [apresentação interativa](index.html) e pressione **N** para consultar as mesmas falas.
 
-## Slide 1 · Você contrataria este agente de IA? · 0:00–0:19
+## Slide 1 · Você contrataria este agente? · 0:00–0:19
 
-**Em cena.** Comece olhando para a câmera. Faça uma pausa breve depois da pergunta inicial e aponte para a diferença entre as duas filas.
+**Em cena.** Comece olhando para a câmera. Faça uma pausa depois da pergunta. Deixe a classificação “Operações” entrar antes de apontar a resposta esperada, “Financeiro”.
 
-> Você contrataria este agente de IA? Imagine uma loja testando uma ferramenta para organizar seus chamados. Ela acelera a triagem, mas manda um pagamento duplicado e urgente para a fila geral. O AgentPlace ajuda o gestor a decidir se vale pagar por essa automação.
+> Você contrataria este agente? No fechamento mensal, um recibo borrado deveria ir para o financeiro. O agente enviou para operações. Alguém ainda precisa encontrar o erro e corrigir a classificação. Criamos o AgentPlace para ajudar o gestor a decidir se vale automatizar essa rotina.
 
-## Slide 2 · Quanto trabalho ainda sobra? · 0:19–0:41
+## Slide 2 · O gargalo está na rotina · 0:19–0:41
 
-**Em cena.** Passe pelos três exemplos sem ler os rótulos. Destaque a diferença entre quem paga e quem conhece a rotina.
+**Em cena.** Percorra o fluxo de receber, conferir e reabrir. Pare em “Reabrir” e aponte o 15/18. Diga de onde veio o dado antes de trazer a hipótese para Campinas.
 
-> Quem aprova a compra quer saber quanto trabalho a equipe ainda terá. Quem executa a tarefa sabe quais erros viram retrabalho. Isso vale para uma loja que organiza chamados, para o financeiro que confere pagamentos e para um time de software que investiga falhas.
+> No fechamento mensal, o analista confere o que falta e o que veio de outro mês. O sócio decide se contratará ajuda para essa rotina. Em Capanema, quinze de dezoito respondentes de uma pesquisa local de 2017 disseram complementar documentos após o recebimento.
 
 ## Slide 3 · Marketplace e Pulse · 0:41–1:02
 
-**Em cena.** Acompanhe a entrada das três etapas. Dê ênfase a “produto do AgentPlace” para deixar clara a origem do Pulse.
+**Em cena.** Mostre primeiro a captura do catálogo. Passe do fornecedor ao comprador à medida que as etapas aparecem. Dê ênfase a “produto do AgentPlace” para deixar clara a origem do Pulse.
 
-> Desenvolvedores e empresas de software publicam seus agentes no AgentPlace com preço e integrações. O Pulse, produto do AgentPlace, mede a rotina e testa um agente compatível. O gestor decide se contrata. Após trinta dias de implantação, o Pulse compara o resultado real com o previsto.
+> Fornecedores publicam agentes com tarefa, preço e integrações. O Pulse, produto do AgentPlace, compara um agente por vez com a rotina atual. A demo guiada apresenta catálogo, teste e relatório. O gestor decide se compra. Com a contratação, o Pulse revê os resultados após trinta dias de uso.
 
-## Slide 4 · O teste ficou mais rápido. Você compraria? · 1:02–1:24
+## Slide 4 · Mais barato. Abaixo da meta. · 1:02–1:24
 
-**Em cena.** Comece com “Neste exemplo simulado” enquanto as barras avançam. A recomendação aparece automaticamente após o destaque do erro. Diga “adiar a compra” quando o cartão já estiver visível.
+**Em cena.** Comece pela captura do relatório. Quando o lote entrar, aponte para os dez acertos e as duas classificações incorretas. Diga “ajustar e retestar” quando a recomendação estiver visível.
 
-> Neste exemplo simulado, a triagem cai de oitenta para cinquenta minutos, incluindo a revisão humana. Só que uma urgência vai para a fila errada. O gestor definiu que nenhuma poderia passar. Por isso, o Pulse recomenda adiar a compra, corrigir a triagem e repetir o teste.
+> No teste fictício, o agente acerta dez de doze, abaixo da meta de noventa por cento. Mesmo com custo mensal estimado de mil e quatrocentos reais, ante vinte mil na rotina simulada, o Pulse recomenda ajustar e retestar. Os custos dependem das premissas de volume e revisão.
 
-## Slide 5 · Quanto sobra de uma venda? · 1:24–1:47
+## Slide 5 · Para onde vão os R$ 840? · 1:24–1:47
 
 **Em cena.** Mostre primeiro a divisão do pagamento. Depois, leve a atenção para os dois números na parte inferior.
 
-> Nesta simulação, o cliente paga quinhentos reais. Quatrocentos vão ao fornecedor e cem são a comissão do AgentPlace. Após os custos variáveis, sobram cinquenta e cinco reais por mês. Se cinco testes gerarem uma venda, levamos cerca de cinco meses e meio para recuperar só o custo dos testes.
+> No cenário comercial, dois mil documentos a quarenta e dois centavos somam oitocentos e quarenta reais. Seiscentos e setenta e dois vão ao fornecedor. A contribuição da plataforma seria de noventa e oito reais por mês. Com custo de aquisição de trezentos e cinquenta por conta, a recuperação estimada é de três meses e meio.
 
 ## Slide 6 · Entrada e expansão · 1:47–2:07
 
 **Em cena.** Na terceira etapa, faça uma pausa curta antes de “segundo cliente”. Essa é a prova de repetição do modelo.
 
-> Começamos por indicação e contato direto com gestores. Escolhemos uma tarefa recorrente, encontramos um fornecedor compatível e apresentamos o resultado ao comprador. Depois, buscamos um segundo cliente com a mesma rotina para medir o que conseguimos reaproveitar e quanto custa adaptar a integração.
+> Começamos com doze escritórios a abordar em Campinas e buscamos repetir a operação em um segundo cliente. No cenário financeiro, dez contas geram mil seiscentos e oitenta reais em comissão mensal. Com cem contas, seriam dezesseis mil e oitocentos reais. São projeções, sujeitas à validação comercial.
 
-## Slide 7 · O que o primeiro piloto precisa demonstrar · 2:07–2:28
+## Slide 7 · O que o piloto precisa provar · 2:07–2:28
 
-**Em cena.** Diga “estamos em ideação” antes de enumerar as ações. Diferencie o teste proposto do exemplo simulado do slide 4.
+**Em cena.** Separe o que já é demonstrável do que ainda precisa de teste externo. Diferencie o teste proposto do exemplo simulado do slide 4.
 
-> Estamos em ideação. Primeiro, vamos confirmar com compradores e operadores onde o erro gera retrabalho. Depois, vamos comparar a rotina atual com o agente e medir tempo e falhas. Por fim, o gestor recebe uma proposta com preço. Se houver implantação, voltamos após trinta dias.
+> Primeiro vamos medir o retrabalho atual. Depois, o operador compara os lotes com e sem ajuda, e o gestor responde a uma proposta. Para usar documentos reais, definimos finalidade, acesso e descarte. O operador revisa o resultado antes de qualquer ação.
 
-## Slide 8 · Convite ao piloto · 2:28–2:48
+## Slide 8 · Vamos testar na sua rotina? · 2:28–2:44
 
-**Em cena.** Volte o olhar para a câmera. Faça a pergunta final, deixe um breve silêncio e encerre.
+**Em cena.** Volte o olhar para a câmera. Faça o convite. Pressione **End** para ir direto ao agradecimento.
 
-> Buscamos gestores com uma tarefa recorrente que possam medir e fornecedores com agentes prontos para um teste supervisionado. Com o Pulse, queremos ajudar cada gestor a decidir qual automação vale levar para a operação. Qual tarefa da sua equipe você colocaria à prova?
+> Buscamos um gestor com uma rotina de conferência recorrente e um fornecedor com um agente pronto para teste supervisionado. Com uma amostra e um critério de aceitação, mostramos o que precisaria melhorar para a compra fazer sentido.
+
+## Slide 12 · Agradecimento · 2:44–2:48
+
+> Agradecemos ao Sebrae Supernova e à banca pela atenção.
 
 ## Ensaio
 
-Cronometre uma passagem completa. A meta de **2min48s** reserva **12 segundos** até o limite de 3 minutos. Se o tempo estourar, encurte os exemplos do slide 2. Dê tempo para a banca entender o erro do slide 4 e a diferença entre comissão e contribuição no slide 5. [Guia de avaliação e ensaio](avaliacao-e-ensaio.md)
+Cronometre uma passagem completa. A meta de **2min48s** reserva **12 segundos** até o limite de 3 minutos. Se o tempo estourar, encurte os exemplos do slide 2. Dê tempo para a banca entender a meta de qualidade no slide 4 e a diferença entre comissão e contribuição no slide 5. [Guia de avaliação e ensaio](avaliacao-e-ensaio.md)
