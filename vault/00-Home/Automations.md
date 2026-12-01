@@ -15,6 +15,10 @@ O Cursor usa `sessionStart` e o Codex usa `SessionStart`, quando o cliente aceit
 
 Catálogo das automações do AgentPlace para humanos e agentes. Contrato humano também em `AGENTS.md` (raiz do repo).
 
+## CI web
+
+O workflow `.github/workflows/web-ci.yml` valida `apps/web` em pull requests e em pushes para `main`. Usa Node 22 e roda `npm ci`, lint, testes, build e typecheck. A verificação do piloto sintético independe de credenciais de provedores.
+
 ## Gates
 
 ### TRANSCRIPTION_GATE
