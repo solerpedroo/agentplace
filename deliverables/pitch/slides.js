@@ -1,4 +1,6 @@
 const slides = [...document.querySelectorAll(".slide")];
+const pitchLength = slides.findIndex(slide => slide.classList.contains("appendix"));
+const support = document.querySelector("#support");
 const previous = document.querySelector("#previous");
 const next = document.querySelector("#next");
 const counter = document.querySelector("#counter");
@@ -6,6 +8,7 @@ const speaker = document.querySelector("#speaker");
 const progress = document.querySelector("#progress");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let current = -1;
+let lastPitchSlide = 0;
 let slideAnimations = [];
 
 function clearSlideTransition() {
@@ -59,9 +62,13 @@ function showSlide(index) {
     }
     playScene(slides[current]);
   }
+  const inSupport = slides[current].classList.contains("appendix");
+  if (!inSupport) lastPitchSlide = current;
+  progress.max = slides.length;
   progress.value = current + 1;
   previous.disabled = current === 0;
   next.disabled = current === slides.length - 1;
+  support.setAttribute("aria-pressed", String(inSupport));
   counter.textContent = `${current + 1} / ${slides.length}`;
   history.replaceState(null, "", `#${current + 1}`);
 }
@@ -71,13 +78,17 @@ function readHash() {
   showSlide(Number.isInteger(number) ? number - 1 : 0);
 }
 
+function toggleSupport() {
+  showSlide(slides[current].classList.contains("appendix") ? lastPitchSlide : pitchLength);
+}
+
 function toggleNotes() {
   if (speaker.open) {
     speaker.close();
     return;
   }
   const { name, time, note } = slides[current].dataset;
-  document.querySelector("#cue").textContent = `Entrada prevista · ${time}`;
+  document.querySelector("#cue").textContent = time ? `Entrada prevista · ${time}` : "Material de apoio";
   document.querySelector("#note-title").textContent = name;
   document.querySelector("#script").textContent = note;
   speaker.showModal();
@@ -95,6 +106,7 @@ async function toggleFullscreen() {
 previous.addEventListener("click", () => showSlide(current - 1));
 next.addEventListener("click", () => showSlide(current + 1));
 document.querySelector("#replay").addEventListener("click", replayCurrentScene);
+support.addEventListener("click", toggleSupport);
 document.querySelector("#notes").addEventListener("click", toggleNotes);
 document.querySelector("#full").addEventListener("click", toggleFullscreen);
 window.addEventListener("hashchange", readHash);
@@ -111,6 +123,7 @@ window.addEventListener("keydown", (event) => {
   }
   if (key === "f") toggleFullscreen();
   if (key === "n") toggleNotes();
+  if (key === "a" && !event.repeat) toggleSupport();
   if (key === "r" && !event.repeat) replayCurrentScene();
   if (key === "escape") document.body.classList.remove("recording");
 });
