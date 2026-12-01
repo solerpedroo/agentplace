@@ -36,4 +36,10 @@ No slide 9, cinco checks azuis marcam a definição de critérios, a revisão da
 
 O slide 8 usa um diagrama com os dois participantes e o que cada um traz ao teste supervisionado. O slide 9 destaca a linha de recomendação de compra ou reteste na matriz. O slide 10 mostra a bifurcação entre ajustar e retestar, como no teste sintético do MVP, ou seguir para a decisão de compra e revisão após 30 dias. O slide 11 mostra a participação de São Paulo em gráfico de rosca e representa a meta de 12 abordagens com 12 ícones de escritórios. O agradecimento mantém o símbolo oficial do AgentPlace sobre a ilustração em azul claro. Os 12 slides usam fundo claro, texto em azul-marinho e destaques em cobalto. As cores de erro e atenção continuam distintas nas demonstrações e diagramas.
 
+O check pós-mentoria confirmou a demo guiada até o relatório sintético no navegador e reconciliou 10/12, preço por documento, comissão e contribuição. O slide de expansão usa as metas de 30 e 90 dias, e o guia aponta as evidências de campo em aberto e a restrição do art. 20 para o vídeo. [Check final](../../deliverables/pitch/avaliacao-e-ensaio.md#check-final-da-mentoria-de-3011)
+
 [[MOC Product]] · [[modulo-6-pitch-e-dicas-de-apresentacao-videoaula-1-pitch-deck]]
+
+A projeção apresenta cenários mensais de 10 e 100 contas, com receitas de comissão de R$ 1.680 e R$ 16.800, respectivamente. Os marcos de 30 e 90 dias são metas internas e dependem da validação comercial.
+
+O slide 6 apresenta um gráfico de barras para a comissão mensal projetada nos cenários de 10 e 100 contas, sem atribuir prazo de crescimento.
