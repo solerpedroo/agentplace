@@ -9,6 +9,8 @@ e este projeto adere a [Semantic Versioning](https://semver.org/lang/pt-BR/) qua
 
 ### Added
 
+- Pulse Discovery com entrevista de múltiplas rotinas, checagem de inconsistências, aprovação e recomendação explicável por requisitos.
+- Laboratório de triagem de texto sintético com execução local, avaliação independente, revisão humana e três exemplos de decisão.
 - **MVP web** em `apps/web`: landing, marketplace fixture, Pulse Discovery → Trial → Relatório ROI → soft hire, modo demo e metodologia ([[ADR-0004-mvp-web-stack]])
 - Brand kit oficial (cobalto/marinho/lima, Geist, logos) + demo guiada `/demo` com coach de primeiro contato
 
@@ -18,11 +20,15 @@ e este projeto adere a [Semantic Versioning](https://semver.org/lang/pt-BR/) qua
 
 ### Changed
 
+- Recolhe a navegação do workspace e remove o aviso de demonstração do cabeçalho. Identifica a origem dos resultados na demo, na metodologia e no relatório.
+- Separa capacidade liberada, economia projetada e realizada, custos recorrentes, investimento, ROI e payback no relatório Pulse.
 - Mostra na página inicial uma prévia calculada do relatório demonstrativo. Dá prioridade às fichas no catálogo, com preço, precisão declarada, limitações e ordenação.
 - Mostra a próxima ação e o progresso no painel, mantém navegação no celular e conduz o usuário da preparação do teste à recomendação em português.
 
 ### Fixed
 
+- Exibe falhas de gravação do Pulse e só confirma o encerramento do ciclo após salvar.
+- Valida amostras e critérios antes de iniciar o trial, preserva ciclos no histórico local e impede que abrir a demo sobrescreva uma sessão.
 - Preserva a sessão local ao abrir a introdução da demo. O exemplo só carrega ao ser selecionado.
 - Scan do TRANSCRIPTION_GATE agora é **recursivo** (detecta subpastas `videoaulas/` e `aulasAovivo/`)
 - Vault Obsidian (`vault/`) com MOCs, domínio Pulse/Marketplace, templates e protocolo de memória de agentes
@@ -33,3 +39,7 @@ e este projeto adere a [Semantic Versioning](https://semver.org/lang/pt-BR/) qua
 - Pipeline de reuniões: `transcriptions/` (bruto) → `vault/09-Meetings/` (memória), skill `meeting-transcriptions`, MOC Meetings e templates
 - **TRANSCRIPTION_GATE**: skill gate + hooks (`sessionStart` / `afterFileEdit` / `postToolUse`) + scan `.cursor/hooks/transcription-gate-scan.py`; documentado em `AGENTS.md`
 - **Work Sync obrigatório**: tudo que for feito no projeto atualiza o vault; onboarding colaborativo e catálogo de [[Automations]] (`AGENTS.md` + `vault/00-Home/`)
+
+### Security
+
+- Restringe o corpo e o schema da API de narrativa. O endpoint usa formatação determinística local e não consome a cota de um provedor.

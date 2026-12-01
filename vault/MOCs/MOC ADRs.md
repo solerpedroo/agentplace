@@ -14,6 +14,7 @@ status: active
 | [[ADR-0002-obsidian-vault-as-agent-memory]] | Obsidian vault as agent memory | accepted |
 | [[ADR-0003-domain-driven-bounded-contexts]] | Domain-driven bounded contexts | accepted |
 | [[ADR-0004-mvp-web-stack]] | Stack web do MVP (Next/Tailwind/Vercel) | accepted |
+| [[ADR-0005-pulse-synthetic-pilot]] | Diagnóstico operacional e avaliação sintética local | proposed |
 
 Template: [[TPL ADR]]
 
