@@ -11,7 +11,7 @@ AgentPlace · Sebrae Supernova 2026. Plataforma de inteligência operacional: Di
 - **Marketplace:** 9 agentes em 8 categorias; busca, filtros, favoritos, comparação; `executionMode` explícito.
 - **Meus agentes:** frota local com máquina de estados (`fleet-store`) integrada ao hire.
 - **Monitoring + Recalibration:** motores determinísticos + UI `/app/pulse/monitoring` (cenários sintéticos).
-- **Playwright:** `e2e/smoke.spec.ts`, scripts `test:e2e`.
+- **Playwright:** `e2e/smoke.spec.ts` — 4/4 (desktop 1280 + mobile 390) após `npx playwright install chromium`.
 - **Testes:** 54 unitários + build OK.
 
 ## 4. Parcial / pendente P1–P2
