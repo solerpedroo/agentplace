@@ -7,6 +7,12 @@ status: active
 
 # Automations
 
+## Checkpoint de desenvolvimento
+
+A skill `context-manager` retoma e atualiza `CONTEXT.md` da frente em trabalho. Na abertura e retomada, valida o checkpoint contra a branch, o código e os ADRs aceitos. Após mudanças significativas e no fechamento de tarefas com escrita autorizada, registra evidências, pendências e o próximo passo. A memória compartilhada continua no vault conforme [[Work Sync]].
+
+O Cursor usa `sessionStart` e o Codex usa `SessionStart`, quando o cliente aceita e confia no hook do projeto. O comando Python apenas informa o caminho do checkpoint. `AGENTS.md` define o gatilho de fechamento e cobre ambientes sem hooks. A skill canônica está em `.cursor/skills/context-manager/` e tem espelho em `.agents/skills/context-manager/`.
+
 Catálogo das automações do AgentPlace para humanos e agentes. Contrato humano também em `AGENTS.md` (raiz do repo).
 
 ## Gates

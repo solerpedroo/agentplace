@@ -65,6 +65,7 @@ Catálogo vivo no vault: `vault/00-Home/Automations.md`
 |-----------|------|-----------|
 | **TRANSCRIPTION_GATE** | skill `meeting-transcriptions` + hooks | Novo/raw MD em `transcriptions/` → memória em `vault/09-Meetings/` |
 | Hook `sessionStart` | `.cursor/hooks.json` | Escaneia transcriptions pendentes e injeta contexto |
+| Checkpoint `context-manager` | `CONTEXT.md`, `.cursor/hooks.json`, `.codex/hooks.json` | Orienta a retomada da frente e o fechamento com Work Sync |
 | Hook `afterFileEdit` / `postToolUse` | idem | Dispara gate ao editar/criar transcription |
 | Scan CLI | `.cursor/hooks/transcription-gate-scan.py` | Lista pendentes do gate |
 | Rules always/globs | `.cursor/rules/*.mdc` | Normas por área (core always-on) |
@@ -119,11 +120,12 @@ python3 .cursor/hooks/transcription-gate-scan.py
 
 ## Protocolo mínimo (toda sessão)
 
+0. Aplicar `context-manager` na abertura ou retomada. Ler `CONTEXT.md` integralmente quando existir, verificar branch e estado do Git e confrontar o checkpoint com o código e os ADRs.
 1. Abrir `vault/00-Home/Home.md`
 2. Ler MOC da área + ADRs `accepted` (+ `MOC Meetings` se houver alinhamento recente)
 3. Se houver `TRANSCRIPTION_GATE` ou pendentes em `transcriptions/` → processar **antes** de outras tarefas
 4. Executar o trabalho respeitando bounded contexts
-5. **Atualizar o vault** (Work Sync) + session se a sessão for relevante
+5. **Atualizar o vault** (Work Sync) + session se a sessão for relevante. Em tarefas com escrita autorizada, atualizar também `CONTEXT.md` após mudanças significativas e antes de finalizar, incluindo testes e próximo passo.
 6. Registrar ADR / changelog conforme impacto
 7. Se mudou hook/skill/agent → atualizar `Automations.md` (+ espelho `.agents/`)
 8. Nunca versionar segredos ou PII de clientes
