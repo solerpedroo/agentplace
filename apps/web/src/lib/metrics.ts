@@ -4,119 +4,44 @@ import type {
   PulseReport,
   ReportDecision,
   ReportMetrics,
-  SampleCase,
   TrialCaseResult,
+  TrialCriteria,
+  TrialJob,
 } from "@/lib/types";
 
-/** Predição determinística do agente fixture — sem LLM. */
-export function predictForAgent(
-  agentId: string,
-  sample: SampleCase,
-): { predictedLabel: string; criticalError: boolean } {
-  // DocTriage Prime: forte, erra só em scan borrado (c04) e bilíngue (c07)
-  if (agentId === "doc-triage-prime") {
-    if (sample.id === "c04") {
-      return { predictedLabel: "operacoes", criticalError: false };
-    }
-    if (sample.id === "c07") {
-      return { predictedLabel: "operacoes", criticalError: false };
-    }
-    return {
-      predictedLabel: sample.expectedLabel,
-      criticalError: false,
-    };
-  }
+export const ROI_MONTHS = 12;
+export const FINANCIAL_MODEL_VERSION = "cash-v1";
+const DAYS_PER_MONTH = 30;
 
-  // PaperFlow Lite: barato, erra mais e gera erro crítico em c05
-  if (agentId === "paperflow-lite") {
-    if (sample.id === "c04" || sample.id === "c10") {
-      return { predictedLabel: "operacoes", criticalError: false };
-    }
-    if (sample.id === "c07") {
-      return { predictedLabel: "juridico", criticalError: false };
-    }
-    if (sample.id === "c05") {
-      // marca como não-crítico quando era crítico → erro crítico
-      return { predictedLabel: "financeiro", criticalError: true };
-    }
-    if (sample.id === "c09") {
-      return { predictedLabel: "financeiro", criticalError: false };
-    }
-    return {
-      predictedLabel: sample.expectedLabel,
-      criticalError: false,
-    };
-  }
-
-  // Clause Sentinel: quase perfeito em jurídico, overfit — erra checklist/OS
-  if (sample.id === "c09" || sample.id === "c06") {
-    return { predictedLabel: "juridico", criticalError: false };
-  }
-  return {
-    predictedLabel: sample.expectedLabel,
-    criticalError: false,
-  };
-}
-
-export function runAgentOnSample(
-  agentId: string,
-  samples: SampleCase[],
-): TrialCaseResult[] {
-  return samples.map((sample) => {
-    const pred = predictForAgent(agentId, sample);
-    const matched = pred.predictedLabel === sample.expectedLabel;
-    const criticalError =
-      pred.criticalError ||
-      (sample.expectedCritical &&
-        pred.predictedLabel !== sample.expectedLabel);
-    return {
-      caseId: sample.id,
-      predictedLabel: pred.predictedLabel,
-      matched,
-      criticalError,
-      reviewed: false,
-    };
-  });
-}
-
-export function computeMetrics(input: {
+export function computeMetrics({
+  results,
+  discovery,
+}: {
   results: TrialCaseResult[];
   discovery: DiscoverySession;
-  agent: CatalogAgent;
-}): ReportMetrics {
-  const { results, discovery, agent } = input;
+}): ReportMetrics | null {
   const casesTotal = results.length;
-  const casesMatched = results.filter((r) => r.matched).length;
-  const criticalErrors = results.filter((r) => r.criticalError).length;
-  const accuracy = casesTotal ? casesMatched / casesTotal : 0;
-
-  const baselineMinutesTotal =
-    discovery.baselineMinutesPerCase * discovery.monthlyVolume;
-  // Agente: ~0.4 min/caso + 1.5 min revisão humana nos críticos/erros
-  const reviewCases = results.filter((r) => r.criticalError || !r.matched)
-    .length;
-  const reviewShare = casesTotal ? reviewCases / casesTotal : 0;
-  const agentMinutesPerCase = 0.4 + reviewShare * 1.5;
-  const agentMinutesTotal = agentMinutesPerCase * discovery.monthlyVolume;
-  const minutesSaved = Math.max(0, baselineMinutesTotal - agentMinutesTotal);
-
-  const baselineCost =
-    (baselineMinutesTotal / 60) * discovery.baselineHourlyCost;
-  const agentRunCost = agent.pricePerUnit * discovery.monthlyVolume;
-  const agentReviewCost =
-    (agentMinutesTotal / 60) * discovery.baselineHourlyCost * 0.35;
-  const agentCost = agentRunCost + agentReviewCost;
-  const netMonthlySavings = baselineCost - agentCost;
-  const roiMultiple =
-    agentCost > 0 ? netMonthlySavings / agentCost : null;
-  const paybackDays =
-    netMonthlySavings > 0
-      ? Math.ceil((agentCost / netMonthlySavings) * 30)
-      : null;
+  if (!casesTotal) return null;
+  const casesMatched = results.filter((result) => result.matched).length;
+  const operatorCriticalErrors = results.filter((result) => result.operatorCritical).length;
+  const criticalErrors = results.filter((result) => result.criticalError || result.operatorCritical).length;
+  const { baselineMinutesPerCase, baselineHourlyCost, monthlyVolume, economics } = discovery;
+  const baselineMinutesTotal = baselineMinutesPerCase * monthlyVolume;
+  const agentMinutesTotal = economics.humanMinutesPerCase * monthlyVolume;
+  const minutesSaved = baselineMinutesTotal - agentMinutesTotal;
+  const laborValue = (minutesSaved / 60) * baselineHourlyCost;
+  const recurringMonthlyCost = discovery.agentPricePerUnit * monthlyVolume + economics.recurringMonthlyCost;
+  const baselineCost = (baselineMinutesTotal / 60) * baselineHourlyCost;
+  const agentCost = (agentMinutesTotal / 60) * baselineHourlyCost + recurringMonthlyCost;
+  const potentialMonthlySavings = laborValue - recurringMonthlyCost;
+  const projectedLaborSavings = laborValue > 0 ? laborValue * economics.realizableShare : laborValue;
+  const netMonthlySavings = projectedLaborSavings - recurringMonthlyCost;
+  const totalInvestment = economics.initialInvestment + recurringMonthlyCost * ROI_MONTHS;
 
   return {
-    accuracy,
+    accuracy: casesMatched / casesTotal,
     criticalErrors,
+    operatorCriticalErrors,
     casesTotal,
     casesMatched,
     baselineMinutesTotal,
@@ -124,36 +49,87 @@ export function computeMetrics(input: {
     minutesSaved,
     baselineCost,
     agentCost,
+    potentialMonthlySavings,
+    realizedMonthlySavings: null,
+    recurringMonthlyCost,
+    initialInvestment: economics.initialInvestment,
     netMonthlySavings,
-    roiMultiple,
-    paybackDays,
+    annualRoi: totalInvestment > 0
+      ? (netMonthlySavings * ROI_MONTHS - economics.initialInvestment) / totalInvestment
+      : null,
+    paybackDays: netMonthlySavings > 0 && economics.initialInvestment > 0
+      ? Math.ceil((economics.initialInvestment / netMonthlySavings) * DAYS_PER_MONTH)
+      : null,
   };
 }
 
-export function recommendDecision(metrics: ReportMetrics): ReportDecision {
-  if (metrics.criticalErrors > 0) return "adjust";
-  if (metrics.accuracy >= 0.9 && metrics.netMonthlySavings > 0) return "hire";
+export function recommendDecision(metrics: ReportMetrics, criteria: TrialCriteria): ReportDecision {
   if (metrics.netMonthlySavings <= 0) return "keep";
-  return "adjust";
+  if (
+    metrics.criticalErrors > criteria.maxCriticalErrors ||
+    metrics.accuracy < criteria.minAccuracy ||
+    metrics.netMonthlySavings < criteria.minMonthlyNetSavings ||
+    (metrics.annualRoi !== null && metrics.annualRoi <= 0)
+  ) return "adjust";
+  return "hire";
 }
 
-export function buildFallbackNarrative(report: {
+export function summarizeTrialOutcomes({
+  agentName,
+  casesTotal,
+  casesMatched,
+  criticalErrors,
+  source = "local",
+}: {
   agentName: string;
-  metrics: ReportMetrics;
-  recommendation: ReportDecision;
-  premises: PulseReport["premises"];
+  casesTotal: number;
+  casesMatched: number;
+  criticalErrors: number;
+  source?: "local" | "declared";
 }): string {
-  const { agentName, metrics, recommendation, premises } = report;
-  const recLabel =
-    recommendation === "hire"
-      ? "contratar em piloto supervisionado"
-      : recommendation === "adjust"
-        ? "ajustar critérios / agente antes de contratar"
-        : "manter processo atual por enquanto";
+  const accuracy = casesMatched / casesTotal;
+  if (source === "declared") {
+    return `Contagens sintéticas informadas para ${agentName}: ${casesTotal} casos, ${(accuracy * 100).toFixed(1)}% de acertos e ${criticalErrors} erro(s) crítico(s).`;
+  }
+  return `Na execução local com ${casesTotal} casos sintéticos, o perfil ${agentName} classificou corretamente ${(accuracy * 100).toFixed(1)}% dos casos. A avaliação registrou ${criticalErrors} erro(s) crítico(s).`;
+}
 
-  return [
-    `No trial de ${metrics.casesTotal} casos sintéticos, ${agentName} atingiu ${(metrics.accuracy * 100).toFixed(1)}% de acurácia com ${metrics.criticalErrors} erro(s) crítico(s).`,
-    `Com volume mensal de ${premises.monthlyVolume} documentos e baseline de ${premises.baselineMinutesPerCase} min/caso a R$ ${premises.baselineHourlyCost}/h, a economia líquida estimada é de R$ ${Math.round(metrics.netMonthlySavings).toLocaleString("pt-BR")}/mês.`,
-    `Recomendação: ${recLabel}. Premissas e números são auditáveis — a narrativa não altera as métricas.`,
-  ].join(" ");
+export function buildReport({
+  reportId,
+  trial,
+  discovery,
+  agent,
+  createdAt,
+}: {
+  reportId: string;
+  trial: TrialJob;
+  discovery: DiscoverySession;
+  agent: CatalogAgent;
+  createdAt: string;
+}): PulseReport | null {
+  const metrics = computeMetrics({ results: trial.results, discovery });
+  if (!metrics) return null;
+  return {
+    id: reportId,
+    trialId: trial.id,
+    discoveryId: discovery.id,
+    agentId: agent.id,
+    metrics,
+    premises: {
+      monthlyVolume: discovery.monthlyVolume,
+      baselineMinutesPerCase: discovery.baselineMinutesPerCase,
+      baselineHourlyCost: discovery.baselineHourlyCost,
+      agentPricePerUnit: discovery.agentPricePerUnit,
+      baselineEvidence: discovery.baselineEvidence,
+      economics: discovery.economics,
+    },
+    criteria: discovery.criteria,
+    financialModel: FINANCIAL_MODEL_VERSION,
+    unacceptableError: discovery.unacceptableError,
+    opportunityId: discovery.opportunityId,
+    opportunityEvidence: discovery.opportunityEvidence,
+    recommendation: recommendDecision(metrics, discovery.criteria),
+    narrative: summarizeTrialOutcomes({ agentName: agent.name, ...metrics }),
+    createdAt,
+  };
 }

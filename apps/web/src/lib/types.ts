@@ -18,32 +18,54 @@ export type CatalogAgent = {
   recommended?: boolean;
 };
 
-export type SampleCase = {
+export type DocumentLabel = "financeiro" | "juridico" | "operacoes" | "indefinido";
+
+export type DocumentInput = {
   id: string;
   title: string;
-  documentType: string;
-  expectedLabel: string;
+  text: string;
+};
+
+export type SampleCase = {
+  id: string;
+  expectedLabel: Exclude<DocumentLabel, "indefinido">;
   expectedCritical: boolean;
-  notes: string;
 };
 
 export type TrialCaseResult = {
   caseId: string;
-  predictedLabel: string;
+  predictedLabel: DocumentLabel;
+  flaggedForReview: boolean;
+  elapsedMs: number;
   matched: boolean;
   criticalError: boolean;
   reviewed: boolean;
   operatorNote?: string;
+  operatorCritical?: boolean;
+  correctedLabel?: Exclude<DocumentLabel, "indefinido">;
 };
 
 export type TrialStatus =
   | "queued"
   | "running"
   | "needs_review"
-  | "completed";
+  | "completed"
+  | "failed";
 
-export type DiscoverySession = {
-  id: string;
+export type TrialCriteria = {
+  minAccuracy: number;
+  maxCriticalErrors: number;
+  minMonthlyNetSavings: number;
+};
+
+export type TrialEconomics = {
+  recurringMonthlyCost: number;
+  initialInvestment: number;
+  realizableShare: number;
+  humanMinutesPerCase: number;
+};
+
+export type DiscoveryInput = {
   routineId: string;
   routineLabel: string;
   agentId: string;
@@ -53,7 +75,19 @@ export type DiscoverySession = {
   baselineMinutesPerCase: number;
   baselineHourlyCost: number;
   monthlyVolume: number;
+  opportunityId?: string;
+  opportunityEvidence?: string;
+  baselineEvidence?: "declared" | "observed" | "synthetic";
+  criteria?: TrialCriteria;
+  economics?: TrialEconomics;
+};
+
+export type DiscoverySession = DiscoveryInput & {
+  id: string;
   createdAt: string;
+  criteria: TrialCriteria;
+  economics: TrialEconomics;
+  agentPricePerUnit: number;
 };
 
 export type TrialJob = {
@@ -62,6 +96,11 @@ export type TrialJob = {
   agentId: string;
   status: TrialStatus;
   results: TrialCaseResult[];
+  datasetVersion: string;
+  executorVersion: string;
+  documentIds: string[];
+  finishedExecutionAt?: string;
+  error?: "timeout" | "invalid_output" | "executor_failed" | "interrupted";
   startedAt?: string;
   completedAt?: string;
   humanReviewed: boolean;
@@ -70,6 +109,7 @@ export type TrialJob = {
 export type ReportMetrics = {
   accuracy: number;
   criticalErrors: number;
+  operatorCriticalErrors: number;
   casesTotal: number;
   casesMatched: number;
   baselineMinutesTotal: number;
@@ -78,7 +118,11 @@ export type ReportMetrics = {
   baselineCost: number;
   agentCost: number;
   netMonthlySavings: number;
-  roiMultiple: number | null;
+  potentialMonthlySavings: number;
+  realizedMonthlySavings: null;
+  recurringMonthlyCost: number;
+  initialInvestment: number;
+  annualRoi: number | null;
   paybackDays: number | null;
 };
 
@@ -95,7 +139,14 @@ export type PulseReport = {
     baselineMinutesPerCase: number;
     baselineHourlyCost: number;
     agentPricePerUnit: number;
+    baselineEvidence: DiscoveryInput["baselineEvidence"];
+    economics: TrialEconomics;
   };
+  criteria: TrialCriteria;
+  financialModel: "cash-v1";
+  unacceptableError: string;
+  opportunityId?: string;
+  opportunityEvidence?: string;
   recommendation: ReportDecision;
   narrative: string;
   createdAt: string;

@@ -21,11 +21,11 @@ import type { PulseReport, TrialCaseResult } from "@/lib/types";
 export function CostCompareChart({ report }: { report: PulseReport }) {
   const data = [
     {
-      name: "Baseline",
+      name: "Rotina atual",
       custo: Math.round(report.metrics.baselineCost),
     },
     {
-      name: "Com agente",
+      name: "Operação assistida",
       custo: Math.round(report.metrics.agentCost),
     },
   ];
@@ -55,11 +55,10 @@ export function CostCompareChart({ report }: { report: PulseReport }) {
 }
 
 export function SavingsProjectionChart({ report }: { report: PulseReport }) {
-  const monthly = report.metrics.netMonthlySavings;
-  const data = Array.from({ length: 6 }, (_, i) => ({
-    mes: `M${i + 1}`,
-    acumulado: Math.round(monthly * (i + 1)),
-    mensal: Math.round(monthly),
+  const { initialInvestment, netMonthlySavings } = report.metrics;
+  const data = Array.from({ length: 7 }, (_, i) => ({
+    mes: `M${i}`,
+    acumulado: Math.round(netMonthlySavings * i - initialInvestment),
   }));
 
   return (
@@ -89,7 +88,7 @@ export function SavingsProjectionChart({ report }: { report: PulseReport }) {
           stroke={CHART.brand}
           strokeWidth={2.5}
           fill="url(#savingsFill)"
-          name="Economia acumulada"
+          name="Saldo acumulado"
         />
       </AreaChart>
     </ResponsiveContainer>

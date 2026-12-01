@@ -31,6 +31,7 @@ export const trialStatusLabel: Record<TrialStatus, string> = {
   running: "Em execução",
   needs_review: "Aguardando revisão",
   completed: "Concluído",
+  failed: "Falha na execução",
 };
 
 export const reportDecisionLabel: Record<ReportDecision, string> = {

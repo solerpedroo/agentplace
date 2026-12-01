@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { usePulseStore } from "@/lib/store/pulse-store";
+import { usePulseHydrated, usePulseStore } from "@/lib/store/pulse-store";
 import { reportDecisionLabel } from "@/lib/utils";
 import { getAgent } from "@/lib/fixtures/agents";
 import { Button } from "@/components/ui/button";
@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/card";
 
 export default function HirePage() {
+  const hydrated = usePulseHydrated();
   const report = usePulseStore((s) => s.report);
   const hire = usePulseStore((s) => s.hire);
   const requestHire = usePulseStore((s) => s.requestHire);
@@ -28,10 +29,12 @@ export default function HirePage() {
 
   const agent = report ? getAgent(report.agentId) : null;
 
-  if (!report) {
+  if (!hydrated) return <p role="status">Recuperando o relatório deste navegador…</p>;
+  if (!report || report.recommendation !== "hire") {
     return (
       <div className="mx-auto max-w-xl space-y-4">
-        <h1 className="font-display text-2xl">Sem relatório</h1>
+        <h1 className="font-display text-2xl">Contratação indisponível</h1>
+        <p className="text-muted-foreground">Um relatório concluído com recomendação de contratação habilita o registro de interesse.</p>
         <Button asChild>
           <Link href="/app/pulse">Voltar ao Pulse</Link>
         </Button>
@@ -46,10 +49,10 @@ export default function HirePage() {
           Próximo passo
         </p>
         <h1 className="mt-2 font-display text-3xl font-semibold">
-          Solicitar contratação
+          Registrar intenção de contratação
         </h1>
         <p className="mt-2 text-muted-foreground">
-          Registre seu interesse em seguir com o agente. Nesta demonstração, a solicitação fica neste navegador e nenhum pagamento é realizado.
+          Registre a intenção de levar o resultado a um piloto. A anotação fica neste navegador.
         </p>
       </div>
 
@@ -81,17 +84,19 @@ export default function HirePage() {
                 <Textarea
                   id="note"
                   value={note}
+                  maxLength={400}
                   onChange={(e) => setNote(e.target.value)}
                 />
               </div>
               <Button
                 size="lg"
                 onClick={() => {
-                  const h = requestHire(note);
-                  if (h) toast.success("Solicitação registrada (mock)");
+                  const h = requestHire(report.id, note);
+                  if (h) toast.success("Intenção registrada neste navegador.");
+                  else if (!usePulseStore.getState().storageIssue) toast.error("Confira a mensagem e o relatório ativo antes de confirmar a intenção.");
                 }}
               >
-                Confirmar solicitação
+                Confirmar intenção
               </Button>
             </>
           )}

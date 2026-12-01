@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "motion/react";
 import { ArrowRight, Activity, Store, FileBarChart2, CircleCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -18,19 +18,16 @@ import { usePulseStore } from "@/lib/store/pulse-store";
 import { getAgent } from "@/lib/fixtures/agents";
 import { formatCurrency, formatPercent, reportDecisionLabel, trialStatusLabel } from "@/lib/utils";
 
-function DemoQuerySeed() {
+function WorkspaceEntry() {
   const search = useSearchParams();
-  const seedDemo = usePulseStore((s) => s.seedDemo);
-  const demoMode = usePulseStore((s) => s.demoMode);
-  const report = usePulseStore((s) => s.report);
+  const router = useRouter();
+  const legacyDemo = search.get("demo") === "1";
 
   useEffect(() => {
-    if (search.get("demo") !== "1") return;
-    if (demoMode && report?.id === "rep_demo") return;
-    seedDemo();
-  }, [search, seedDemo, demoMode, report?.id]);
+    if (legacyDemo) router.replace("/app/pulse/reports/demo");
+  }, [legacyDemo, router]);
 
-  return null;
+  return legacyDemo ? <p role="status">Abrindo relatório de exemplo…</p> : <WorkspaceHomeInner />;
 }
 
 function WorkspaceHomeInner() {
@@ -38,14 +35,20 @@ function WorkspaceHomeInner() {
   const trial = usePulseStore((s) => s.trial);
   const report = usePulseStore((s) => s.report);
   const hire = usePulseStore((s) => s.hire);
+  const history = usePulseStore((s) => s.history);
   const agent = discovery ? getAgent(discovery.agentId) : null;
+  const archivedCycles = Object.values(history)
+    .flatMap(({ trial: pastTrial, discovery: pastDiscovery, report: pastReport }) =>
+      pastTrial && pastDiscovery ? [{ pastTrial, pastDiscovery, pastReport }] : [],
+    )
+    .reverse();
 
   const nextStep = !discovery
     ? {
-        title: "Prepare seu primeiro teste",
-        body: "Escolha um agente, defina como avaliar as respostas e compare com o custo da rotina atual.",
+        title: "Descubra onde a automação pode ajudar",
+        body: "Mapeie uma rotina, identifique gargalos e compare oportunidades antes de testar um agente.",
         href: "/app/pulse/discovery",
-        cta: "Preparar teste",
+        cta: "Começar diagnóstico",
       }
     : trial?.status !== "completed"
       ? {
@@ -87,7 +90,7 @@ function WorkspaceHomeInner() {
             Visão geral
           </h1>
           <p className="max-w-xl text-muted-foreground">
-            Acompanhe o teste do agente, da preparação à decisão de contratação.
+            Acompanhe sua operação, do diagnóstico à decisão de investimento.
           </p>
         </motion.div>
       </div>
@@ -114,7 +117,7 @@ function WorkspaceHomeInner() {
 
       <ol aria-label="Progresso do teste" className="grid gap-2 sm:grid-cols-3">
         {[
-          { name: "Preparar", detail: "Agente e critérios", done: Boolean(discovery), current: !discovery },
+          { name: "Diagnosticar", detail: "Rotina e oportunidades", done: Boolean(discovery), current: !discovery },
           { name: "Testar", detail: "Execução e revisão", done: trial?.status === "completed", current: Boolean(discovery) && trial?.status !== "completed" },
           { name: "Decidir", detail: "Relatório e recomendação", done: Boolean(hire), current: Boolean(report) && !hire },
         ].map((stage, index) => (
@@ -145,9 +148,9 @@ function WorkspaceHomeInner() {
               delay={0.1}
             />
             <KpiStat
-              label="Economia / mês"
+              label="Economia líquida projetada / mês"
               value={formatCurrency(report.metrics.netMonthlySavings)}
-              tone="success"
+              tone={report.metrics.netMonthlySavings > 0 ? "success" : "default"}
               delay={0.15}
             />
             <KpiStat
@@ -272,6 +275,36 @@ function WorkspaceHomeInner() {
           </div>
         </div>
       )}
+
+      {archivedCycles.length > 0 && (
+        <section aria-labelledby="cycle-history-heading" className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+          <h2 id="cycle-history-heading" className="font-display text-lg">Histórico de ciclos</h2>
+          <ul className="mt-3 divide-y divide-border">
+            {archivedCycles.map(({ pastTrial, pastDiscovery, pastReport }) => {
+              const href = pastReport
+                ? `/app/pulse/reports/${pastReport.id}`
+                : `/app/pulse/trials/${pastTrial.id}`;
+              const status = pastReport
+                ? reportDecisionLabel[pastReport.recommendation]
+                : trialStatusLabel[pastTrial.status];
+              return (
+                <li key={pastTrial.id}>
+                  <Link
+                    href={href}
+                    className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg px-2 py-3 text-sm focus-visible:outline-2 focus-visible:outline-ring hover:bg-accent/60"
+                  >
+                    <span className="font-medium">{pastDiscovery.routineLabel}</span>
+                    <span className="inline-flex items-center gap-2 text-muted-foreground">
+                      {status}
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }
@@ -311,9 +344,8 @@ function Meta({ label, value }: { label: string; value: string }) {
 
 export default function WorkspaceHome() {
   return (
-    <Suspense fallback={null}>
-      <DemoQuerySeed />
-      <WorkspaceHomeInner />
+    <Suspense fallback={<p role="status">Carregando área de trabalho…</p>}>
+      <WorkspaceEntry />
     </Suspense>
   );
 }

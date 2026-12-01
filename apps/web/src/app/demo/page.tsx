@@ -1,60 +1,47 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Store, FlaskConical, LineChart } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowRight, ClipboardList, FlaskConical, LineChart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BrandLogo } from "@/components/brand/brand-logo";
-import { usePulseStore } from "@/lib/store/pulse-store";
 
 const BEATS = [
   {
-    id: "marketplace",
-    icon: Store,
-    eyebrow: "01 · Catálogo",
-    title: "Encontre o agente certo",
-    body: "Compare o preço, a tarefa que cada agente executa e as situações em que ele precisa de revisão humana.",
+    id: "discovery",
+    icon: ClipboardList,
+    label: "Diagnóstico",
+    title: "Descubra onde a equipe perde tempo",
+    body: "Mapeie a rotina, informe volume, esforço e riscos e aprove uma oportunidade antes de buscar um agente compatível.",
     accent: "var(--ap-cobalt)",
   },
   {
     id: "trial",
     icon: FlaskConical,
-    eyebrow: "02 · Teste supervisionado",
-    title: "Testar agente na sua rotina",
-    body: "O Pulse testa o agente em uma amostra controlada. Revise os casos e veja quais respostas acertaram e quais erros exigem atenção.",
+    label: "Teste",
+    title: "Teste com critérios acordados",
+    body: "Compare as respostas com a referência, revise os casos e identifique os erros que mudam a decisão.",
     accent: "var(--ap-navy)",
   },
   {
     id: "roi",
     icon: LineChart,
-    eyebrow: "03 · Relatório",
+    label: "Relatório",
     title: "Ver relatório e decidir",
-    body: "Compare o custo e a economia estimada. Use a recomendação para decidir se vale solicitar a contratação ou ajustar o teste.",
+    body: "Veja a qualidade, os custos e a economia potencial para decidir se vale contratar, ajustar ou manter o processo atual.",
     accent: "var(--ap-cobalt)",
   },
 ] as const;
 
-function DemoGuided() {
-  const search = useSearchParams();
-  const router = useRouter();
+const exampleReport = "/app/pulse/reports/demo";
+
+export default function DemoPage() {
   const [beat, setBeat] = useState(0);
+  const reduceMotion = useReducedMotion();
   const current = BEATS[beat];
   const Icon = current.icon;
   const isLast = beat === BEATS.length - 1;
-
-  function openExample() {
-    const { discovery, report, seedDemo } = usePulseStore.getState();
-    if (report?.id !== "rep_demo") {
-      if (discovery && !window.confirm("Abrir o exemplo substituirá os dados da sessão atual neste navegador. Continuar?")) return;
-      seedDemo();
-    }
-    const target = search.get("to");
-    router.push(target && /^\/app(?:\/|$)/.test(target) && !target.includes("\\")
-      ? target
-      : "/app/pulse/reports/rep_demo");
-  }
 
   return (
     <div className="relative flex min-h-screen flex-col bg-atmosphere">
@@ -64,19 +51,16 @@ function DemoGuided() {
       </header>
 
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-6 py-12">
-        <p className="text-xs font-medium uppercase tracking-[0.18em] text-brand">
-          Your AI Agents, All in One Place.
-        </p>
-        <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight md:text-4xl">
-          Entenda a plataforma em três passos
+        <h1 className="font-display text-3xl font-semibold tracking-tight md:text-4xl">
+          Conheça o ciclo do Pulse
         </h1>
         <p className="mt-3 max-w-xl text-muted-foreground">
-          Encontre, teste e contrate agentes de IA. Com o Pulse, compare o
-          desempenho com sua rotina e acompanhe o resultado depois da compra.
+          Do gargalo operacional à decisão de investimento, com um diagnóstico,
+          um teste supervisionado e um relatório.
         </p>
 
         <ol aria-label="Etapas da demonstração" className="mt-8 grid grid-cols-3 gap-2">
-          {["Catálogo", "Teste", "Relatório"].map((label, i) => (
+          {BEATS.map(({ label }, i) => (
             <li key={label}>
               <button
                 type="button"
@@ -95,10 +79,10 @@ function DemoGuided() {
         <AnimatePresence mode="wait">
           <motion.div
             key={current.id}
-            initial={{ opacity: 0, y: 12 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.28, ease: "easeOut" }}
+            exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: reduceMotion ? 0 : 0.24, ease: "easeOut" }}
             className="panel-glass mt-6 rounded-3xl p-6 md:p-8"
           >
             <div className="flex items-start gap-4">
@@ -110,13 +94,7 @@ function DemoGuided() {
                 <Icon className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <p
-                  className="text-[11px] font-medium uppercase tracking-[0.14em]"
-                  style={{ color: current.accent }}
-                >
-                  {current.eyebrow}
-                </p>
-                <h2 className="mt-1 font-display text-2xl font-semibold">
+                <h2 className="font-display text-2xl font-semibold">
                   {current.title}
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
@@ -131,36 +109,31 @@ function DemoGuided() {
           {beat > 0 && (
             <Button size="lg" variant="outline" onClick={() => setBeat(beat - 1)}>Voltar</Button>
           )}
-          <Button size="lg" onClick={isLast ? openExample : () => setBeat(beat + 1)}>
-            {isLast ? "Abrir relatório de exemplo" : `Continuar para ${beat === 0 ? "o teste" : "o relatório"}`}
-            <ArrowRight className="h-4 w-4" />
-          </Button>
-          {!isLast && (
-            <Button size="lg" variant="ghost" onClick={openExample}>Ir direto ao exemplo</Button>
-          )}
-          {isLast && (
-            <Button size="lg" variant="ghost" asChild><Link href="/app">Ir para o painel</Link></Button>
+          {isLast ? (
+            <Button size="lg" asChild>
+              <Link href={exampleReport}>Abrir relatório de exemplo <ArrowRight className="size-4" aria-hidden="true" /></Link>
+            </Button>
+          ) : (
+            <>
+              <Button size="lg" onClick={() => setBeat(beat + 1)}>
+                {beat === 0 ? "Conhecer o teste" : "Conhecer o relatório"}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Button>
+              <Button size="lg" variant="ghost" asChild><Link href={exampleReport}>Ir direto ao exemplo</Link></Button>
+            </>
           )}
         </div>
 
         <p className="mt-5 text-sm text-muted-foreground">
-          O exemplo usa dados fictícios e mostra um teste já concluído.
+          Os relatórios de exemplo usam dados sintéticos e ficam separados da sua sessão.
         </p>
+        {isLast && (
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium text-brand">
+            <Link className="underline underline-offset-4" href="/app/pulse/reports/demo-ajustar">Exemplo com ajustes necessários</Link>
+            <Link className="underline underline-offset-4" href="/app/pulse/reports/demo-manter">Exemplo de processo preservado</Link>
+          </div>
+        )}
       </main>
     </div>
-  );
-}
-
-export default function DemoPage() {
-  return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-screen items-center justify-center bg-atmosphere">
-          <p className="text-muted-foreground">Carregando demo…</p>
-        </div>
-      }
-    >
-      <DemoGuided />
-    </Suspense>
   );
 }

@@ -12,7 +12,7 @@ import {
 export const metadata = {
   title: "Metodologia · AgentPlace",
   description:
-    "Como o AgentPlace Pulse mede acurácia, economia e payback — e por que a IA não inventa métricas.",
+    "Como o AgentPlace Pulse diagnostica processos, avalia uma amostra sintética e estima retorno.",
 };
 
 export default function MethodologyPage() {
@@ -34,62 +34,68 @@ export default function MethodologyPage() {
             Como o AgentPlace Pulse funciona
           </h1>
           <p className="mt-3 text-muted-foreground">
-            Marketplace para encontrar agentes. Pulse para diagnosticar a tarefa,
-            testar com evidência e acompanhar o resultado — com métricas
-            calculadas, não inventadas pela IA.
+            O Pulse parte da operação atual. A equipe identifica gargalos, aprova
+            o diagnóstico e combina os critérios de um teste supervisionado.
           </p>
         </div>
 
         <Card>
           <CardHeader>
-            <CardTitle>O que você está vendo neste MVP</CardTitle>
+            <CardTitle>Como o teste funciona</CardTitle>
             <CardDescription>
-              Simulação controlada para pitch e validação do ciclo Pulse
+              Triagem local de texto sintético
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-sm leading-relaxed text-muted-foreground">
             <p>
-              Catálogo com 3 agentes <strong>fixture</strong> (não são
-              fornecedores onboarding reais). Amostra sintética de 12 documentos
-              com gabarito.
+              O catálogo tem três perfis ilustrativos. O executor local recebe
+              apenas o texto da amostra. Uma etapa separada compara cada resposta
+              com o gabarito e registra as divergências para revisão humana.
             </p>
             <p>
-              Predições do trial são <strong>regras determinísticas</strong> por
-              agente — para contrastar qualidade e preço no relatório.
+              As medidas descrevem a classificação feita pelo executor local.
+              Desempenho de fornecedores, leitura de arquivos e integrações
+              exigem testes próprios.
             </p>
             <p>
-              Estado do Pulse persiste em <code>localStorage</code>. Não há auth
-              nem billing neste MVP.
+              Os três exemplos de decisão usam dados sintéticos e podem ser
+              abertos sem substituir o diagnóstico ou os testes em andamento.
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>Regra de ouro</CardTitle>
+            <CardTitle>Como interpretar o retorno</CardTitle>
             <CardDescription>
-              Acurácia, economia e payback são calculados · a IA só explica
+              O relatório separa capacidade, projeção e resultado realizado
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-sm text-muted-foreground">
             <p>
-              Acurácia, erros críticos, custo baseline vs agente, economia e
-              payback saem de funções em <code>lib/metrics.ts</code>.
+              Capacidade liberada é a diferença estimada de horas entre o trabalho
+              atual e a revisão prevista. A projeção financeira usa a parcela que
+              a equipe consegue converter em economia e desconta os custos recorrentes.
             </p>
             <p>
-              Groq (opcional, <code>GROQ_API_KEY</code>) só redige a narrativa do
-              relatório a partir desses números. Sem chave, usa template local.
+              O ROI usa um horizonte de 12 meses e inclui o investimento inicial.
+              O payback aparece quando há investimento inicial e projeção mensal
+              positiva. A economia realizada exige acompanhamento após implantação.
+              Um investimento que não se paga no horizonte anual exige ajuste
+              antes de recomendar contratação.
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>LGPD / dados</CardTitle>
+            <CardTitle>Dados e privacidade</CardTitle>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground">
-            Nenhum documento real de cliente. Sem PII. Dados sintéticos para
-            demonstrar Discovery → Trial → relatório Pulse.
+            Use descrições gerais e valores agregados. O diagnóstico, os testes e
+            as intenções de contratação são salvos no navegador. Reserve documentos
+            de clientes e dados pessoais para um ambiente com controles de acesso,
+            isolamento e descarte.
           </CardContent>
         </Card>
 

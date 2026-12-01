@@ -1,318 +1,157 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { motion } from "motion/react";
-import { toast } from "sonner";
-import { getAgent } from "@/lib/fixtures/agents";
-import { usePulseStore } from "@/lib/store/pulse-store";
-import {
-  formatCurrency,
-  formatMinutes,
-  formatPercent,
-} from "@/lib/utils";
-import { reportDecisionLabel } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { KpiStat } from "@/components/charts/kpi-stat";
-import {
-  CaseOutcomePie,
-  CostCompareChart,
-  EffortCompareChart,
-  SavingsProjectionChart,
-} from "@/components/charts/roi-overview";
+import { CostCompareChart, SavingsProjectionChart } from "@/components/charts/roi-overview";
+import { createDemoEvaluation, isDemoScenario } from "@/lib/fixtures/demo-evaluation";
+import { getAgent } from "@/lib/fixtures/agents";
+import { usePulseHydrated, usePulseStore } from "@/lib/store/pulse-store";
+import { formatCurrency, formatMinutes, formatPercent, reportDecisionLabel } from "@/lib/utils";
+
+const demoDate = "2026-11-30T00:00:00.000Z";
+const demoExamples = [
+  { id: "demo", label: "Contratação" },
+  { id: "demo-ajustar", label: "Ajuste" },
+  { id: "demo-manter", label: "Manutenção" },
+];
+
+const evidenceLabels = {
+  declared: "Declarada durante o Discovery",
+  observed: "Observada e informada durante o Discovery",
+  synthetic: "Premissas sintéticas do exemplo",
+};
 
 export default function ReportPage() {
-  const params = useParams<{ reportId: string }>();
-  const report = usePulseStore((s) => s.report);
-  const trial = usePulseStore((s) => s.trial);
-  const setNarrative = usePulseStore((s) => s.setNarrative);
-  const [loadingNarrative, setLoadingNarrative] = useState(false);
+  const { reportId } = useParams<{ reportId: string }>();
+  const hydrated = usePulseHydrated();
+  const active = usePulseStore((state) => state.report);
+  const activeTrial = usePulseStore((state) => state.trial);
+  const archived = usePulseStore((state) => Object.values(state.history).find((cycle) => cycle.report?.id === reportId));
+  const scenario = reportId === "rep_demo" ? "demo" : reportId;
+  const demo = isDemoScenario(scenario) ? createDemoEvaluation(demoDate, scenario) : null;
+  const activeMatch = active?.id === reportId;
+  const report = demo?.report ?? (activeMatch ? active : archived?.report);
+  const trial = demo?.trial ?? (activeMatch ? activeTrial : archived?.trial);
 
-  if (!report || (params.reportId !== report.id && params.reportId !== "demo")) {
+  if (!demo && !hydrated) return <p role="status">Recuperando o relatório deste navegador…</p>;
+  if (!report) {
     return (
-      <div className="mx-auto max-w-lg space-y-6 py-8">
-        <div className="panel-glass rounded-3xl p-6 md:p-8">
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-brand">
-            Relatório
-          </p>
-          <h1 className="mt-2 font-display text-2xl font-semibold md:text-3xl">
-            Relatório não encontrado
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Este ID não tem evidência no workspace. A forma mais rápida de
-            entender o Pulse é a demo guiada (~2 min): Marketplace → Trial →
-            ROI.
-          </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Button size="lg" asChild>
-              <Link href="/demo">Abrir demo guiada</Link>
-            </Button>
-            <Button size="lg" variant="outline" asChild>
-              <Link href="/app/pulse">Hub Pulse</Link>
-            </Button>
-          </div>
-          <p className="mt-4 text-xs text-muted-foreground">
-            Ou conclua um trial no Discovery para gerar um relatório próprio.
-          </p>
-        </div>
+      <div className="space-y-4">
+        <h1 className="font-display text-2xl">Relatório não encontrado</h1>
+        <p className="text-muted-foreground">Relatórios de trabalho ficam no navegador em que o teste foi concluído.</p>
+        <Button asChild><Link href="/app/pulse">Voltar ao Pulse</Link></Button>
+        <Button asChild variant="outline" className="ml-2"><Link href="/app/pulse/reports/demo">Ver exemplo</Link></Button>
       </div>
     );
   }
 
+  const { metrics, premises, criteria, recommendation } = report;
+  const { economics } = premises;
   const agent = getAgent(report.agentId);
-  const m = report.metrics;
-
-  const recVariant =
-    report.recommendation === "hire"
-      ? "success"
-      : report.recommendation === "adjust"
-        ? "warning"
-        : "outline";
-
-  async function refreshNarrative() {
-    if (!report) return;
-    const current = report;
-    setLoadingNarrative(true);
-    try {
-      const res = await fetch("/api/report/narrative", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          agentName: agent?.name,
-          metrics: m,
-          recommendation: current.recommendation,
-          premises: current.premises,
-        }),
-      });
-      const data = await res.json();
-      if (data.narrative) {
-        setNarrative(data.narrative);
-        toast.success(
-          data.source === "groq" ? "Narrativa via Groq" : "Narrativa fallback",
-        );
-      }
-    } catch {
-      toast.error("Falha ao gerar narrativa");
-    } finally {
-      setLoadingNarrative(false);
-    }
-  }
-
-  const insights = [
-    m.criticalErrors === 0
-      ? "Nenhum erro crítico na amostra — alinhado ao critério de sucesso."
-      : `${m.criticalErrors} erro(s) crítico(s): revisar agente ou critérios antes de contratar.`,
-    m.netMonthlySavings > 0
-      ? `Economia líquida positiva de ${formatCurrency(m.netMonthlySavings)}/mês nas premissas atuais.`
-      : "Nas premissas atuais a economia líquida não fecha — ajustar volume/preço ou baseline.",
-    m.paybackDays != null
-      ? `Payback estimado em ${m.paybackDays} dias com o custo do agente.`
-      : "Payback indefinido enquanto a economia mensal for ≤ 0.",
+  const positiveCapacity = metrics.minutesSaved >= 0;
+  const decisionVariant = recommendation === "hire" ? "success" : recommendation === "adjust" ? "warning" : "outline";
+  const decisionTitle = recommendation === "hire" ? "Contratar em piloto supervisionado" : reportDecisionLabel[recommendation];
+  const qualityPass = metrics.accuracy >= criteria.minAccuracy && metrics.criticalErrors <= criteria.maxCriticalErrors;
+  const capitalPass = metrics.annualRoi === null || metrics.annualRoi > 0;
+  const cashPass = metrics.netMonthlySavings > 0 && metrics.netMonthlySavings >= criteria.minMonthlyNetSavings;
+  const reasons = [
+    `${formatPercent(metrics.accuracy)} de acurácia para a meta de ${formatPercent(criteria.minAccuracy)}`,
+    `${metrics.criticalErrors} erro(s) crítico(s) com limite de ${criteria.maxCriticalErrors}`,
+    `${formatCurrency(metrics.netMonthlySavings)} por mês de resultado líquido projetado para a meta de ${formatCurrency(criteria.minMonthlyNetSavings)} e saldo positivo`,
   ];
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-brand">
-            Resultado do teste
-          </p>
-          <h1 className="mt-2 font-display text-3xl font-semibold md:text-4xl">
-            {agent?.name ?? "Agente"}
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {report.id === "rep_demo" ? "Demonstração com dados fictícios" : "Resultado da sessão neste navegador"}
-          </p>
-        </div>
-        <Badge variant={recVariant} className="capitalize text-sm">
-          Recomendação: {reportDecisionLabel[report.recommendation]}
-        </Badge>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <KpiStat
-          label="Acurácia"
-          value={formatPercent(m.accuracy)}
-          hint={`${m.casesMatched}/${m.casesTotal} corretos`}
-          tone="brand"
-        />
-        <KpiStat
-          label="Erros críticos"
-          value={String(m.criticalErrors)}
-          tone={m.criticalErrors > 0 ? "danger" : "success"}
-          delay={0.05}
-        />
-        <KpiStat
-          label="Economia líquida / mês"
-          value={formatCurrency(m.netMonthlySavings)}
-          tone="success"
-          delay={0.1}
-        />
-        <KpiStat
-          label="Tempo poupado / mês"
-          value={formatMinutes(m.minutesSaved)}
-          delay={0.15}
-        />
-      </div>
-
-      <div className="grid gap-4 lg:grid-cols-5">
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="panel-glass rounded-3xl p-5 lg:col-span-3"
-        >
-          <p className="font-display text-lg font-semibold">Custo mensal</p>
-          <p className="mb-3 text-xs text-muted-foreground">
-            Estimativa com base no volume mensal e nas premissas do teste
-          </p>
-          <dl className="mb-4 grid grid-cols-2 gap-3 rounded-xl bg-muted/60 p-3 text-sm">
-            <div><dt className="text-muted-foreground">Rotina atual</dt><dd className="font-semibold">{formatCurrency(m.baselineCost)}</dd></div>
-            <div><dt className="text-muted-foreground">Agente + revisão humana</dt><dd className="font-semibold">{formatCurrency(m.agentCost)}</dd></div>
-          </dl>
-          <div className="h-64">
-            <CostCompareChart report={report} />
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.08 }}
-          className="panel-glass rounded-3xl p-5 lg:col-span-2"
-        >
-          <p className="font-display text-lg font-semibold">Qualidade do trial</p>
-          <p className="mb-1 text-xs text-muted-foreground">
-            Distribuição dos desfechos
-          </p>
-          <div className="h-52">
-            <CaseOutcomePie results={trial?.results ?? []} />
-          </div>
-          <div className="mt-2 flex flex-wrap gap-3 text-[11px] text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-[oklch(0.62_0.14_155)]" /> Match
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-[oklch(0.72_0.13_75)]" /> Mismatch
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-[oklch(0.58_0.18_25)]" /> Crítico
-            </span>
-          </div>
-        </motion.div>
-      </div>
-
-      <div className="grid gap-4 lg:grid-cols-2">
-        <div className="panel-glass rounded-3xl p-5">
-          <p className="font-display text-lg font-semibold">
-            Esforço (horas / mês)
-          </p>
-          <p className="mb-3 text-xs text-muted-foreground">
-            Tempo humano estimado na rotina
-          </p>
-          <div className="h-52">
-            <EffortCompareChart report={report} />
-          </div>
-        </div>
-        <div className="panel-glass rounded-3xl p-5">
-          <p className="font-display text-lg font-semibold">
-            Economia acumulada (6 meses)
-          </p>
-          <p className="mb-3 text-xs text-muted-foreground">
-            Projeção linear da economia líquida mensal
-          </p>
-          <div className="h-52">
-            <SavingsProjectionChart report={report} />
-          </div>
-        </div>
-      </div>
-
-      <div className="grid gap-4 lg:grid-cols-5">
-        <div className="panel-glass rounded-3xl p-5 lg:col-span-2">
-          <p className="font-display text-lg font-semibold">Premissas</p>
-          <div className="mt-4 space-y-3 text-sm">
-            <Row k="Volume mensal" v={String(report.premises.monthlyVolume)} />
-            <Row
-              k="Baseline"
-              v={`${report.premises.baselineMinutesPerCase} min · R$ ${report.premises.baselineHourlyCost}/h`}
-            />
-            <Row
-              k="Preço agente"
-              v={`R$ ${report.premises.agentPricePerUnit.toFixed(2)}/doc`}
-            />
-            <Row
-              k="ROI múltiplo"
-              v={m.roiMultiple != null ? `${m.roiMultiple.toFixed(2)}x` : "—"}
-            />
-            <Row
-              k="Payback"
-              v={m.paybackDays != null ? `${m.paybackDays} dias` : "—"}
-            />
-          </div>
-        </div>
-
-        <div className="panel-glass rounded-3xl p-5 lg:col-span-3">
-          <p className="font-display text-lg font-semibold">Insights do trial</p>
-          <ul className="mt-4 space-y-3">
-            {insights.map((text, i) => (
-              <motion.li
-                key={text}
-                initial={{ opacity: 0, x: 8 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.1 + i * 0.06 }}
-                className="flex gap-3 rounded-xl bg-secondary/50 px-4 py-3 text-sm leading-relaxed"
-              >
-                <span className="font-mono text-xs text-brand">0{i + 1}</span>
-                <span>{text}</span>
-              </motion.li>
+    <div className="mx-auto max-w-5xl space-y-7">
+      <header className="space-y-3">
+        <p className="text-sm font-medium text-brand">Pulse · Relatório de impacto</p>
+        <h1 className="font-display text-3xl font-semibold sm:text-4xl">{agent?.name ?? "Triagem documental"}</h1>
+        <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
+          {demo ? "Exemplo público com dados sintéticos. " : "Sessão local com amostra sintética. "}
+          O teste avalia um perfil de triagem por regras executado no navegador. A decisão indica se vale levar a hipótese a um piloto com o fornecedor.
+        </p>
+        {demo && (
+          <nav aria-label="Cenários demonstrativos" className="flex flex-wrap gap-2">
+            {demoExamples.map((example) => (
+              <Button asChild key={example.id} size="sm" variant={example.id === scenario ? "secondary" : "outline"}>
+                <Link aria-current={example.id === scenario ? "page" : undefined} href={`/app/pulse/reports/${example.id}`}>{example.label}</Link>
+              </Button>
             ))}
-          </ul>
-        </div>
-      </div>
+          </nav>
+        )}
+      </header>
 
-      <div className="panel-glass rounded-3xl p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <p className="font-display text-lg font-semibold">Narrativa</p>
-            <p className="text-xs text-muted-foreground">
-              IA só explica números já calculados
-            </p>
-          </div>
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={loadingNarrative}
-            onClick={refreshNarrative}
-          >
-            {loadingNarrative ? "Gerando…" : "Atualizar resumo"}
-          </Button>
+      <section aria-labelledby="recommendation-title" className="space-y-3 rounded-xl border border-border bg-card p-5">
+        <Badge variant={decisionVariant}>Recomendação</Badge>
+        <h2 id="recommendation-title" className="font-display text-xl font-semibold">{decisionTitle}</h2>
+        <p className="text-sm text-muted-foreground">
+          {qualityPass ? "O perfil atingiu os critérios de qualidade." : "O perfil ficou abaixo dos critérios de qualidade."}{" "}
+          {cashPass ? "A projeção atingiu a meta financeira." : "A projeção ficou abaixo da meta financeira."}
+          {!capitalPass && " A projeção também indica retorno acumulado igual ou inferior a zero em 12 meses."}
+        </p>
+        <ul className="list-disc space-y-1 pl-5 text-sm">
+          {reasons.map((reason) => <li key={reason}>{reason}</li>)}
+        </ul>
+        {report.opportunityEvidence && <p className="border-t pt-3 text-sm text-muted-foreground">{report.opportunityEvidence}</p>}
+        <p className="text-sm text-muted-foreground">Erro inaceitável do gestor: {report.unacceptableError}. O operador sinalizou {metrics.operatorCriticalErrors} caso(s) durante a revisão. Casos sinalizados pelo avaliador e pelo operador são contados uma vez.</p>
+      </section>
+
+      <section aria-labelledby="impact-title" className="space-y-4">
+        <h2 id="impact-title" className="font-display text-xl font-semibold">Impacto operacional e financeiro</h2>
+        <dl className="grid gap-4 border-y py-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Figure label={positiveCapacity ? "Capacidade liberada por mês" : "Esforço adicional por mês"} value={formatMinutes(Math.abs(metrics.minutesSaved))} />
+          <Figure label="Potencial líquido mensal" value={formatCurrency(metrics.potentialMonthlySavings)} />
+          <Figure label="Resultado mensal projetado" value={formatCurrency(metrics.netMonthlySavings)} />
+          <Figure label="Economia realizada" value="A medir na operação" />
+        </dl>
+        <p className="text-sm text-muted-foreground">O potencial considera converter toda a capacidade em valor financeiro. A projeção aplica a parcela informada de {formatPercent(economics.realizableShare, 0)} sobre a capacidade liberada e deduz os custos recorrentes. O executor mediu tempo de máquina. O esforço humano usado na projeção foi informado como premissa.</p>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <figure className="rounded-xl border bg-card p-4">
+            <figcaption className="font-medium">Custo econômico mensal estimado</figcaption>
+            <div className="mt-2 h-52"><CostCompareChart report={report} /></div>
+            <p className="text-xs text-muted-foreground">Rotina atual {formatCurrency(metrics.baselineCost)} · Operação assistida {formatCurrency(metrics.agentCost)}</p>
+          </figure>
+          <figure className="rounded-xl border bg-card p-4">
+            <figcaption className="font-medium">Fluxo de caixa projetado em seis meses</figcaption>
+            <div className="mt-2 h-52"><SavingsProjectionChart report={report} /></div>
+            <p className="text-xs text-muted-foreground">Investimento inicial {formatCurrency(metrics.initialInvestment)} · Saldo mensal {formatCurrency(metrics.netMonthlySavings)}</p>
+          </figure>
         </div>
-        <p className="mt-4 leading-relaxed text-foreground/90">{report.narrative}</p>
-      </div>
+      </section>
+
+      <section aria-labelledby="premises-title" className="space-y-3 rounded-xl border bg-card p-5">
+        <h2 id="premises-title" className="font-display text-xl font-semibold">Premissas e evidências</h2>
+        <dl className="divide-y text-sm">
+          <Row label="Amostra" value={`${metrics.casesTotal} sintéticos · ${trial?.datasetVersion ?? "versão indisponível"}`} />
+          <Row label="Executor" value={trial?.executorVersion ?? "versão indisponível"} />
+          <Row label="Modelo financeiro" value={report.financialModel} />
+          <Row label="Origem da baseline" value={premises.baselineEvidence ? evidenceLabels[premises.baselineEvidence] : "Origem não registrada"} />
+          <Row label="Baseline mensal" value={`${premises.monthlyVolume} documentos × ${premises.baselineMinutesPerCase} min · ${formatCurrency(premises.baselineHourlyCost)}/h`} />
+          <Row label="Tempo humano com triagem por caso" value={`${economics.humanMinutesPerCase} min`} />
+          <Row label="Preço de catálogo por documento" value={new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(premises.agentPricePerUnit)} />
+          <Row label="Custos recorrentes projetados" value={`${formatCurrency(metrics.recurringMonthlyCost)}/mês`} />
+          <Row label="Investimento inicial" value={formatCurrency(metrics.initialInvestment)} />
+          <Row label="ROI projetado em 12 meses" value={metrics.annualRoi == null ? "Sem desembolso para calcular" : formatPercent(metrics.annualRoi)} />
+          <Row label="Payback do investimento inicial" value={metrics.initialInvestment === 0 ? "Sem investimento inicial" : metrics.paybackDays == null ? "Sem recuperação nas premissas atuais" : `${metrics.paybackDays} dias estimados`} />
+        </dl>
+        <p className="text-xs text-muted-foreground">O ROI divide o saldo financeiro dos 12 meses após o investimento pelo total desembolsado no período. O payback divide o investimento inicial pelo saldo líquido mensal.</p>
+        <p className="text-sm text-muted-foreground">{report.narrative}</p>
+      </section>
 
       <div className="flex flex-wrap gap-3">
-        {report.recommendation === "hire" && (
-          <Button size="lg" asChild>
-            <Link href="/app/pulse/hire">Solicitar contratação</Link>
-          </Button>
-        )}
-        <Button size="lg" variant={report.recommendation === "adjust" ? "default" : "outline"} asChild>
-          <Link href="/app/pulse/discovery">Ajustar e testar novamente</Link>
-        </Button>
-        <Button size="lg" variant={report.recommendation === "keep" ? "default" : "ghost"} asChild>
-          <Link href="/app/marketplace">Ver alternativas</Link>
-        </Button>
+        {activeMatch && !demo && recommendation === "hire" && <Button asChild><Link href="/app/pulse/hire">Registrar intenção de contratação</Link></Button>}
+        <Button asChild variant="outline"><Link href="/app/pulse/discovery">Abrir Discovery</Link></Button>
+        {!demo && trial && <Button asChild variant="outline"><Link href={`/app/pulse/trials/${trial.id}`}>Ver execução e revisões</Link></Button>}
       </div>
     </div>
   );
 }
 
-function Row({ k, v }: { k: string; v: string }) {
-  return (
-    <div className="flex items-center justify-between gap-4 border-b border-border/60 pb-2 last:border-0">
-      <span className="text-muted-foreground">{k}</span>
-      <span className="font-medium">{v}</span>
-    </div>
-  );
+function Figure({ label, value }: { label: string; value: string }) {
+  return <div><dt className="text-xs font-medium text-muted-foreground">{label}</dt><dd className="mt-1 font-mono text-lg font-semibold">{value}</dd></div>;
+}
+
+function Row({ label, value }: { label: string; value: string }) {
+  return <div className="flex justify-between gap-4 py-2"><dt className="text-muted-foreground">{label}</dt><dd className="text-right font-medium">{value}</dd></div>;
 }
