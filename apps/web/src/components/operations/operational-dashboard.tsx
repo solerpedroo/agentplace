@@ -62,7 +62,7 @@ export function OperationalDashboard() {
         <KpiStat label="Retorno projetado / mês" value={dashboard.projectedReturnMonthly !== null ? formatCurrency(dashboard.projectedReturnMonthly) : "—"}
           tone={(dashboard.projectedReturnMonthly ?? 0) > 0 ? "success" : "default"} delay={0.1} />
         <KpiStat label="Agentes gerando valor" value={String(dashboard.activeAgents)}
-          hint={`${dashboard.pausedAgents} pausados · frota ${dashboard.activeAgents + dashboard.pausedAgents}`} tone="brand" delay={0.15} />
+          hint={`${dashboard.pendingActivations} aguardando ativação · ${dashboard.pausedAgents} pausados`} tone="brand" delay={0.15} />
       </div>
 
       {dashboard.monitoringHealth && (

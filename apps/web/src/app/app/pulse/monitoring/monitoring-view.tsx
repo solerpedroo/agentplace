@@ -10,6 +10,8 @@ import { getAgent } from "@/lib/fixtures/agents";
 import { summarizeMonitoring } from "@/lib/monitoring/engine";
 import { recalibrateFromMonitoring } from "@/lib/monitoring/recalibration";
 import { MONITORING_SCENARIO_LABELS, monitoringSeries, type MonitoringScenarioId } from "@/lib/monitoring/scenarios";
+import { monitoringBaselineAccuracy, monitoringCriteriaFromReport, workReport } from "@/lib/operations/work-session";
+import { usePulseStore } from "@/lib/store/pulse-store";
 import { formatCurrency, formatPercent } from "@/lib/utils";
 import { CHART, tooltipStyle } from "@/components/charts/chart-theme";
 
@@ -18,16 +20,34 @@ const healthTone = { healthy: "success", watch: "secondary", at_risk: "danger" }
 export default function MonitoringView() {
   const search = useSearchParams();
   const initialAgent = search.get("agent") ?? "doc-triage-prime";
+  const initialScenario = (search.get("scenario") as MonitoringScenarioId | null) ?? "stable";
   const [agentId, setAgentId] = useState(initialAgent);
-  const [scenario, setScenario] = useState<MonitoringScenarioId>("stable");
-  const agent = getAgent(agentId);
-
-  const points = useMemo(() => (agent ? monitoringSeries(scenario, agent, 0.9) : []), [scenario, agent]);
-  const summary = useMemo(() => summarizeMonitoring(points), [points]);
-  const recommendations = useMemo(
-    () => recalibrateFromMonitoring(summary, { minAccuracy: 0.85, maxCriticalErrors: 5, maxReviewRate: 0.2 }),
-    [summary],
+  const [scenario, setScenario] = useState<MonitoringScenarioId>(
+    initialScenario in MONITORING_SCENARIO_LABELS ? initialScenario : "stable",
   );
+  const agent = getAgent(agentId);
+  const pulseReport = usePulseStore((state) => state.report);
+  const pulseHistory = usePulseStore((state) => state.history);
+  const pulseDiscovery = usePulseStore((state) => state.discovery);
+  const pulseTrial = usePulseStore((state) => state.trial);
+  const pulseHire = usePulseStore((state) => state.hire);
+
+  const linkedReport = useMemo(() => {
+    const fleetMatch = Object.values(pulseHistory)
+      .map((cycle) => cycle.report)
+      .find((entry) => entry?.agentId === agentId);
+    return fleetMatch ?? workReport(pulseReport);
+  }, [agentId, pulseHistory, pulseReport]);
+
+  const baselineAccuracy = useMemo(() => {
+    const pulse = { discovery: pulseDiscovery, trial: pulseTrial, report: pulseReport, hire: pulseHire, history: pulseHistory };
+    return monitoringBaselineAccuracy(agentId, pulse, linkedReport);
+  }, [agentId, linkedReport, pulseDiscovery, pulseTrial, pulseReport, pulseHire, pulseHistory]);
+  const criteria = useMemo(() => monitoringCriteriaFromReport(linkedReport), [linkedReport]);
+
+  const points = useMemo(() => (agent ? monitoringSeries(scenario, agent, baselineAccuracy) : []), [scenario, agent, baselineAccuracy]);
+  const summary = useMemo(() => summarizeMonitoring(points), [points]);
+  const recommendations = useMemo(() => recalibrateFromMonitoring(summary, criteria), [summary, criteria]);
 
   if (!agent) return <p role="alert">Agente inválido.</p>;
 
@@ -37,7 +57,8 @@ export default function MonitoringView() {
         <Badge variant="outline">Pulse Monitoring · cenários sintéticos</Badge>
         <h1 className="font-display text-3xl font-semibold">Acompanhamento operacional</h1>
         <p className="max-w-2xl text-sm text-muted-foreground">
-          Série temporal gerada por regras determinísticas. Não reflete telemetria de fornecedor real.
+          Série temporal gerada por regras determinísticas. Baseline de acurácia: {Math.round(baselineAccuracy * 100)}% (do relatório vinculado quando disponível).
+          Critérios de recalibragem: acurácia mínima {formatPercent(criteria.minAccuracy)}, até {criteria.maxCriticalErrors} erros críticos.
         </p>
       </header>
 

@@ -7,45 +7,58 @@ import { ArrowRight, RotateCcw } from "lucide-react";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { STORY_CHAPTERS, STORY_RESET_KEY, type StoryChapter } from "@/lib/demo/story-chapters";
-
-const QUICK_PATH = [0, 4, 6]; // antes → trial → monitoring
+import { DemoProcessCompare } from "@/components/demo/demo-process-compare";
+import { STORY_CHAPTERS, type StoryChapter } from "@/lib/demo/story-chapters";
+import {
+  QUICK_PATH,
+  readStoryProgress,
+  storyChapterIndex,
+  writeStoryProgress,
+  type StoryMode,
+  type StoryProgress,
+} from "@/lib/demo/story-progress";
 
 export default function DemoStoryPage() {
-  const [chapter, setChapter] = useState(0);
-  const [mode, setMode] = useState<"explore" | "quick">("explore");
+  const [progress, setProgress] = useState<StoryProgress>({ mode: "explore", step: 0 });
+  const [hydrated, setHydrated] = useState(false);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const saved = sessionStorage.getItem(STORY_RESET_KEY);
-    if (saved === "quick") setMode("quick");
-    if (saved?.startsWith("chapter:")) {
-      const idx = Number(saved.split(":")[1]);
-      if (!Number.isNaN(idx) && idx >= 0 && idx < STORY_CHAPTERS.length) setChapter(idx);
-    }
+    const saved = readStoryProgress();
+    if (saved) setProgress(saved);
+    setHydrated(true);
   }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    writeStoryProgress(progress);
+  }, [progress, hydrated]);
 
   const reset = useCallback(() => {
-    sessionStorage.removeItem(STORY_RESET_KEY);
-    setChapter(0);
-    setMode("explore");
+    writeStoryProgress(null);
+    setProgress({ mode: "explore", step: 0 });
   }, []);
 
-  const activeIndex = mode === "quick" ? QUICK_PATH[chapter] ?? QUICK_PATH[QUICK_PATH.length - 1] : chapter;
+  const activeIndex = storyChapterIndex(progress);
   const current: StoryChapter = STORY_CHAPTERS[activeIndex];
   const Icon = current.icon;
-  const isLast = mode === "quick" ? chapter === QUICK_PATH.length - 1 : chapter === STORY_CHAPTERS.length - 1;
+  const maxStep = progress.mode === "quick" ? QUICK_PATH.length - 1 : STORY_CHAPTERS.length - 1;
+  const isLast = progress.step >= maxStep;
 
-  function goNext() {
-    const nextChapter = chapter + 1;
-    setChapter(nextChapter);
-    sessionStorage.setItem(STORY_RESET_KEY, `chapter:${mode === "quick" ? QUICK_PATH[nextChapter] ?? nextChapter : nextChapter}`);
+  function setMode(mode: StoryMode) {
+    setProgress({ mode, step: 0 });
   }
 
-  function startQuick() {
-    setMode("quick");
-    setChapter(0);
-    sessionStorage.setItem(STORY_RESET_KEY, "quick");
+  function goNext() {
+    setProgress((prev) => ({ ...prev, step: Math.min(prev.step + 1, maxStep) }));
+  }
+
+  function goPrev() {
+    setProgress((prev) => ({ ...prev, step: Math.max(0, prev.step - 1) }));
+  }
+
+  function jumpToChapter(index: number) {
+    setProgress({ mode: "explore", step: index });
   }
 
   return (
@@ -68,8 +81,8 @@ export default function DemoStoryPage() {
         </p>
 
         <motion.div layout className="mt-6 flex flex-wrap gap-2">
-          <Button size="sm" variant={mode === "explore" ? "secondary" : "outline"} onClick={() => { setMode("explore"); setChapter(0); }}>Exploratória completa</Button>
-          <Button size="sm" variant={mode === "quick" ? "secondary" : "outline"} onClick={startQuick}>Rápida para banca (~3 min)</Button>
+          <Button size="sm" variant={progress.mode === "explore" ? "secondary" : "outline"} onClick={() => setMode("explore")}>Exploratória completa</Button>
+          <Button size="sm" variant={progress.mode === "quick" ? "secondary" : "outline"} onClick={() => setMode("quick")}>Rápida para banca (~3 min)</Button>
           <Button size="sm" variant="outline" asChild><Link href="/app">Área de trabalho</Link></Button>
         </motion.div>
 
@@ -80,7 +93,7 @@ export default function DemoStoryPage() {
               <li key={beat.id}>
                 <button
                   type="button"
-                  onClick={() => { setMode("explore"); setChapter(i); sessionStorage.setItem(STORY_RESET_KEY, `chapter:${i}`); }}
+                  onClick={() => jumpToChapter(i)}
                   aria-current={active ? "step" : undefined}
                   className={`min-h-14 w-full rounded-lg border px-2 py-2 text-left text-xs focus-visible:outline-2 focus-visible:outline-ring ${active ? "border-brand bg-brand/10 font-semibold text-brand" : "bg-card text-muted-foreground"}`}
                 >
@@ -94,7 +107,7 @@ export default function DemoStoryPage() {
 
         <AnimatePresence mode="wait">
           <motion.article
-            key={`${mode}-${activeIndex}`}
+            key={`${progress.mode}-${activeIndex}`}
             initial={reduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
@@ -110,17 +123,17 @@ export default function DemoStoryPage() {
                 <h2 className="font-display text-2xl font-semibold">{current.title}</h2>
                 <p className="text-sm leading-relaxed text-muted-foreground md:text-base">{current.narrative}</p>
                 {current.synthetic && <Badge variant="secondary">Cenário sintético identificado</Badge>}
+                {(current.id === "before" || current.id === "trial" || current.id === "monitor") && (
+                  <DemoProcessCompare variant={current.id === "before" ? "manual" : current.id === "monitor" ? "degrading" : "assisted"} />
+                )}
               </div>
             </div>
           </motion.article>
         </AnimatePresence>
 
         <div className="mt-8 flex flex-wrap gap-3">
-          {chapter > 0 && mode === "explore" && (
-            <Button size="lg" variant="outline" onClick={() => setChapter(chapter - 1)}>Momento anterior</Button>
-          )}
-          {mode === "quick" && chapter > 0 && (
-            <Button size="lg" variant="outline" onClick={() => setChapter(chapter - 1)}>Voltar</Button>
+          {progress.step > 0 && (
+            <Button size="lg" variant="outline" onClick={goPrev}>Momento anterior</Button>
           )}
           <Button size="lg" asChild>
             <Link href={current.href}>{current.cta}<ArrowRight className="size-4" /></Link>

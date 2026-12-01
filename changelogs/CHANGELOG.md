@@ -7,6 +7,17 @@ e este projeto adere a [Semantic Versioning](https://semver.org/lang/pt-BR/) qua
 
 ## [Unreleased]
 
+### Fixed
+- Painel operacional: `hire_requested` não conta como agente ativo; investimento mensal sem duplicar custo recorrente.
+- Isolamento demo/work: relatórios `demo` e `disc_demo*` não poluem sessão de trabalho em `/app`.
+- Monitoring e recalibragem usam baseline e critérios do relatório vinculado ao agente.
+- Demo story persiste modo rápido e posição; CSV com métricas brutas e mitigação de formula injection.
+
+### Added
+- Testes de regressão (`work-session`, `report-export`, `story-progress`).
+- E2E `operational-cycle` e auditoria visual Playwright; kit de validação Mission 05 no vault.
+- Componente interativo `DemoProcessCompare` na jornada Contabilis Prime.
+
 ### Added
 
 - Painel operacional em `/app` consolidando discovery, frota, monitoring sintético, alertas e próxima ação.

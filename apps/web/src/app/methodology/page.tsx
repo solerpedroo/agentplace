@@ -91,11 +91,20 @@ export default function MethodologyPage() {
           <CardHeader>
             <CardTitle>Dados e privacidade</CardTitle>
           </CardHeader>
-          <CardContent className="text-sm text-muted-foreground">
-            Use descrições gerais e valores agregados. O diagnóstico, os testes e
-            as intenções de contratação são salvos no navegador. Reserve documentos
-            de clientes e dados pessoais para um ambiente com controles de acesso,
-            isolamento e descarte.
+          <CardContent className="space-y-3 text-sm text-muted-foreground">
+            <p>
+              Use descrições gerais e valores agregados. O diagnóstico, os testes e
+              as intenções de contratação são salvos no navegador. Reserve documentos
+              de clientes e dados pessoais para um ambiente com controles de acesso,
+              isolamento e descarte.
+            </p>
+            <ul className="list-disc space-y-2 pl-5">
+              <li><span className="font-medium text-foreground">O que entra no Pulse:</span> rotinas declaradas, volumes, custos horários, critérios de sucesso e amostras sintéticas de texto.</li>
+              <li><span className="font-medium text-foreground">O que vai ao executor local:</span> apenas o texto de cada caso da amostra — sem identificadores de clientes.</li>
+              <li><span className="font-medium text-foreground">Aprovação humana obrigatória:</span> revisão de casos críticos no teste, registro de contratação, ativação na frota, pausa e qualquer recalibragem sugerida.</li>
+              <li><span className="font-medium text-foreground">Integrações:</span> catálogo e monitoring demonstrativos; integrações ERP/OCR reais exigem avaliação própria não incluída no MVP local.</li>
+              <li><span className="font-medium text-foreground">Groq (opcional):</span> entrevista adaptativa usa fallback local sem <code className="text-xs">GROQ_API_KEY</code>; com chave, apenas texto sintético autorizado é enviado ao provedor.</li>
+            </ul>
           </CardContent>
         </Card>
 

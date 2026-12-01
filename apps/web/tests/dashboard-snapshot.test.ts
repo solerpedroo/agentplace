@@ -18,7 +18,13 @@ describe("buildOperationalDashboard", () => {
   it("surfaces investment when real report exists", () => {
     const { discovery, report } = createDemoEvaluation("2026-11-30T00:00:00.000Z");
     const dashboard = buildOperationalDashboard(
-      { discovery: { ...discovery, id: "disc_work" }, trial: null, report: { ...report, id: "rep_work" }, hire: null, history: {} },
+      {
+        discovery: { ...discovery, id: "disc_work123456789012345678901" },
+        trial: null,
+        report: { ...report, id: "rep_work123456789012345678901", discoveryId: "disc_work123456789012345678901" },
+        hire: null,
+        history: {},
+      },
       [],
       "stable",
       null,

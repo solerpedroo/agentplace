@@ -2,7 +2,8 @@ import type { PulseReport } from "@/lib/types";
 import { formatCurrency, formatPercent } from "@/lib/utils";
 
 function csvEscape(value: string | number) {
-  const text = String(value);
+  let text = String(value);
+  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
   if (/[",\n]/.test(text)) return `"${text.replace(/"/g, '""')}"`;
   return text;
 }
@@ -17,18 +18,21 @@ export function reportMetricsCsv(report: PulseReport, meta: { demo: boolean; dat
     ["demo_scenario", meta.demo ? "yes" : "no"],
     ["dataset_version", meta.datasetVersion ?? ""],
     ["financial_model", financialModel],
-    ["accuracy", formatPercent(metrics.accuracy)],
-    ["min_accuracy", formatPercent(criteria.minAccuracy)],
+    ["accuracy", String(metrics.accuracy)],
+    ["accuracy_display", formatPercent(metrics.accuracy)],
+    ["min_accuracy", String(criteria.minAccuracy)],
     ["critical_errors", String(metrics.criticalErrors)],
     ["max_critical_errors", String(criteria.maxCriticalErrors)],
     ["cases_total", String(metrics.casesTotal)],
     ["cases_matched", String(metrics.casesMatched)],
-    ["net_monthly_savings", formatCurrency(metrics.netMonthlySavings)],
-    ["min_monthly_net_savings", formatCurrency(criteria.minMonthlyNetSavings)],
-    ["baseline_cost", formatCurrency(metrics.baselineCost)],
-    ["agent_cost", formatCurrency(metrics.agentCost)],
-    ["initial_investment", formatCurrency(metrics.initialInvestment)],
-    ["annual_roi", metrics.annualRoi == null ? "" : formatPercent(metrics.annualRoi)],
+    ["net_monthly_savings", String(metrics.netMonthlySavings)],
+    ["net_monthly_savings_display", formatCurrency(metrics.netMonthlySavings)],
+    ["min_monthly_net_savings", String(criteria.minMonthlyNetSavings)],
+    ["baseline_cost", String(metrics.baselineCost)],
+    ["agent_cost", String(metrics.agentCost)],
+    ["recurring_monthly_cost", String(metrics.recurringMonthlyCost)],
+    ["initial_investment", String(metrics.initialInvestment)],
+    ["annual_roi", metrics.annualRoi == null ? "" : String(metrics.annualRoi)],
     ["monthly_volume", String(premises.monthlyVolume)],
     ["baseline_minutes_per_case", String(premises.baselineMinutesPerCase)],
     ["agent_price_per_unit", String(premises.agentPricePerUnit)],

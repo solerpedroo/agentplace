@@ -1,36 +1,39 @@
-# AgentPlace · Missões 03–04 (finalização)
+# AgentPlace · Mission 05 — Product Readiness & Excellence
 
 ## 1. Visão geral
-AgentPlace · Sebrae Supernova 2026. Produto integrado: Discovery → marketplace → trial → relatório → hire/frota → monitoring → recalibragem + demonstração Contabilis Prime.
+Consolidação de maturidade: consistência operacional, isolamento demo/work, testes E2E, demo interativa e kit de validação externa.
 
 ## 2. Branch
-`feat/product-mission-03-04` (publicada no remote).
+`feat/product-mission-05` (base `4ab049b` em `feat/product-mission-03-04`).
 
-## 3. Entregue (rodada finalização)
-- **P0:** Painel operacional em `/app` (`lib/operations/dashboard-snapshot.ts`, `OperationalDashboard`).
-- **P1:** `/demo/story` (7 momentos, rápida vs exploratória, motores reais linkados).
-- **P3:** Onboarding workspace; relatório com imprimir/PDF e CSV alinhado a métricas.
-- **P4:** 56 testes unitários; E2E smoke + journey; build OK.
+## 3. Entregue (P0)
+- Módulo `lib/operations/work-session.ts` — fronteira demo vs sessão de trabalho.
+- Dashboard: agentes ativos, investimento, monitoring e recalibragem alinhados ao relatório vinculado.
+- CSV: métricas brutas + proteção formula injection.
+- Demo story: persistência modo rápido/exploratório; visualização de fluxo (`DemoProcessCompare`).
+- Testes: `work-session`, `report-export`, `story-progress` (+ suíte 62).
 
 ## 4. Parcial
-- **P2:** Revisão visual Premium em todas as telas (incremental apenas onde houve gap; sem redesign massivo).
-- Playwright screenshots de catálogo completo (somente journey + smoke automatizados).
-- Validação RLS/Auth em ambiente sem secrets.
+- **P1:** E2E operacional cobre isolamento, persistência demo e monitoring; ciclo UI completo Discovery→pause pendente de automação longa.
+- **P2:** Inventário visual via Playwright; correções visuais pontuais (não redesign massivo).
+- **P3:** Demo mais interativa; aprofundar momentos 2–4 com motores embutidos na story.
+- **P4:** Metodologia ampliada; billing real fora de escopo.
+- **P5:** Kit em `vault/10-Deliverables/Mission-05-Validation-Kit.md`.
 
 ## 5. Real vs simulado
 | Real | Simulado |
 |------|----------|
-| Discovery, trial, ROI, fleet transitions, monitoring/recalibration engines | Preços fornecedor, séries monitoring, narrativa Contabilis Prime |
-| Export CSV = campos do relatório calculado | Contrato/cobrança |
+| Discovery, trial, ROI, frota, critérios gestor | Preços fornecedor, séries monitoring, narrativa Contabilis |
+| Export CSV métricas do relatório | Contrato/cobrança |
 
 ## 6. Demonstração
-- **Rápida:** `/demo/story` → modo banca → relatório `demo` → `/app` painel.
-- **Exploratória:** 7 botões na story + Discovery/Marketplace/Frota/Monitoring reais.
+- **Rápida:** `/demo/story` (persiste ao recarregar) → relatório `demo` → `/app` painel vazio.
+- **Banca:** `Mission-05-Validation-Kit.md`
 
 ## 7. Testes (2026-12-01)
-`npm test` 56/56 · `npm run build` OK · `npx playwright test` (validar após pull).
+`npm test` 62/62 · `npm run build` OK · `npm run test:e2e` após `npm run build`.
 
-## 8. Próximo passo (opcional)
-- Vault ADR marketplace/monitoring se promoção a accepted.
-- CI e2e no pipeline.
-- `.env.local` para validar Groq em staging.
+## 8. Próximo passo
+- E2E ciclo completo pela UI.
+- CI e2e + screenshots.
+- Commit seletivo e PR quando autorizado.

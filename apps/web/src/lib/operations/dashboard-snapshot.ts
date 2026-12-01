@@ -4,6 +4,18 @@ import { getAgent } from "@/lib/fixtures/agents";
 import { summarizeMonitoring } from "@/lib/monitoring/engine";
 import { monitoringSeries } from "@/lib/monitoring/scenarios";
 import { recalibrateFromMonitoring } from "@/lib/monitoring/recalibration";
+import {
+  hasActiveWorkSession,
+  isDemoPulseSnapshot,
+  monitoringBaselineAccuracy,
+  isDemoReportId,
+  monitoringCriteriaFromReport,
+  monthlyInvestmentEstimate,
+  resolveReportById,
+  workDiscovery,
+  workFleet,
+  workReport,
+} from "@/lib/operations/work-session";
 import type { FleetAgentRecord } from "@/lib/types";
 import type { PulseSnapshot } from "@/lib/store/pulse-persistence";
 
@@ -24,6 +36,7 @@ export type OperationalDashboard = {
   investmentMonthly: number | null;
   projectedReturnMonthly: number | null;
   activeAgents: number;
+  pendingActivations: number;
   pausedAgents: number;
   fleet: FleetAgentRecord[];
   monitoringHealth: "healthy" | "watch" | "at_risk" | null;
@@ -32,10 +45,6 @@ export type OperationalDashboard = {
   nextAction: { title: string; body: string; href: string; cta: string };
 };
 
-function isDemoCycle(snapshot: PulseSnapshot) {
-  return snapshot.discovery?.id === "disc_demo" || snapshot.report?.id.startsWith("rep_demo");
-}
-
 export function buildOperationalDashboard(
   pulse: PulseSnapshot,
   fleet: FleetAgentRecord[],
@@ -43,9 +52,12 @@ export function buildOperationalDashboard(
   checkpointOverride?: ReturnType<typeof readCheckpoint> | null,
 ): OperationalDashboard {
   const { discovery, trial, report, hire } = pulse;
-  const workOnlyFleet = fleet.filter((entry) => !entry.reportId?.startsWith("rep_demo"));
-  const activeAgents = workOnlyFleet.filter((entry) => entry.status === "active_demo" || entry.status === "hire_requested").length;
+  const workOnlyFleet = workFleet(fleet);
+  const activeAgents = workOnlyFleet.filter((entry) => entry.status === "active_demo").length;
+  const pendingActivations = workOnlyFleet.filter((entry) => entry.status === "hire_requested").length;
   const pausedAgents = workOnlyFleet.filter((entry) => entry.status === "paused").length;
+  const workReportSnapshot = workReport(report);
+  const workDiscoverySession = workDiscovery(discovery);
 
   let monitoringHealth: OperationalDashboard["monitoringHealth"] = null;
   let monitoringLabel: string | null = null;
@@ -53,9 +65,11 @@ export function buildOperationalDashboard(
   if (primaryFleet) {
     const agent = getAgent(primaryFleet.agentId);
     if (agent) {
-      const summary = summarizeMonitoring(monitoringSeries(monitoringScenario, agent, report?.metrics.accuracy ?? 0.9));
+      const fleetLinkedReport = resolveReportById(pulse, primaryFleet.reportId) ?? workReportSnapshot;
+      const baselineAccuracy = monitoringBaselineAccuracy(primaryFleet.agentId, pulse, fleetLinkedReport);
+      const summary = summarizeMonitoring(monitoringSeries(monitoringScenario, agent, baselineAccuracy));
       monitoringHealth = summary.health;
-      monitoringLabel = `${agent.name} · cenário ${monitoringScenario === "stable" ? "estável" : "degradando"} (sintético)`;
+      monitoringLabel = `${agent.name} · baseline ${Math.round(baselineAccuracy * 100)}% · cenário ${monitoringScenario === "stable" ? "estável" : "degradando"} (sintético)`;
     }
   }
 
@@ -67,12 +81,12 @@ export function buildOperationalDashboard(
     alerts.push({ severity: "urgent", title: "Agente em risco no monitoramento sintético", href: `/app/pulse/monitoring?agent=${primaryFleet?.agentId ?? "doc-triage-prime"}&scenario=degrading` });
   }
   if (monitoringHealth === "at_risk" || monitoringHealth === "watch") {
-    const series = primaryFleet ? monitoringSeries(monitoringScenario, getAgent(primaryFleet.agentId)!, report?.metrics.accuracy ?? 0.9) : [];
-    const recalibration = series.length ? recalibrateFromMonitoring(summarizeMonitoring(series), {
-        minAccuracy: 0.85,
-        maxCriticalErrors: 5,
-        maxReviewRate: 0.2,
-      }) : [];
+    const agent = primaryFleet ? getAgent(primaryFleet.agentId) : null;
+    const fleetLinkedReport = primaryFleet ? resolveReportById(pulse, primaryFleet.reportId) ?? workReportSnapshot : null;
+    const baselineAccuracy = primaryFleet ? monitoringBaselineAccuracy(primaryFleet.agentId, pulse, fleetLinkedReport) : 0.9;
+    const criteria = monitoringCriteriaFromReport(fleetLinkedReport ?? workReportSnapshot);
+    const series = agent ? monitoringSeries(monitoringScenario, agent, baselineAccuracy) : [];
+    const recalibration = series.length ? recalibrateFromMonitoring(summarizeMonitoring(series), criteria) : [];
     if (recalibration.some((item) => item.severity === "urgent")) {
       alerts.push({ severity: "urgent", title: "Recalibragem recomendada", href: `/app/pulse/monitoring?scenario=${monitoringScenario}` });
     }
@@ -90,22 +104,20 @@ export function buildOperationalDashboard(
   const opportunitiesReady = opportunities.filter((entry) => entry.status === "ready").length;
   const opportunitiesClarify = opportunities.filter((entry) => entry.status === "clarify").length;
 
-  const investmentMonthly = report
-    ? report.metrics.agentCost + report.metrics.recurringMonthlyCost
-    : discovery
-      ? discovery.agentPricePerUnit * discovery.monthlyVolume
-      : null;
-  const projectedReturnMonthly = report?.metrics.netMonthlySavings ?? null;
+  const investmentMonthly = monthlyInvestmentEstimate(pulse);
+  const projectedReturnMonthly = workReportSnapshot?.metrics.netMonthlySavings ?? null;
+
+  const workHire = hire && !isDemoReportId(hire.reportId) ? hire : null;
 
   let nextAction: OperationalDashboard["nextAction"];
-  if (!discovery && !checkpoint) {
+  if (!workDiscoverySession && !checkpoint) {
     nextAction = {
       title: "Mapear onde a operação perde eficiência",
       body: "Comece pelo diagnóstico para registrar rotinas e evidências.",
       href: "/app/pulse/discovery",
       cta: "Iniciar diagnóstico",
     };
-  } else if (!discovery) {
+  } else if (!workDiscoverySession) {
     nextAction = {
       title: "Concluir o diagnóstico salvo",
       body: "Há um rascunho local. Revise e avance para a experimentação.",
@@ -119,21 +131,21 @@ export function buildOperationalDashboard(
       href: `/app/pulse/trials/${trial.id}`,
       cta: "Revisar teste",
     };
-  } else if (!report) {
+  } else if (!workReportSnapshot) {
     nextAction = {
       title: "Executar ou retomar o experimento",
       body: "Valide o agente compatível antes de decidir.",
       href: trial ? `/app/pulse/trials/${trial.id}` : "/app/pulse/discovery",
       cta: trial ? "Abrir teste" : "Configurar teste",
     };
-  } else if (report.recommendation === "hire" && !hire) {
+  } else if (workReportSnapshot.recommendation === "hire" && !workHire) {
     nextAction = {
       title: "Registrar contratação demonstrativa",
       body: "Formalize a intenção e acompanhe na frota.",
       href: "/app/pulse/hire",
       cta: "Contratar (demo)",
     };
-  } else if (hire && activeAgents === 0) {
+  } else if (workHire && activeAgents === 0) {
     nextAction = {
       title: "Ativar agente na frota",
       body: "A solicitação foi registrada. Ative o acompanhamento.",
@@ -149,8 +161,8 @@ export function buildOperationalDashboard(
     };
   }
 
-  const hasWork = Boolean(discovery || report || workOnlyFleet.length);
-  if (!hasWork && !checkpoint) {
+  const hasWork = hasActiveWorkSession(pulse, fleet, checkpoint);
+  if (!hasWork) {
     nextAction = {
       title: "Sessão de trabalho vazia",
       body: "Inicie um diagnóstico real ou use a jornada Contabilis Prime sem misturar dados.",
@@ -158,7 +170,7 @@ export function buildOperationalDashboard(
       cta: "Abrir demonstração",
     };
   }
-  if (isDemoCycle(pulse) && !hasWork) {
+  if (isDemoPulseSnapshot(pulse) && !hasWork) {
     return {
       source: "empty",
       routineLabel: null,
@@ -170,6 +182,7 @@ export function buildOperationalDashboard(
       investmentMonthly: null,
       projectedReturnMonthly: null,
       activeAgents: 0,
+      pendingActivations: 0,
       pausedAgents: 0,
       fleet: workOnlyFleet,
       monitoringHealth: null,
@@ -186,15 +199,16 @@ export function buildOperationalDashboard(
 
   return {
     source: hasWork ? "work_session" : "empty",
-    routineLabel: discovery?.routineLabel ?? checkpoint?.intake.processes[0]?.name ?? null,
-    opportunitiesReady: discovery ? opportunitiesReady || 1 : opportunitiesReady,
+    routineLabel: workDiscoverySession?.routineLabel ?? checkpoint?.intake.processes[0]?.name ?? null,
+    opportunitiesReady: workDiscoverySession ? opportunitiesReady || 1 : opportunitiesReady,
     opportunitiesClarify,
-    discoveryReady: Boolean(checkpoint?.approvedAt ?? discovery),
+    discoveryReady: Boolean(checkpoint?.approvedAt ?? workDiscoverySession),
     trialStatus: trial?.status ?? null,
-    reportReady: Boolean(report),
+    reportReady: Boolean(workReportSnapshot),
     investmentMonthly,
     projectedReturnMonthly,
     activeAgents,
+    pendingActivations,
     pausedAgents,
     fleet: workOnlyFleet,
     monitoringHealth,
