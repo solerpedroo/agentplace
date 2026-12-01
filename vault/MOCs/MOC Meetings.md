@@ -56,3 +56,4 @@ status: active
 | 2026-11-27 | [[05-startup-marketing]] — Ao vivo — Marketing para startups | `transcriptions/aulasAovivo/05-startup-marketing.md` |
 | 2026-11-27 | [[06-startup-finance]] — Ao vivo — Finanças para startups | `transcriptions/aulasAovivo/06-startup-finance.md` |
 | 2026-11-27 | [[2026-11-27-supernova-aulas-aovivo-index]] — índice aulas ao vivo | — |
+| 2026-11-30 | [[2026-11-30-mentoria-ajustes-supernova]] — mentoria de ajustes e divisão de trabalho | `transcriptions/2026-11-30-mentoria-ajustes-supernova.md` |
