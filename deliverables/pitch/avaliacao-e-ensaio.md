@@ -21,18 +21,15 @@ O regulamento soma cinco critérios de até cinco pontos. A nota pode chegar a 2
 
 ## Como apresentar
 
-Abra [os slides no navegador](index.html). Use **← / →** para avançar e voltar, **F** para tela cheia e **N** para ler a fala e o tempo previsto do slide. A transição acompanha a direção da navegação. As etapas entram em sequência e as barras crescem até o valor indicado. Use **R** ou **Repetir** para reiniciar a animação do slide atual. No slide 4, isso reinicia a sequência completa da recomendação. O deck respeita a preferência de movimento reduzido do sistema. No slide 4, as barras de custo e a taxa de acerto abaixo da meta aparecem primeiro. A recomendação entra automaticamente em seguida. A [versão PDF](agentplace-pitch.pdf) inclui essa recomendação na própria página. A [captura do relatório real do MVP com dados sintéticos](assets/captura-relatorio-mvp.webp) é a referência visual para os números do slide 4. Edite `index.html` para ajustar os textos e as notas.
+Abra [os slides no navegador](index.html). Use **← / →** para avançar e voltar, **F** para tela cheia e **N** para ler a fala e o tempo previsto do slide. A transição acompanha a direção da navegação. As etapas entram em sequência e a barra de divisão do pagamento cresce até as proporções indicadas. Use **R** ou **Repetir** para reiniciar a animação do slide atual. No slide 4, isso reinicia a sequência completa da recomendação. O deck respeita a preferência de movimento reduzido do sistema. No slide 4, a captura do relatório e o lote de doze documentos aparecem antes da recomendação. A recomendação entra automaticamente em seguida. A [versão PDF](agentplace-pitch.pdf) inclui essa recomendação na própria página. A [captura do relatório real do MVP com dados sintéticos](assets/captura-relatorio-mvp.webp) é a referência visual para os números do slide 4. Edite `index.html` para ajustar os textos e as notas.
 
 O [roteiro de fala dos oito slides](roteiro-de-fala.md) mira **2min48s**, com 12 segundos de folga até o limite. Cronometre uma passagem completa com o apresentador escolhido. O vídeo deve ser apresentado por estudante e ter o link enviado na plataforma, conforme o art. 20. [Regulamento do Supernova](../../docs/regulation/Regulamento%20Sebrae%20Supernova.pdf)
 
-As referências do SiDi orientaram a hierarquia tipográfica, os planos claros e o uso contido do verde. A apresentação de Sistemas Operacionais orientou a navegação por teclado, as notas e a revelação do resultado em cena.
+As referências do SiDi orientaram a hierarquia tipográfica, os planos claros e o uso contido do verde. A apresentação de Sistemas Operacionais orientou a navegação por teclado, as notas e a revelação do resultado em cena. O pitch Safe Vision orientou a composição em torno de um elemento visual por slide, com capturas do MVP, fluxo de receita e linha do tempo.
 
-## Fundos da apresentação
+## Direção visual
 
-As duas imagens foram produzidas com ImageGen para este deck. A direção visual combina azul-marinho e cobalto com um reflexo verde discreto. As cenas são ilustrativas.
-
-- [Abertura](assets/triagem.webp) — estação de atendimento vazia, com teclado e monitores em luz cobalto à direita e espaço escuro à esquerda para o título.
-- [Encerramento](assets/piloto.webp) — mesa de operações vazia ao anoitecer, com luzes da cidade desfocadas pela janela e espaço escuro à esquerda para o convite ao piloto.
+A abertura encena o caso C04 como um recibo impresso. As telas de catálogo e relatório usam capturas do MVP. A barra financeira, o fluxo de conferência e a linha do tempo exibem os dados e as etapas nos próprios slides. Use **R** para ensaiar a sequência de uma cena sem avançar.
 
 ## Identidade visual
 
