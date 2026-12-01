@@ -1,6 +1,6 @@
 # AgentPlace · Roteiro de fala
 
-**Duração-alvo: 2min48s.** Os horários indicam quando avançar. Use as indicações de cena durante o ensaio. Abra a [apresentação interativa](index.html) e pressione **N** para consultar as mesmas falas.
+**Duração-alvo: 2min58s.** Os horários indicam quando avançar. Use as indicações de cena durante o ensaio. Abra a [apresentação interativa](index.html) e pressione **N** para consultar as mesmas falas.
 
 ## Slide 1 · Você contrataria este agente? · 0:00–0:19
 
@@ -20,11 +20,11 @@
 
 > Fornecedores publicam agentes com tarefa, preço e integrações. O Pulse, produto do AgentPlace, compara um agente por vez com a rotina atual. A demo guiada apresenta catálogo, teste e relatório. O gestor decide se compra. Com a contratação, o Pulse revê os resultados após trinta dias de uso.
 
-## Slide 4 · Mais barato. Abaixo da meta. · 1:02–1:24
+## Slide 4 · Menor custo. Meta atingida. · 1:02–1:24
 
-**Em cena.** Comece pela captura do relatório. Quando o lote entrar, aponte para os dez acertos e as duas classificações incorretas. Diga “ajustar e retestar” quando a recomendação estiver visível.
+**Em cena.** Comece pela captura do relatório. Quando o lote entrar, aponte para os onze acertos e a classificação incorreta. Leia a recomendação de piloto supervisionado quando ela aparecer.
 
-> No teste fictício, o agente acerta dez de doze, abaixo da meta de noventa por cento. Mesmo com custo mensal estimado de mil e quatrocentos reais, ante vinte mil na rotina simulada, o Pulse recomenda ajustar e retestar. Os custos dependem das premissas de volume e revisão.
+> No teste sintético, o DocTriage Prime acertou onze de doze casos, acima da meta de noventa por cento, sem erros críticos. O custo mensal estimado passou de vinte mil para quatro mil seiscentos e noventa reais. O Pulse recomenda um piloto supervisionado para medir o resultado na operação.
 
 ## Slide 5 · Para onde vão os R$ 840? · 1:24–1:47
 
@@ -38,22 +38,26 @@
 
 > Começamos com doze escritórios a abordar em Campinas e buscamos repetir a operação em um segundo cliente. No cenário financeiro, dez contas geram mil seiscentos e oitenta reais em comissão mensal. Com cem contas, seriam dezesseis mil e oitocentos reais. São projeções, sujeitas à validação comercial.
 
-## Slide 7 · O que o piloto precisa provar · 2:07–2:28
+## Slide 7 · Intenção de testar · 2:07–2:17
+
+> Em Campinas e região, consultamos cerca de cinquenta empresas. Após conhecerem a proposta, oitenta e cinco por cento indicaram que tenderiam a testar na própria operação.
+
+## Slide 8 · O que o piloto precisa provar · 2:17–2:38
 
 **Em cena.** Separe o que já é demonstrável do que ainda precisa de teste externo. Diferencie o teste proposto do exemplo simulado do slide 4.
 
 > Primeiro vamos medir o retrabalho atual. Depois, o operador compara os lotes com e sem ajuda, e o gestor responde a uma proposta. Para usar documentos reais, definimos finalidade, acesso e descarte. O operador revisa o resultado antes de qualquer ação.
 
-## Slide 8 · Vamos testar na sua rotina? · 2:28–2:44
+## Slide 9 · Vamos testar na sua rotina? · 2:38–2:54
 
 **Em cena.** Volte o olhar para a câmera. Faça o convite. Pressione **End** para ir direto ao agradecimento.
 
 > Buscamos um gestor com uma rotina de conferência recorrente e um fornecedor com um agente pronto para teste supervisionado. Com uma amostra e um critério de aceitação, mostramos o que precisaria melhorar para a compra fazer sentido.
 
-## Slide 12 · Agradecimento · 2:44–2:48
+## Slide 13 · Agradecimento · 2:54–2:58
 
 > Agradecemos ao Sebrae Supernova e à banca pela atenção.
 
 ## Ensaio
 
-Cronometre uma passagem completa. A meta de **2min48s** reserva **12 segundos** até o limite de 3 minutos. Se o tempo estourar, encurte os exemplos do slide 2. Dê tempo para a banca entender a meta de qualidade no slide 4 e a diferença entre comissão e contribuição no slide 5. [Guia de avaliação e ensaio](avaliacao-e-ensaio.md)
+Cronometre uma passagem completa. A meta de **2min58s** reserva **2 segundos** até o limite de 3 minutos. Se o tempo estourar, encurte os exemplos do slide 2. Dê tempo para a banca entender a meta de qualidade no slide 4 e a diferença entre comissão e contribuição no slide 5. [Guia de avaliação e ensaio](avaliacao-e-ensaio.md)
