@@ -123,8 +123,16 @@ export default function DemoStoryPage() {
                 <h2 className="font-display text-2xl font-semibold">{current.title}</h2>
                 <p className="text-sm leading-relaxed text-muted-foreground md:text-base">{current.narrative}</p>
                 {current.synthetic && <Badge variant="secondary">Cenário sintético identificado</Badge>}
-                {(current.id === "before" || current.id === "trial" || current.id === "monitor") && (
-                  <DemoProcessCompare variant={current.id === "before" ? "manual" : current.id === "monitor" ? "degrading" : "assisted"} />
+                {(current.id === "before" || current.id === "gaps" || current.id === "trial" || current.id === "monitor") && (
+                  <DemoProcessCompare
+                    variant={
+                      current.id === "before" || current.id === "gaps"
+                        ? "manual"
+                        : current.id === "monitor"
+                          ? "degrading"
+                          : "assisted"
+                    }
+                  />
                 )}
               </div>
             </div>

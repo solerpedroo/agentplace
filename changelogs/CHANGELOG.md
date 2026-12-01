@@ -7,6 +7,10 @@ e este projeto adere a [Semantic Versioning](https://semver.org/lang/pt-BR/) qua
 
 ## [Unreleased]
 
+### Added
+- Mission 06 RC: E2E `full-journey-cycle` (Discovery→pausa), `.env.example`, deliverable `Mission-06-Release-Candidate.md`.
+- Demo story: visualização de gargalos no momento 3; navegação “Acompanhamento” na sidebar.
+
 ### Fixed
 - Painel operacional: `hire_requested` não conta como agente ativo; investimento mensal sem duplicar custo recorrente.
 - Isolamento demo/work: relatórios `demo` e `disc_demo*` não poluem sessão de trabalho em `/app`.
