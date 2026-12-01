@@ -13,6 +13,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/). Versionament
 
 ### Added
 
+- Entrevista adaptativa, evidências revisáveis, workspaces autenticados e avaliação documental versionada.
+
 - Discovery de múltiplas rotinas e recomendação por requisitos após aprovação.
 - Classificação local de texto sintético, gabarito independente e revisão humana.
 - Vault Obsidian profissional (`vault/`) com MOCs, domínio, templates e protocolo de memória
@@ -33,6 +35,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/). Versionament
 - Mostra a próxima ação e o progresso no painel, mantém navegação no celular e conduz o usuário da preparação do teste à recomendação em português.
 
 ### Fixed
+
+- A triagem local v2 encaminha documentos ambíguos para revisão humana.
 
 - Exibe falhas de gravação do Pulse e só confirma o encerramento do ciclo após salvar.
 - Valida amostras e critérios e mantém a sessão de trabalho ao consultar exemplos.

@@ -94,7 +94,10 @@ export default function ReportPage() {
           {reasons.map((reason) => <li key={reason}>{reason}</li>)}
         </ul>
         {report.opportunityEvidence && <p className="border-t pt-3 text-sm text-muted-foreground">{report.opportunityEvidence}</p>}
-        <p className="text-sm text-muted-foreground">Erro inaceitável do gestor: {report.unacceptableError}. O operador sinalizou {metrics.operatorCriticalErrors} caso(s) durante a revisão. Casos sinalizados pelo avaliador e pelo operador são contados uma vez.</p>
+        <div className="space-y-1 text-sm text-muted-foreground">
+          <p><strong>Erro inaceitável do gestor</strong> · {report.unacceptableError}</p>
+          <p>O operador sinalizou {metrics.operatorCriticalErrors} caso(s) durante a revisão. Casos sinalizados pelo avaliador e pelo operador são contados uma vez.</p>
+        </div>
       </section>
 
       <section aria-labelledby="impact-title" className="space-y-4">
@@ -156,5 +159,5 @@ function Figure({ label, value }: { label: string; value: string }) {
 }
 
 function Row({ label, value }: { label: string; value: string }) {
-  return <div className="flex justify-between gap-4 py-2"><dt className="text-muted-foreground">{label}</dt><dd className="text-right font-medium">{value}</dd></div>;
+  return <div className="flex justify-between gap-4 py-2"><dt className="text-muted-foreground">{label}</dt><dd className="min-w-0 break-words text-right font-medium">{value}</dd></div>;
 }

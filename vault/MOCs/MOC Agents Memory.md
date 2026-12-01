@@ -6,6 +6,8 @@ status: active
 
 # MOC Agents Memory
 
+- [[2026-11-30-codex-pulse-mission-02]] — inteligência operacional, avaliação e persistência por workspace.
+
 - [[2026-11-30-codex-pulse-mission-01]] — checkpoint operacional, Discovery e laboratório sintético.
 
 ## Protocolo

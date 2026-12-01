@@ -5,6 +5,12 @@ description: Retoma e atualiza o checkpoint de desenvolvimento do AgentPlace. Us
 
 # Context Manager
 
+## Autonomia na missão
+
+- Etapas já listadas em `CONTEXT.md`, runbook ou pedido explícito do operador podem ser executadas em sequência **sem** pedir confirmação entre checkpoints.
+- Documente bloqueios externos (credenciais, Docker, CI) e continue com trabalho independente.
+- Atualize `CONTEXT.md` e vault ao fechar a missão ou um marco significativo.
+
 ## Retomar
 
 1. Leia o `CONTEXT.md` inteiro na frente selecionada. Se faltar, recupere o estado a partir do código, Git e vault. Preserve a frente de outros colaboradores.

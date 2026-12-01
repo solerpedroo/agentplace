@@ -1,4 +1,4 @@
-# AgentPlace · Contexto da missão 01
+# AgentPlace · Contexto da missão 02
 
 ## 1. Visão geral
 AgentPlace, startup B2B no Sebrae Supernova 2026. O Pulse liga diagnóstico, teste supervisionado, decisão e valor operacional.
@@ -7,40 +7,42 @@ AgentPlace, startup B2B no Sebrae Supernova 2026. O Pulse liga diagnóstico, tes
 Diagnosticar uma rotina mensurável, provar valor antes da compra e validar conversão e retenção. [BMC](deliverables/business-model-canvas.md).
 
 ## 3. Arquitetura e stack
-Next.js 15, TypeScript, Tailwind, Zustand e localStorage em `apps/web`. [ADRs](docs/adrs/).
+Next.js 15, TypeScript, Tailwind, Zustand e localStorage em `apps/web`. Supabase (Auth + PostgREST + RPC) para workspaces. [ADRs](docs/adrs/).
 
 ## 4. Estado da implementação
-- [x] Fundação operacional e sidebar.
-- [x] Discovery com múltiplas rotinas, esclarecimentos, aprovação e recomendação.
-- [x] Laboratório local e três cenários demonstráveis.
-- [x] Revisão independente e correções de investimento inicial, preço histórico, critério crítico do gestor e falhas de gravação.
-- [x] Corrigir o feedback de falha de gravação e manter o ciclo ativo quando o encerramento não é salvo.
-- [x] Validar lint, typecheck, build e jornada no Chromium. Consolidar a entrega em commits locais.
+- [x] Revisão independente da base da Missão 01.
+- [x] Executor local v2 e avaliação documental reproduzível.
+- [x] Entrevista adaptativa, workspaces autenticados, migração RLS e validação SQL.
+- [x] Fundação operacional, Discovery, laboratório local e revisões Mission 01.
+- [x] Proveniência entrevista→diagnóstico com edição manual invalidando vínculos.
+- [x] Lint, typecheck, build e 48 testes Node; smoke SQL Auth/RLS (`pulse-workspaces.sql`) no Docker local.
 
 ## 5. Branch e referência
-`feat/pulse-mission-01`, base auditada `c077c9b`. Fundação `121ad99`, implementação e testes `1e76f42` e CI web `122bc3c`. As notas preexistentes `vault/04-Agents-Memory/sessions/2026-11-30-dev-server-restabelecido.md` e `vault/04-Agents-Memory/sessions/2026-11-30-next-vite.md` foram preservadas fora dos commits da missão.
+`feat/pulse-mission-02`, a partir de `6576964`. Notas preexistentes `2026-11-30-dev-server-restabelecido.md` e `2026-11-30-next-vite.md` permanecem fora dos commits da missão.
 
 ## 6. Decisões técnicas
-ADRs 0001–0004 aceitos. [ADR-0005 proposto](docs/adrs/ADR-0005-pulse-synthetic-pilot.md) registra diagnóstico e avaliação sintética no monólito. Narrativa local sem provedor pago. A entrevista usa regras locais e o contrato opcional de IA é validado em testes.
+ADRs 0001–0004 e **0006 accepted**. [ADR-0005 proposed](docs/adrs/ADR-0005-pulse-synthetic-pilot.md). Narrativa e triagem locais; Groq opcional com cota por workspace. Ver [ADR-0006](docs/adrs/ADR-0006-pulse-workspace-persistence.md).
 
 ## 7. Funcionalidades implementadas
-Sidebar recolhível, diagnóstico e revisão de até seis rotinas, recomendações por requisitos, triagem local de texto com gabarito separado, revisão por caso e relatório com três decisões demonstráveis. Demo e trabalho têm fontes distintas. O relatório congela o preço e distingue capacidade, projeção, economia realizada, recorrência, investimento, ROI e payback.
+Entrevista guiada, transferência com `interviewEvidence`, diagnóstico com sumário executivo, workspace com prévia/seleção de checkpoint sintético, APIs Auth/workspaces/pulse/interview, migração `202612010001` + patch `202612010002`, executor v2 e framework `document-eval`.
 
 ## 8. Funcionalidades pendentes
-Piloto externo depende de identidade, autorização, segregação, retenção e descarte. A validação cobre triagem de texto sintético. OCR, integrações, fornecedor real e IA externa exigem trabalho próprio.
+Piloto externo além do sintético (OCR, ERP, fornecedor real). Recomputação total de oportunidades no RPC SQL (hoje BFF + validação parcial SQL). Smoke Chromium formal desta rodada não automatizado no CI (Playwright não scriptado no repo).
 
 ## 9. Problemas e dívidas
-O diagnóstico usa Web Locks onde suportado. O estado do trial usa checagem otimista de alteração entre abas e só publica saldo e ações após persistir. Ainda depende do navegador e não garante transação entre abas em corridas exatamente simultâneas.
+Web Locks no diagnóstico; concorrência entre abas do trial ainda otimista. Oportunidades/recomendações ainda aceitáveis via RPC direto se arrays forem fabricados (ADR-0006 documenta).
 
 ## 10. Módulos relevantes
-`apps/web/src/lib/`, `apps/web/src/app/app/pulse/`, `.cursor/skills/context-manager/`, `.agents/skills/context-manager/`.
+`apps/web/src/lib/intelligence/`, `apps/web/src/lib/server/`, `supabase/`, `.cursor/skills/context-manager/`.
 
 ## 11. Testes e resultados
-Node 26.3.0: `npm test` 32/32, lint, build e typecheck passaram após o ajuste de persistência. O Chromium validou o build de produção em desktop (1440 px) e mobile (390 px). O smoke cobriu entrevista, esclarecimento, aprovação com conflito entre abas, 12 revisões preservadas após recarga, ROI, intenção, histórico e os três exemplos isolados. Também validou falha de gravação com nova tentativa no diagnóstico e no trial, bloqueio do encerramento sem gravação e HTTP 200 com narrativa determinística. O workflow usa Node 22 e aguarda uma execução no GitHub.
+Node: **48/48** testes, lint, typecheck, build OK (2026-11-30). PostgreSQL: `supabase/tests/pulse-workspaces.sql` OK após patch de política. Groq em produção: **não validado** (sem credenciais autorizadas em ambiente do agente; caminho coberto por mocks em `intelligence.test.ts`).
 
 ## 12. Próximos passos
-1. Preparar um piloto sintético acompanhado por operador e gestor.
-2. Revisar a proposta ADR-0005 antes de evoluir os contratos para um piloto externo.
+1. Piloto sintético acompanhado (runbook `docs/runbooks/pulse-mission-02-validation.md`).
+2. Aceitar ADR-0005 ou ajustar contratos antes de piloto externo.
+3. Adicionar e2e Playwright para Discovery→relatório e workspace (opcional).
+4. CI GitHub com Node 22 após push.
 
 ## 13. Último checkpoint
-2026-11-30. Missão 01 consolidada localmente e validada em Chromium. Evidências na [sessão da missão](vault/04-Agents-Memory/sessions/2026-11-30-codex-pulse-mission-01.md).
+2026-11-30. Missão 02 fechada tecnicamente nesta sessão (Composer). Commits seletivos na branch. Revisões paralelas: segurança (RPC parcial), bugbot (proveniência/corrupt checkpoint corrigidos), frontend (UX aplicada parcialmente).

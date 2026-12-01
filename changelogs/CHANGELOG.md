@@ -9,6 +9,11 @@ e este projeto adere a [Semantic Versioning](https://semver.org/lang/pt-BR/) qua
 
 ### Added
 
+- Entrevista adaptativa no Pulse com retomada no navegador, revisão de evidências e transferência ao diagnóstico.
+- Workspaces autenticados com checkpoint sintético e histórico de atividade no PostgreSQL.
+- Avaliação documental versionada com métricas por classe e identificação da execução.
+- [[ADR-0006-pulse-workspace-persistence]]: persistência de checkpoints sintéticos com RLS, revisão otimista e cota Groq por workspace.
+
 - Pulse Discovery com entrevista de múltiplas rotinas, checagem de inconsistências, aprovação e recomendação explicável por requisitos.
 - Laboratório de triagem de texto sintético com execução local, avaliação independente, revisão humana e três exemplos de decisão.
 - **MVP web** em `apps/web`: landing, marketplace fixture, Pulse Discovery → Trial → Relatório ROI → soft hire, modo demo e metodologia ([[ADR-0004-mvp-web-stack]])
@@ -25,7 +30,17 @@ e este projeto adere a [Semantic Versioning](https://semver.org/lang/pt-BR/) qua
 - Mostra na página inicial uma prévia calculada do relatório demonstrativo. Dá prioridade às fichas no catálogo, com preço, precisão declarada, limitações e ordenação.
 - Mostra a próxima ação e o progresso no painel, mantém navegação no celular e conduz o usuário da preparação do teste à recomendação em português.
 
+### Security
+
+- Cota de inferência Groq isolada por workspace/dia em vez de limite global compartilhado.
+
 ### Fixed
+
+- Remove proveniência da entrevista quando o operador edita manualmente um campo vinculado.
+- Valida evidências sintéticas em checkpoints no BFF e na função SQL `pulse_checkpoint_is_synthetic`.
+- Diagnóstico local resiliente a checkpoint corrompido na gravação otimista.
+
+- Encaminha documentos com sinais de categorias concorrentes à revisão humana na versão v2 da triagem local.
 
 - Exibe falhas de gravação do Pulse e só confirma o encerramento do ciclo após salvar.
 - Valida amostras e critérios antes de iniciar o trial, preserva ciclos no histórico local e impede que abrir a demo sobrescreva uma sessão.

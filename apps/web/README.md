@@ -41,6 +41,8 @@ npm run typecheck
 
 ## Jornada de verificação
 
+A opção **Abrir entrevista guiada** interpreta o cenário contábil fictício, adapta perguntas ao contexto, permite corrigir as evidências e transfere o rascunho para o formulário. O modo local roda sem serviços externos. Veja o [roteiro da demonstração e de usabilidade](../../docs/runbooks/pulse-mission-02-validation.md).
+
 No Discovery, preencha o exemplo sintético, analise a operação e aprove o diagnóstico. Configure a conferência documental, execute o teste local e revise os 12 casos. Abra o relatório. Confira que a distribuição de chamados não recebe agente compatível. Abra os três exemplos em `/demo` e volte ao workspace para verificar que a sessão continua disponível.
 
 A entrevista usa regras locais para perguntas e esclarecimentos. O contrato de um interpretador opcional tem testes com respostas simuladas e não é chamado pelo aplicativo atual. O laboratório classifica apenas texto sintético. As métricas são calculadas em `src/lib/metrics.ts`. A API de narrativa usa texto determinístico e não chama provedores. Veja o [contrato da API](../../docs/api/pulse-narrative.md).

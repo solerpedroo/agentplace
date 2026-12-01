@@ -33,3 +33,11 @@ Dev de software · Atendimento · Gestão financeira · Conferência de document
 - Antes de abrir um trial, o gestor registra critérios de qualidade, limite de erro, premissas financeiras e investimento. O relatório distingue classificação medida, baseline informada e valor observado em campo.
 
 Ver [[ADR-0005-pulse-synthetic-pilot]] e [[2026-11-30-codex-pulse-mission-01]].
+
+## Entrevista adaptativa
+
+A Missão 02 acrescenta entrada por texto e um painel com informações extraídas, lacunas, conflitos e hipóteses preliminares. Cada campo referencia a resposta de origem. O gestor pode revisar, corrigir ou confirmar valores antes de transferir as informações ao diagnóstico. Origem, risco, custo e demais campos operacionais seguem explícitos no Discovery.
+
+As hipóteses são sugestões de investigação. A priorização e a compatibilidade de catálogo continuam determinísticas. O modo local adapta as perguntas às respostas. O caminho opcional de Groq recebe somente a abertura sintética predefinida quando os controles de acesso e de cota estiverem ativos.
+
+Ver [[2026-11-30-codex-pulse-mission-02]].
