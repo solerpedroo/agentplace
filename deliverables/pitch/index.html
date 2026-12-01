@@ -12,15 +12,16 @@
 </head>
 <body>
 <main class="stage" aria-label="Pitch do AgentPlace">
-  <section class="slide dark photo opening" data-name="A decisão" data-time="0:00" data-note="Você contrataria este agente? No fechamento mensal, um recibo borrado deveria ir para o financeiro. O agente enviou para operações. Alguém ainda precisa encontrar o erro e corrigir a classificação. Criamos o AgentPlace para ajudar o gestor a decidir se vale automatizar essa rotina.">
-    <header><img class="brand-logo" src="../../assets/brand/logo-agentplace-inverso.svg" alt="AgentPlace"><span>SEBRAE SUPERNOVA · IDEAÇÃO</span></header>
+  <section class="slide light opening" data-name="A decisão" data-time="0:00" data-note="Você contrataria este agente? No fechamento mensal, um recibo borrado deveria ir para o financeiro. O agente enviou para operações. Alguém ainda precisa encontrar o erro e corrigir a classificação. Criamos o AgentPlace para ajudar o gestor a decidir se vale automatizar essa rotina.">
+    <header><img class="brand-logo" src="../../assets/brand/logo-agentplace.svg" alt="AgentPlace"><span>SEBRAE SUPERNOVA · IDEAÇÃO</span></header>
     <div class="cover-composition">
-      <div><h1>Você contrataria<br>este agente de IA?</h1></div>
+      <div><p class="cover-context">Triagem de documentos</p><h1>Você contrataria<br>este agente?</h1></div>
       <div class="receipt-story" role="img" aria-label="O recibo borrado deveria ir para Financeiro. O agente o classificou como Operações.">
         <div class="receipt" aria-hidden="true">
           <small>RECIBO C04</small>
           <div class="receipt-lines"><i></i><i></i><i></i><i></i></div>
           <span>Imagem borrada</span>
+          <div class="receipt-barcode"></div>
         </div>
         <div class="label-stack" aria-hidden="true">
           <div class="route wrong"><small>Classificação do agente</small><b>Operações</b></div>
@@ -41,12 +42,12 @@
     <p class="strip-caption"><b>Analista</b> opera <span aria-hidden="true">·</span> <b>Gestor</b> decide a compra</p>
   </section>
 
-  <section class="slide dark" data-name="Marketplace e Pulse" data-time="0:41" data-note="Os fornecedores publicam agentes com tarefa, preço e integrações. O Pulse, produto do AgentPlace, usa a rotina atual como referência e testa um agente por vez. A compra fica com o gestor. Se houver implantação, o acompanhamento previsto compara o resultado com a estimativa após trinta dias.">
-    <header><img class="brand-logo" src="../../assets/brand/logo-agentplace-inverso.svg" alt="AgentPlace"><span>SOLUÇÃO</span></header>
+  <section class="slide light product" data-name="Marketplace e Pulse" data-time="0:41" data-note="Os fornecedores publicam agentes com tarefa, preço e integrações. O Pulse, produto do AgentPlace, usa a rotina atual como referência e testa um agente por vez. A compra fica com o gestor. Se houver implantação, o acompanhamento previsto compara o resultado com a estimativa após trinta dias.">
+    <header><img class="brand-logo" src="../../assets/brand/logo-agentplace.svg" alt="AgentPlace"><span>SOLUÇÃO</span></header>
     <h2>Do catálogo <em>ao teste</em></h2>
     <div class="product-composition">
       <figure class="product-shot">
-        <img src="assets/captura-catalogo-mvp.webp" alt="Catálogo do MVP com três agentes de triagem documental, preços e precisão declarada.">
+        <div class="capture-frame"><img src="assets/captura-catalogo-mvp.webp" alt="Catálogo do MVP com três agentes de triagem documental, preços e precisão declarada."></div>
         <figcaption>Catálogo do MVP · agentes de exemplo</figcaption>
       </figure>
       <ol class="actors">
@@ -57,13 +58,13 @@
     </div>
   </section>
 
-  <section class="slide dark" data-name="Demonstração" data-time="1:02" data-note="O protótipo calcula o custo com doze documentos fictícios. A projeção cai de vinte mil para cerca de mil e quatrocentos reais por mês. Mas o agente acerta dez de doze, abaixo da meta de noventa por cento. O Pulse recomenda ajustar e retestar.">
+  <section class="slide dark proof-slide" data-name="Demonstração" data-time="1:02" data-note="O protótipo calcula o custo com doze documentos fictícios. A projeção cai de vinte mil para cerca de mil e quatrocentos reais por mês. Mas o agente acerta dez de doze, abaixo da meta de noventa por cento. O Pulse recomenda ajustar e retestar.">
     <header><img class="brand-logo" src="../../assets/brand/logo-agentplace-inverso.svg" alt="AgentPlace"><span>DEMONSTRAÇÃO ILUSTRATIVA · DADOS FICTÍCIOS</span></header>
     <h2>Mais barato. <em>Abaixo da meta.</em></h2>
     <div class="proof-composition">
       <figure class="product-shot report-shot">
-        <img src="assets/captura-relatorio-mvp.webp" alt="Relatório do MVP para o DocTriage Prime. O custo estimado passa de R$ 20.000 para R$ 1.409 por mês.">
-        <figcaption>Relatório do MVP · dados sintéticos</figcaption>
+        <div class="capture-frame"><img src="assets/captura-relatorio-mvp.webp" alt="Relatório do MVP para o DocTriage Prime. O custo estimado passa de R$ 20.000 para R$ 1.409 por mês."></div>
+        <figcaption class="report-caption"><strong>R$ 20.000 → R$ 1.409</strong><span>Custo mensal estimado</span></figcaption>
       </figure>
       <div class="proof">
         <div class="proof-score"><b>10/12</b><small>acertos · meta 90%</small></div>
@@ -76,14 +77,14 @@
     </div>
   </section>
 
-  <section class="slide light" data-name="Modelo de receita" data-time="1:24" data-note="No cenário comercial, dois mil documentos a quarenta e dois centavos dão oitocentos e quarenta reais. Seiscentos e setenta e dois vão ao fornecedor. Sobram noventa e oito para o AgentPlace após os custos variáveis. Com aquisição de trezentos e cinquenta por conta, recuperamos esse gasto em cerca de três meses e meio.">
+  <section class="slide light finance" data-name="Modelo de receita" data-time="1:24" data-note="No cenário comercial, dois mil documentos a quarenta e dois centavos dão oitocentos e quarenta reais. Seiscentos e setenta e dois vão ao fornecedor. Sobram noventa e oito para o AgentPlace após os custos variáveis. Com aquisição de trezentos e cinquenta por conta, recuperamos esse gasto em cerca de três meses e meio.">
     <header><img class="brand-logo" src="../../assets/brand/logo-agentplace.svg" alt="AgentPlace"><span>MODELO DE NEGÓCIO</span></header>
     <h2>Para onde vão os R$ 840?</h2>
     <p class="price-basis">2.000 documentos × R$ 0,42 · cenário hipotético</p>
     <div class="payment-visual">
       <div class="payment-track">
-        <div><b>R$ 672</b><small>Fornecedor</small></div>
-        <div><b>R$ 168</b><small>AgentPlace</small></div>
+        <div><b>R$ 672</b><small>Fornecedor · 80%</small></div>
+        <div><b>R$ 168</b><small>AgentPlace · 20%</small></div>
       </div>
       <div class="payment-outcomes">
         <div><span>− R$ 70 custos variáveis</span><b>R$ 98</b><small>Contribuição por mês</small></div>
@@ -103,24 +104,24 @@
     </ol>
   </section>
 
-  <section class="slide dark" data-name="O piloto" data-time="2:07" data-note="Ainda precisamos confirmar a frequência do retrabalho, medir o tempo de revisão e registrar a decisão de compra. A demonstração usa dados fictícios. Para um piloto real, vamos acordar quais dados são necessários, quem pode acessar e quando serão descartados.">
-    <header><img class="brand-logo" src="../../assets/brand/logo-agentplace-inverso.svg" alt="AgentPlace"><span>VALIDAÇÃO · ETAPAS PLANEJADAS</span></header>
+  <section class="slide light validation" data-name="O piloto" data-time="2:07" data-note="Ainda precisamos confirmar a frequência do retrabalho, medir o tempo de revisão e registrar a decisão de compra. A demonstração usa dados fictícios. Para um piloto real, vamos acordar quais dados são necessários, quem pode acessar e quando serão descartados.">
+    <header><img class="brand-logo" src="../../assets/brand/logo-agentplace.svg" alt="AgentPlace"><span>VALIDAÇÃO · ETAPAS PLANEJADAS</span></header>
     <h2>O que o piloto precisa provar</h2>
     <ol class="evidence-flow">
-      <li><span class="evidence-mark" aria-hidden="true">01</span><strong>Dor recorrente</strong><small>Último caso de retrabalho</small></li>
-      <li><span class="evidence-mark" aria-hidden="true">02</span><strong>Ganho líquido</strong><small>Tempo com revisão e erros</small></li>
-      <li><span class="evidence-mark" aria-hidden="true">03</span><strong>Decisão de compra</strong><small>Resposta a uma proposta</small></li>
+      <li><span class="evidence-mark" aria-hidden="true"></span><strong>Dor recorrente</strong><small>Último caso de retrabalho</small></li>
+      <li><span class="evidence-mark" aria-hidden="true"></span><strong>Ganho líquido</strong><small>Tempo com revisão e erros</small></li>
+      <li><span class="evidence-mark" aria-hidden="true"></span><strong>Decisão de compra</strong><small>Resposta a uma proposta</small></li>
     </ol>
     <p class="strip-caption"><b>Dados do piloto</b> <span aria-hidden="true">·</span> Acesso mínimo, retenção e descarte acordados.</p>
   </section>
 
-  <section class="slide dark photo closing" data-name="Convite ao piloto" data-time="2:28" data-note="Buscamos um gestor com uma rotina de conferência recorrente e um fornecedor com um agente pronto para teste supervisionado. Com uma amostra e um critério de aceitação, mostramos o que precisaria melhorar para a compra fazer sentido.">
+  <section class="slide dark closing" data-name="Convite ao piloto" data-time="2:28" data-note="Buscamos um gestor com uma rotina de conferência recorrente e um fornecedor com um agente pronto para teste supervisionado. Com uma amostra e um critério de aceitação, mostramos o que precisaria melhorar para a compra fazer sentido.">
     <header><img class="brand-logo" src="../../assets/brand/logo-agentplace-inverso.svg" alt="AgentPlace"><span>CONVITE AO PILOTO</span></header>
     <div class="closing-stack">
-      <img class="closing-logo" src="../../assets/brand/logo-agentplace-inverso.svg" alt="AgentPlace">
       <h2>Qual rotina você<br>colocaria à prova?</h2>
       <p>Convite a gestores e fornecedores para um piloto supervisionado.</p>
     </div>
+    <div class="closing-mark" aria-hidden="true"><img src="../../assets/brand/simbolo-agentplace.svg" alt=""></div>
   </section>
 </main>
 
