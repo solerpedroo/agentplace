@@ -10,15 +10,15 @@
 
 ## Slide 2 · O gargalo está na rotina · 0:19–0:41
 
-**Em cena.** Percorra o fluxo de receber, classificar e corrigir. Pare em “Corrigir” e explique quem conhece o erro e quem aprova a compra.
+**Em cena.** Percorra o fluxo de receber, conferir e reabrir. Pare em “Reabrir” e aponte o 15/18. Diga de onde veio o dado antes de trazer a hipótese para Campinas.
 
-> Na conferência documental, o analista conhece as exceções e o gestor aprova o orçamento. A escolha dele é manter o checklist, usar a ferramenta que já paga ou contratar um agente. Começamos por essa rotina porque conseguimos comparar as respostas no mesmo lote.
+> No fechamento mensal, quem confere precisa descobrir o que falta e o que veio de outra competência. Em Capanema, quinze de dezoito respondentes indicaram complementar documentos após o recebimento. É uma amostra local de 2017. Em Campinas, queremos medir quanto retrabalho sobra.
 
 ## Slide 3 · Marketplace e Pulse · 0:41–1:02
 
 **Em cena.** Mostre primeiro a captura do catálogo. Passe do fornecedor ao comprador à medida que as etapas aparecem. Dê ênfase a “produto do AgentPlace” para deixar clara a origem do Pulse.
 
-> Os fornecedores publicam agentes com tarefa, preço e integrações. O Pulse, produto do AgentPlace, usa a rotina atual como referência e testa um agente por vez. A compra fica com o gestor. Se houver implantação, o acompanhamento previsto compara o resultado com a estimativa após trinta dias.
+> Os fornecedores publicam agentes com tarefa, preço e integrações. O Pulse, produto do AgentPlace, usa a rotina atual como referência e testa um agente por vez. A compra fica com o gestor. Após a implantação, o Pulse oferece uma revisão em trinta dias que compara o resultado em uso com a estimativa.
 
 ## Slide 4 · Mais barato. Abaixo da meta. · 1:02–1:24
 
@@ -44,11 +44,15 @@
 
 > Ainda precisamos confirmar a frequência do retrabalho, medir o tempo de revisão e registrar a decisão de compra. A demonstração usa dados fictícios. Para um piloto real, vamos acordar quais dados são necessários, quem pode acessar e quando serão descartados.
 
-## Slide 8 · Convite ao piloto · 2:28–2:48
+## Slide 8 · Vamos testar na sua rotina? · 2:28–2:44
 
-**Em cena.** Volte o olhar para a câmera. Faça o convite final, deixe um breve silêncio e encerre.
+**Em cena.** Volte o olhar para a câmera. Faça o convite. Pressione **End** para ir direto ao agradecimento.
 
 > Buscamos um gestor com uma rotina de conferência recorrente e um fornecedor com um agente pronto para teste supervisionado. Com uma amostra e um critério de aceitação, mostramos o que precisaria melhorar para a compra fazer sentido.
+
+## Slide 12 · Agradecimento · 2:44–2:48
+
+> Agradecemos ao Sebrae Supernova e à banca pela atenção.
 
 ## Ensaio
 
