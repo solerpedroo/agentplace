@@ -13,8 +13,11 @@ import {
 import { CATALOG_AGENTS } from "@/lib/fixtures/agents";
 import { CHART, tooltipStyle } from "@/components/charts/chart-theme";
 
-export function AgentCompareChart() {
-  const data = CATALOG_AGENTS.map((a) => ({
+export function AgentCompareChart({ agentIds }: { agentIds?: string[] } = {}) {
+  const list = agentIds?.length
+    ? CATALOG_AGENTS.filter((agent) => agentIds.includes(agent.id))
+    : CATALOG_AGENTS;
+  const data = list.map((a) => ({
     name: a.name.split(" ")[0],
     acuracia: Math.round(a.accuracyClaim * 100),
     preco: Math.round(a.pricePerUnit * 100),

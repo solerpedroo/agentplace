@@ -20,6 +20,8 @@ const links = [
   { href: "/app/marketplace", label: "Catálogo", icon: Store },
   { href: "/app/pulse", label: "Pulse", icon: Activity },
   { href: "/app/pulse/discovery", label: "Diagnóstico", icon: ClipboardList },
+  { href: "/app/agents", label: "Meus agentes", icon: LayoutGrid },
+  { href: "/app/pulse/monitoring", label: "Monitoring", icon: FileBarChart2 },
 ];
 
 export function WorkspaceNav({

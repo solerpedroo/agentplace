@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { usePulseHydrated, usePulseStore } from "@/lib/store/pulse-store";
+import { useFleetStore } from "@/lib/store/fleet-store";
 import { reportDecisionLabel } from "@/lib/utils";
 import { getAgent } from "@/lib/fixtures/agents";
 import { Button } from "@/components/ui/button";
@@ -23,6 +24,8 @@ export default function HirePage() {
   const report = usePulseStore((s) => s.report);
   const hire = usePulseStore((s) => s.hire);
   const requestHire = usePulseStore((s) => s.requestHire);
+  const discovery = usePulseStore((s) => s.discovery);
+  const upsertFromHire = useFleetStore((s) => s.upsertFromHire);
   const [note, setNote] = useState(
     "Gostaríamos de iniciar um piloto supervisionado com revisão humana.",
   );
@@ -92,7 +95,16 @@ export default function HirePage() {
                 size="lg"
                 onClick={() => {
                   const h = requestHire(report.id, note);
-                  if (h) toast.success("Intenção registrada neste navegador.");
+                  if (h) {
+                    upsertFromHire({
+                      agentId: h.agentId,
+                      reportId: h.reportId,
+                      discoveryId: discovery?.id,
+                      routineLabel: discovery?.routineLabel ?? "Rotina do Pulse",
+                      contactNote: h.contactNote,
+                    });
+                    toast.success("Intenção registrada neste navegador.");
+                  }
                   else if (!usePulseStore.getState().storageIssue) toast.error("Confira a mensagem e o relatório ativo antes de confirmar a intenção.");
                 }}
               >

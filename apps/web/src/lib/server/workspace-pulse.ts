@@ -2,6 +2,7 @@ import { z } from "zod";
 import { diagnose, intakeSchema } from "@/lib/discovery/diagnostic";
 import { assessCatalog } from "@/lib/discovery/recommendations";
 import { restoreSnapshot } from "@/lib/store/pulse-persistence";
+import { materializeWorkspaceCheckpoint, persistableWorkspaceCheckpoint } from "./workspace-checkpoint";
 import { WorkspaceError } from "./workspace-session";
 
 const diagnosisSchema = z.object({
@@ -39,16 +40,15 @@ export function buildWorkspaceCheckpoint(value: unknown) {
   const reports = cycles.flatMap(({ report }) => report ? [report] : []);
   if (!diagnosis && !experiments.length) throw new WorkspaceError(400, "empty_checkpoint");
 
-  return {
-    expectedRevision,
-    checkpoint: {
-      source: "synthetic_client" as const,
-      version: 1,
-      diagnosis,
-      opportunities,
-      recommendations,
-      experiments,
-      reports,
-    },
-  };
+  const checkpoint = materializeWorkspaceCheckpoint({
+    source: "synthetic_client",
+    version: 1,
+    diagnosis,
+    opportunities,
+    recommendations,
+    experiments,
+    reports,
+  });
+  if (!checkpoint) throw new WorkspaceError(400, "invalid_checkpoint");
+  return { expectedRevision, checkpoint, persistable: persistableWorkspaceCheckpoint(checkpoint) };
 }

@@ -1,11 +1,27 @@
 export type AgentTier = "recommended" | "budget" | "specialist";
 
+export const AGENT_CATEGORIES = {
+  document_triage: "Triagem documental",
+  finance_ops: "Conferência financeira",
+  customer_service: "Atendimento ao cliente",
+  commercial: "Gestão comercial",
+  collections: "Cobrança",
+  admin_ops: "Operações administrativas",
+  hr_ops: "Recursos humanos",
+  software_ops: "Desenvolvimento de software",
+} as const;
+
+export type AgentCategory = keyof typeof AGENT_CATEGORIES;
+
+export type AgentExecutionMode = "local_trial" | "demo_only" | "integration_required";
+
 export type CatalogAgent = {
   id: string;
   name: string;
   vendor: string;
   tagline: string;
-  vertical: "document_triage";
+  vertical: AgentCategory;
+  category: AgentCategory;
   task: string;
   pricePerUnit: number;
   priceUnitLabel: string;
@@ -14,8 +30,39 @@ export type CatalogAgent = {
   knownFailureModes: string[];
   limits: string[];
   compatibility: string[];
+  integrations: string[];
+  securityNotes: string[];
+  executionMode: AgentExecutionMode;
   tier: AgentTier;
   recommended?: boolean;
+  demoBadge?: string;
+};
+
+export type FleetStatus =
+  | "evaluating"
+  | "hire_requested"
+  | "active_demo"
+  | "paused"
+  | "cancelled";
+
+export type FleetEvent = {
+  at: string;
+  status: FleetStatus;
+  detail: string;
+};
+
+export type FleetAgentRecord = {
+  id: string;
+  agentId: string;
+  status: FleetStatus;
+  routineLabel: string;
+  createdAt: string;
+  updatedAt: string;
+  reportId?: string;
+  discoveryId?: string;
+  monthlyEstimate: number;
+  contactNote?: string;
+  events: FleetEvent[];
 };
 
 export type DocumentLabel = "financeiro" | "juridico" | "operacoes" | "indefinido";

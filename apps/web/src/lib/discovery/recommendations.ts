@@ -36,7 +36,10 @@ export function assessCatalog(opportunity: Opportunity) {
     if (capability && !capability.integrations.includes(process.integration)) blockers.push("Integração necessária indisponível.");
     if (capability && process.risk === "high" && !capability.handlesHighRisk) blockers.push("Sem suporte à sinalização de criticidade exigida.");
     if (process.budgetMonthly !== null && monthlyCost > process.budgetMonthly) blockers.push("Preço de execução acima do teto informado.");
-    const canTrial = process.type === "document" && process.format === "text_pdf" && process.integration === "manual";
+    const canTrial = agent.executionMode === "local_trial"
+      && process.type === "document"
+      && process.format === "text_pdf"
+      && process.integration === "manual";
     return { agent, monthlyCost, blockers, canTrial };
   });
   return {
