@@ -20,6 +20,8 @@ No AgentPlace, desenvolvedores e empresas de software oferecem agentes de IA em 
 |---|---|---|
 | **7 · Atividades.** Medir a rotina, selecionar um agente, testar, comparar e recomendar. Integrar com aprovação e repetir a medição após a implantação. | **8 · Parcerias.** Um fornecedor e um cliente para o primeiro teste. Integradores, nuvem e pagamentos apoiam implantação, execução e repasse. Parcerias ainda a formalizar. | **9 · Custos.** R$ 70 variáveis por conta e R$ 350 de aquisição no cenário base. Contribuição de R$ 98 por conta/mês. Caixa de R$ 5.560 para adquirir e operar dez contas por um mês antes dos recebimentos, sob as premissas da planilha. |
 
+**Pesquisa com empresas.** Em pesquisa conduzida pela equipe com representantes de cerca de 50 empresas de Campinas e região, 85% indicaram, após conhecerem a proposta, que tenderiam a testar o AgentPlace na própria operação. O resultado mede intenção declarada. A realização de pilotos e a contratação serão acompanhadas nas próximas etapas.
+
 ## Preenchimento dos nove campos
 
 Em cada bloco, o parágrafo em destaque é o texto sugerido para o formulário. O detalhamento ajuda a equipe a defender as escolhas na mentoria e no pitch. O projeto está em ideação. Casos de uso, preços, parceiros e metas de desempenho são hipóteses a validar.
