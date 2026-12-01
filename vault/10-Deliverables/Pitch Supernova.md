@@ -10,7 +10,7 @@ status: active
 
 O pitch testa a compreensão do marketplace e do [[AgentPlace Pulse]] com um exemplo de triagem de chamados. A demonstração apresenta um erro crítico em dados fictícios e a recomendação de adiar a compra. O caso serve para explicar o processo e o primeiro piloto segue aberto entre os segmentos do [[Business Model Canvas]].
 
-O texto de apoio avalia os cinco critérios do regulamento. Os próximos registros de validação são um relato de comprador, uma comparação observada entre a tarefa manual e a assistida e uma reação a uma proposta comercial. A versão para ensaio tem oito slides e mira 2min48s.
+O texto de apoio avalia os cinco critérios do regulamento. Os próximos registros de validação são um relato de comprador, uma comparação observada entre a tarefa manual e a assistida e uma reação a uma proposta comercial. A versão para ensaio inclui oito slides de conteúdo e o agradecimento, com meta de 2min48s.
 
 A revisão visual combina fundos fotográficos de estações de trabalho vazias com uma paleta azul. A demonstração explicita o lote fictício de 20 chamados e o limite de erro. O slide financeiro conecta comissão, contribuição mensal e prazo de recuperação dos testes.
 
@@ -25,5 +25,15 @@ A revisão pós-mentoria substituiu o caso de atendimento pela conferência docu
 A referência Safe Vision orientou a revisão visual. A apresentação usa um recibo ilustrado, fluxos, capturas do catálogo e do relatório, uma barra de repasse e uma linha do tempo. Os detalhes ficam no roteiro e nas notas. O diagnóstico do slide 4 conserva a entrada automática da recomendação após a leitura do lote de 12 documentos.
 
 O acabamento editorial atual usa fundo de papel, azul em áreas de destaque e capturas reais no lugar dos fundos fotográficos. A abertura mostra as duas classificações em sequência, e a linha do tempo e a barra financeira são animadas. A recomendação do Pulse continua entrando após os erros do lote.
+
+O deck tem 12 slides. Os slides 9 a 11 cobrem alternativas, diferencial e mercado. O atalho A pula para o primeiro slide de apoio. As fontes públicas contextualizam concorrência e adoção de IA. A pesquisa própria precisa confirmar o volume de contas elegíveis e o interesse comercial. O atalho End abre o agradecimento no slide 12.
+
+A revisão dos slides 9–11 substituiu a tabela de concorrentes por três ilustrações, destacou 10/12 e 30 dias na jornada do Pulse e separou o gráfico de adoção do funil de qualificação. As explicações continuam nas notas de fala.
+
+A pesquisa documental de fechamento mensal agora orienta a abertura do problema e os slides de apoio. A matriz compara cinco alternativas com fontes oficiais e distingue capacidade disponível ou documentada, função sem verificação e limite do fluxo publicado. O slide de mercado separa a base de organizações contábeis do CFC da meta local de 12 escritórios a abordar.
+
+No slide 9, cinco checks azuis marcam a definição de critérios, a revisão das respostas, a comparação de custos, a recomendação ao comprador e a revisão após 30 dias. O MVP demonstra as quatro primeiras etapas com dados sintéticos. A equipe informou a entrega da revisão após 30 dias. Os seis × indicam limites dos fluxos de coleta e validação publicados. Na linha de recomendação, as cinco alternativas são avaliadas no escopo da documentação selecionada. O × de custos do Bentifiles se refere ao fluxo de legibilidade de imagens. Traços identificam capacidades que a pesquisa não verificou.
+
+O slide 8 usa um diagrama com os dois participantes e o que cada um traz ao teste supervisionado. O slide 9 destaca a linha de recomendação de compra ou reteste na matriz. O slide 10 mostra a bifurcação entre ajustar e retestar, como no teste sintético do MVP, ou seguir para a decisão de compra e revisão após 30 dias. O slide 11 mostra a participação de São Paulo em gráfico de rosca e representa a meta de 12 abordagens com 12 ícones de escritórios. O agradecimento mantém o símbolo oficial do AgentPlace sobre a ilustração em azul claro. Os 12 slides usam fundo claro, texto em azul-marinho e destaques em cobalto. As cores de erro e atenção continuam distintas nas demonstrações e diagramas.
 
 [[MOC Product]] · [[modulo-6-pitch-e-dicas-de-apresentacao-videoaula-1-pitch-deck]]
