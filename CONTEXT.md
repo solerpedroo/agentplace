@@ -65,6 +65,7 @@ Roteiro: `vault/10-Deliverables/Mission-06-Release-Candidate.md` · demo rápida
 
 ## 12. Artefatos
 - `.env.example` · ADR-0005/0006 · `Mission-05-Validation-Kit` · `Mission-06-Release-Candidate` · `DECISIONS.md`
+- Pitch em `deliverables/pitch/` com capturas do catálogo e do relatório público da versão atual em `main`. Roteiro e slides 4 e 11 usam 11/12 acertos e recomendação de piloto supervisionado. Capturas verificadas no navegador e PDF de 13 páginas conferido. O slide 7 e o BMC registram intenção declarada de teste de 85% entre cerca de 50 empresas de Campinas e região consultadas pela equipe. A versão visual aplica ao gráfico de 85% a mesma linguagem visual do gráfico de mercado, conferido no PDF. Na versão HTML, o gráfico é preenchido até 85% quando o slide entra.
 
 ## 13. Próximo passo
 Deploy Vercel quando operador autorizar e checklist §10 completo. Sem features novas no MVP.
