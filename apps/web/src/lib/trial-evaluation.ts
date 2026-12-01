@@ -31,7 +31,9 @@ export async function evaluateTrial(
   references: readonly SampleCase[],
   execute: DocumentExecutor,
   deadlineMs = MAX_EXECUTION_MS,
+  signal?: AbortSignal,
 ): Promise<ExecutionResult> {
+  if (signal?.aborted) return { ok: false, error: "interrupted" };
   const controller = new AbortController();
   const deadline = performance.now() + deadlineMs;
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -41,15 +43,25 @@ export async function evaluateTrial(
       resolve({ ok: false, error: "timeout" });
     }, deadlineMs);
   });
+  let cancel: () => void = () => {};
+  const cancelled = new Promise<ExecutionResult>((resolve) => {
+    cancel = () => {
+      resolve({ ok: false, error: "interrupted" });
+      controller.abort();
+    };
+    signal?.addEventListener("abort", cancel, { once: true });
+  });
 
   async function process(): Promise<ExecutionResult> {
-    if (!inputs.length || new Set(inputs.map(({ id }) => id)).size !== inputs.length) {
+    const referenceIndex = new Map(references.map((reference) => [reference.id, reference]));
+    if (!inputs.length || new Set(inputs.map(({ id }) => id)).size !== inputs.length
+      || referenceIndex.size !== references.length || inputs.some(({ id }) => !referenceIndex.has(id))) {
       return { ok: false, error: "invalid_output" };
     }
     const results: TrialCaseResult[] = [];
     try {
       for (const input of inputs) {
-        const reference = references.find(({ id }) => id === input.id);
+        const reference = referenceIndex.get(input.id);
         if (!reference) return { ok: false, error: "invalid_output" };
         const started = performance.now();
         const raw = await execute(input.text, controller.signal);
@@ -67,8 +79,9 @@ export async function evaluateTrial(
   }
 
   try {
-    return await Promise.race([process(), timeout]);
+    return await Promise.race([process(), timeout, cancelled]);
   } finally {
     clearTimeout(timer);
+    signal?.removeEventListener("abort", cancel);
   }
 }

@@ -1,6 +1,7 @@
 import type { DocumentLabel } from "@/lib/types";
 
-export const DOCUMENT_EXECUTOR_VERSION = "local-rules-v1";
+export const DOCUMENT_EXECUTOR_VERSION = "local-rules-v2";
+const LEGACY_EXECUTOR_VERSION = "local-rules-v1";
 
 export type DocumentOutput = { label: DocumentLabel; flaggedForReview: boolean };
 export type DocumentExecutor = (
@@ -29,18 +30,21 @@ const profiles: Record<string, { legal: RegExp; finance: RegExp; operations: Reg
   },
 };
 
-export function getDocumentExecutor(agentId: string): DocumentExecutor | undefined {
-  return Object.hasOwn(profiles, agentId)
-    ? (text, signal) => classifyDocument(agentId, text, signal)
+export function getDocumentExecutor(agentId: string, version = DOCUMENT_EXECUTOR_VERSION): DocumentExecutor | undefined {
+  return Object.hasOwn(profiles, agentId) && [LEGACY_EXECUTOR_VERSION, DOCUMENT_EXECUTOR_VERSION].includes(version)
+    ? (text, signal) => classifyDocument(agentId, text, signal, version)
     : undefined;
 }
 
-export function classifyDocument(agentId: string, input: string, signal?: AbortSignal): DocumentOutput {
+export function classifyDocument(agentId: string, input: string, signal?: AbortSignal, version = DOCUMENT_EXECUTOR_VERSION): DocumentOutput {
   signal?.throwIfAborted();
   if (!Object.hasOwn(profiles, agentId)) throw new TypeError("Unknown executor profile.");
   if (!input.trim() || input.length > 20_000) throw new RangeError("Invalid document text length.");
   const { legal, finance, operations, reviewLegal } = profiles[agentId];
   const content = input.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+  if (version !== LEGACY_EXECUTOR_VERSION && [legal, finance, operations].filter((pattern) => pattern.test(content)).length > 1) {
+    return { label: "indefinido", flaggedForReview: true };
+  }
   if (legal.test(content)) return { label: "juridico", flaggedForReview: reviewLegal };
   if (finance.test(content)) return { label: "financeiro", flaggedForReview: false };
   if (operations.test(content)) return { label: "operacoes", flaggedForReview: false };

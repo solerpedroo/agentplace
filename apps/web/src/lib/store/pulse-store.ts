@@ -17,7 +17,8 @@ import {
   type PulseSnapshot,
 } from "@/lib/store/pulse-persistence";
 import { caseReviewSchema, discoveryInputSchema } from "@/lib/trial-contracts";
-import { evaluateTrial, MAX_EXECUTION_MS } from "@/lib/trial-evaluation";
+import { MAX_EXECUTION_MS } from "@/lib/trial-evaluation";
+import { executeDocumentRun } from "@/lib/agent-execution";
 import type { DiscoveryInput, DiscoverySession, HireRequest, PulseReport, TrialCaseResult, TrialJob } from "@/lib/types";
 
 type ReviewInput = {
@@ -136,27 +137,35 @@ export const usePulseStore = create<PulseState>()(
             status: "running",
             startedAt: new Date().toISOString(),
             finishedExecutionAt: undefined,
+            execution: undefined,
             error: undefined,
           };
           try {
             if (!commit({ trial: executing })) return;
-            const execute = getDocumentExecutor(trial.agentId);
+            const execute = getDocumentExecutor(trial.agentId, trial.executorVersion);
             const inputs = trial.documentIds.flatMap((id) => {
               const document = SYNTHETIC_DOCUMENTS.find((item) => item.id === id);
               return document ? [document] : [];
             });
             const hasSample = inputs.length === trial.documentIds.length &&
-              trial.datasetVersion === DOCUMENT_DATASET_VERSION &&
-              trial.executorVersion === DOCUMENT_EXECUTOR_VERSION;
-            const outcome = execute && hasSample
-              ? await evaluateTrial(inputs, SAMPLE_CASES, execute)
-              : { ok: false as const, error: "invalid_output" as const };
+              trial.datasetVersion === DOCUMENT_DATASET_VERSION;
+            const run = execute && hasSample
+              ? await executeDocumentRun({
+                agent: { id: trial.agentId, version: trial.executorVersion, execute },
+                dataset: { version: trial.datasetVersion, inputs, references: SAMPLE_CASES },
+              })
+              : null;
+            const outcome = run?.outcome ?? { ok: false as const, error: "invalid_output" as const };
             if (!verifyCurrentSnapshot() || get().trial !== executing) return;
 
             const output = outcome.ok
               ? { status: "needs_review" as const, results: outcome.results }
               : { status: "failed" as const, error: outcome.error };
-            commit({ trial: { ...executing, ...output, finishedExecutionAt: new Date().toISOString() } });
+            commit({ trial: {
+              ...executing, ...output,
+              execution: run ? { id: run.id, elapsedMs: run.elapsedMs } : undefined,
+              finishedExecutionAt: run?.finishedAt ?? new Date().toISOString(),
+            } });
           } finally {
             activeExecutions.delete(trialId);
           }

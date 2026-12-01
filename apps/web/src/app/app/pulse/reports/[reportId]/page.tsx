@@ -125,6 +125,9 @@ export default function ReportPage() {
         <dl className="divide-y text-sm">
           <Row label="Amostra" value={`${metrics.casesTotal} sintéticos · ${trial?.datasetVersion ?? "versão indisponível"}`} />
           <Row label="Executor" value={trial?.executorVersion ?? "versão indisponível"} />
+          {trial?.execution && (
+            <Row label="Execução" value={`${trial.execution.id} · ${trial.execution.elapsedMs.toFixed(1)} ms medidos`} />
+          )}
           <Row label="Modelo financeiro" value={report.financialModel} />
           <Row label="Origem da baseline" value={premises.baselineEvidence ? evidenceLabels[premises.baselineEvidence] : "Origem não registrada"} />
           <Row label="Baseline mensal" value={`${premises.monthlyVolume} documentos × ${premises.baselineMinutesPerCase} min · ${formatCurrency(premises.baselineHourlyCost)}/h`} />

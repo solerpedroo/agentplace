@@ -28,7 +28,7 @@ export type DocumentInput = {
 
 export type SampleCase = {
   id: string;
-  expectedLabel: Exclude<DocumentLabel, "indefinido">;
+  expectedLabel: DocumentLabel;
   expectedCritical: boolean;
 };
 
@@ -98,6 +98,7 @@ export type TrialJob = {
   results: TrialCaseResult[];
   datasetVersion: string;
   executorVersion: string;
+  execution?: { id: string; elapsedMs: number };
   documentIds: string[];
   finishedExecutionAt?: string;
   error?: "timeout" | "invalid_output" | "executor_failed" | "interrupted";

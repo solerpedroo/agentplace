@@ -39,6 +39,7 @@ const jobSchema = z.object({
   status: z.enum(["queued", "running", "needs_review", "completed", "failed"]),
   datasetVersion: z.string().max(40),
   executorVersion: z.string().max(40),
+  execution: z.object({ id: z.uuid(), elapsedMs: z.number().nonnegative() }).optional(),
   documentIds: z.array(z.string().max(16)).min(SAMPLE_MIN).max(SAMPLE_MAX),
   results: z.array(resultSchema).max(SAMPLE_MAX),
   startedAt: date.optional(),
