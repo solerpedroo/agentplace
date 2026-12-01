@@ -1,33 +1,70 @@
-# AgentPlace · Mission 06 — Release Candidate
+# AgentPlace · MVP Supernova — encerramento
 
 ## 1. Visão geral
-Consolidação final do MVP Supernova: excelência visual pontual, jornada E2E completa, demo Contabilis Prime reforçada, kit RC e validação reproduzível.
+Marketplace B2B + **Pulse** (Discovery → trial → ROI → hire demo → monitoring/recalibragem) entregue nas missões 01–06. **MVP funcional congelado** — apenas correções e operação a partir da `main`.
 
-## 2. Branch
-`feat/product-mission-06` (base `8f029b6` · Missão 05).
+## 2. Integração Git
+| Item | Valor |
+|------|--------|
+| Branch canônica | `main` |
+| Merge Missão 06 | `7501d3c` — *Merge branch 'feat/product-mission-06' into main* |
+| Remoto | `origin/main` sincronizado |
 
-## 3. Entregue
-- **P0:** Tipografia hero (`font-display`), sidebar “Acompanhamento”, demo story com visual de gargalos (momento 3).
-- **P2:** Demo `DemoProcessCompare` nos momentos 1 e 3 (antes/gargalos); modos rápido/exploratório preservados.
-- **P3:** `e2e/full-journey-cycle.spec.ts` — Discovery → diagnóstico → trial → revisão → relatório → contratação → ativação → monitoring → recalibragem → pausa → dashboard (desktop + mobile).
-- **P4:** `apps/web/.env.example`, checklist em `vault/10-Deliverables/Mission-06-Release-Candidate.md`.
-- **Testes:** `npm test` 62/62 · `npm run build` OK · `npm run test:e2e` 36/36 (após build + start :3100).
+## 3. Missões (status)
+| # | Tema | Status |
+|---|------|--------|
+| 01 | Piloto sintético Pulse | Concluída |
+| 02 | Trial supervisionado + stack web | Concluída |
+| 03–04 | Marketplace, discovery, workspace | Concluída |
+| 05 | Maturidade operacional, demo, E2E parcial | Concluída |
+| 06 | Release candidate, E2E completo, polish | Concluída |
 
-## 4. Real vs simulado
-| Real (local) | Sintético / demo |
-|--------------|------------------|
-| Discovery, trial, ROI, frota, critérios | Contabilis Prime, séries monitoring, preços catálogo |
-| E2E cobre persistência e isolamento demo | Groq/Supabase opcionais |
+## 4. Escopo congelado
+Sem novos módulos de produto. Permitido: bugfix, segurança, CI/deploy, cópia e documentação. Groq/Supabase/workspace remoto **opt-in** via env.
 
-## 5. Demonstração
-- **Rápida:** `/demo/story` → relatório `demo` → `/app` (painel trabalho isolado).
-- **RC:** `Mission-06-Release-Candidate.md`
+## 5. Validação (`main` · 2026-12-01)
+| Gate | Resultado |
+|------|-----------|
+| `npm run lint` | OK |
+| `npm run typecheck` | OK |
+| `npm test` | 62/62 |
+| `npm run build` | OK |
+| `npm run test:e2e` | 36/36 (pós-build, `:3100`) |
+| GitHub Actions `web-ci.yml` | lint + test + build + typecheck em `apps/web` |
+| Revisão segurança (API, Groq, workspace, CSV) | Sem P0/P1 |
 
-## 6. Limitações
-- Workspace Supabase: validar com `supabase start` quando Docker disponível (fora do gate E2E web).
-- Groq desabilitado por padrão.
-- Sem merge/deploy sem autorização.
+## 6. Real vs simulado
+| Implementado (local) | Demonstração / stub |
+|----------------------|---------------------|
+| Discovery, trial, métricas, frota, isolamento demo | Contabilis Prime, monitoring sintético |
+| Workspace + RLS (com Supabase local) | Contratação/cobrança reais |
 
-## 7. Próximo passo
-- PR quando autorizado · evidências visuais em `test-results/` (visual-audit).
-- CI Playwright em pipeline externo.
+## 7. Demonstração
+Roteiro: `vault/10-Deliverables/Mission-06-Release-Candidate.md` · demo rápida: `/demo/story` → `/app/pulse/reports/demo`.
+
+## 8. Vercel (pré-deploy)
+- **Root Directory:** `apps/web` (obrigatório — app Next na subpasta; não há `vercel.json` no monorepo).
+- **Node:** 22.x (alinhar ao CI).
+- **Env produção (mínimo):** nenhuma para MVP local-first; opcional `AGENTPLACE_APP_ORIGIN`, `SUPABASE_*`, `PULSE_GROQ_ENABLED` + `GROQ_API_KEY` apenas se features habilitadas com controles ADR-0006.
+- **Build:** `npm run build` (comando padrão Next).
+- Playwright **não** roda no build Vercel (só CI/local).
+
+## 9. Parecer publicação
+**GO condicional** — ver seção 10 para pré-requisitos antes do deploy na Vercel.
+
+## 10. Pré-requisitos GO (operador)
+- [ ] Projeto Vercel com root `apps/web`
+- [ ] `AGENTPLACE_APP_ORIGIN` = URL de produção (se `/workspace` ou Groq)
+- [ ] Supabase prod + migrations se workspace multiusuário na demo pública
+- [ ] Não definir Groq em produção sem revisão de cota e DPA
+
+## 11. Limitações conhecidas
+- Persistência principal: `localStorage` no navegador.
+- E2E Playwright fora do pipeline GitHub atual.
+- Notas vault locais não versionadas: `2026-11-30-dev-server-restabelecido.md` (M), `2026-11-30-next-vite.md` (untracked) — preservadas sem commit.
+
+## 12. Artefatos
+- `.env.example` · ADR-0005/0006 · `Mission-05-Validation-Kit` · `Mission-06-Release-Candidate` · `DECISIONS.md`
+
+## 13. Próximo passo
+Deploy Vercel quando operador autorizar e checklist §10 completo. Sem features novas no MVP.
