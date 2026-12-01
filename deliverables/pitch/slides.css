@@ -94,6 +94,7 @@ small { color: var(--blue); }
   box-shadow: 0 1.8cqw 3.8cqw #030b235e;
 }
 .product-shot figcaption { margin-top: .8cqw; color: var(--slate); font-size: 1.25cqw; }
+:is(.product-shot figcaption,.fineprint) a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .actors { position: relative; display: grid; gap: 2cqw; }
 .actors::before { content: ""; position: absolute; top: 2.2cqw; bottom: 2.2cqw; left: 1.6cqw; width: 1px; background: #6092d7; }
 .actors li { position: relative; display: flex; align-items: center; gap: 1.45cqw; }
@@ -105,7 +106,7 @@ small { color: var(--blue); }
 .actors small { font: 1.38cqw/1.1 var(--ap-font-sans); color: var(--slate); }
 .proof-composition { grid-template-columns: 1.8fr 1fr; align-items: center; }
 .report-caption { display: flex; align-items: baseline; gap: 1cqw; flex-wrap: wrap; }
-.report-caption strong { font-size: 1.75cqw; color: var(--ink); }
+.report-caption strong { font-size: 1.65cqw; color: var(--ink); }
 .proof-score b { display: block; font-size: 6.25cqw; line-height: .98; letter-spacing: -.085em; }
 .proof-score small { display: block; margin-top: .75cqw; color: var(--slate); }
 .document-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: .55cqw; margin-block: 1.35cqw; }
@@ -506,3 +507,18 @@ nav { z-index: 3; }
   .scene-playing .market-local { animation: content-in .42s .57s both; }
   .scene-playing .market-prospects { animation: category-in .42s .84s both; }
 }
+
+.growth .roadmap { margin-top: 3.7cqw; }
+.growth .road-dot { margin-bottom: 1.2cqw; }
+.growth-chart { margin: 1.25cqw 0 0; padding: 1cqw 1.4cqw; background: #e4edfa; }
+.growth-chart figcaption { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.45cqw; font-weight: 700; color: var(--ink); }
+.growth-chart figcaption small { color: var(--slate); font-size: .95cqw; letter-spacing: 0; }
+.growth-bars { display: grid; gap: .5cqw; margin-top: .65cqw; }
+.growth-bars div { display: grid; grid-template-columns: 8cqw 1fr 10cqw; gap: 1cqw; align-items: center; font-size: 1.25cqw; }
+.growth-bars i { height: .9cqw; background: #cfddf1; }
+.growth-bars i b { display: block; height: 100%; background: var(--blue); }
+.growth-bars strong { color: var(--blue); }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .scene-playing .growth-bars i b { transform-origin: left; animation: bar-in .65s .65s both; }
+}
+.growth .research-reference { margin-top: .6cqw; }
