@@ -23,7 +23,7 @@ O regulamento soma cinco critérios de até cinco pontos. A nota pode chegar a 2
 
 Abra [os slides no navegador](index.html). Use **← / →** para avançar e voltar, **F** para tela cheia e **N** para ler a fala e o tempo previsto do slide. A transição acompanha a direção da navegação. As etapas entram em sequência e a barra de divisão do pagamento cresce até as proporções indicadas. Use **R** ou **Repetir** para reiniciar a animação do slide atual. No slide 4, isso reinicia a sequência completa da recomendação. O deck respeita a preferência de movimento reduzido do sistema. No slide 4, a captura do relatório e o lote de doze documentos aparecem antes da recomendação. A recomendação entra automaticamente em seguida. A [versão PDF](agentplace-pitch.pdf) inclui essa recomendação na própria página. A [captura do relatório real do MVP com dados sintéticos](assets/captura-relatorio-mvp.webp) é a referência visual para os números do slide 4. Edite `index.html` para ajustar os textos e as notas.
 
-O [roteiro de fala](roteiro-de-fala.md) mira **2min48s**, com 12 segundos de folga até o limite. Cronometre uma passagem completa com o apresentador escolhido. O vídeo deve ser apresentado por estudante e ter o link enviado na plataforma, conforme o art. 20. [Regulamento do Supernova](../../docs/regulation/Regulamento%20Sebrae%20Supernova.pdf)
+O [roteiro de fala](roteiro-de-fala.md) mira **2min58s**, com 2 segundos de folga até o limite. Cronometre uma passagem completa com o apresentador escolhido. O vídeo deve ser apresentado por estudante e ter o link enviado na plataforma, conforme o art. 20. [Regulamento do Supernova](../../docs/regulation/Regulamento%20Sebrae%20Supernova.pdf)
 
 As referências do SiDi orientaram a hierarquia tipográfica, os planos claros e o uso contido do verde. A apresentação de Sistemas Operacionais orientou a navegação por teclado, as notas e a revelação do resultado em cena. O pitch Safe Vision orientou a composição em torno de um elemento visual por slide, com capturas do MVP, fluxo de receita e linha do tempo.
 
@@ -49,16 +49,16 @@ O deck carrega os SVGs, as fontes Geist e os tokens do [brand kit do AgentPlace]
 | Ponto da mentoria | O que o deck sustenta | Evidência ainda necessária |
 |---|---|---|
 | **1 · Problema e proposta** | Slides 1–3 mostram o erro, o retrabalho na rotina, o analista e o sócio que decide. O Pulse avalia um agente por teste. A demo classifica por área. O piloto proposto mede pendências de fechamento, competência e duplicidade. | Registrar um caso recente e o custo de revisão numa carteira local. |
-| **2 · Pesquisa e validação** | Slides 2, 9 e 11 trazem estudo com recorte, comparação documental com fontes e base do CFC. Os cinco critérios oficiais têm correspondência no material. | Entrevistar cinco dos 12 escritórios a abordar. Fazer teste observado com V1, ajustar um ponto e repetir com lote equivalente. Registrar preço apresentado e decisão. |
-| **3 · Experiência e demonstração** | Slides 3–4 mostram catálogo e relatório. A demo local percorreu as três etapas e exibiu 10/12 e a recomendação de reteste. Na implementação, a jornada é guiada e as respostas de teste são determinísticas. | Medir conclusão sem ajuda, dúvidas, tempo de tarefa e entendimento da recomendação com operadores. |
+| **2 · Pesquisa e validação** | Slides 2, 7, 10 e 12 trazem estudo com recorte, pesquisa de intenção com cerca de 50 empresas (85% tenderiam a testar), comparação documental com fontes e base do CFC. Os cinco critérios oficiais têm correspondência no material. | Entrevistar cinco dos 12 escritórios a abordar. Fazer teste observado com V1, ajustar um ponto e repetir com lote equivalente. Registrar preço apresentado e decisão. |
+| **3 · Experiência e demonstração** | Slides 3–4 mostram catálogo e relatório. A demo local percorreu as três etapas e exibiu 11/12 e a recomendação de contratar em piloto supervisionado. Na implementação, a jornada é guiada e as respostas de teste são determinísticas. | Medir conclusão sem ajuda, dúvidas, tempo de tarefa e entendimento da recomendação com operadores. |
 | **4 · Modelo e custos** | Slide 5 diferencia cobrança, repasse, comissão e contribuição. O BMC detalha o custo de cenário inicial e escala, fontes públicas e a proposta de piloto de validação. | Medir suporte e custo de aquisição, confirmar as taxas no contrato e validar preço e comissão com as duas pontas. |
 | **5 · Tecnologia e crescimento** | Slide 6 mostra o MVP e metas relativas de piloto e replicação. O BMC descreve como testar latência, carga simultânea, custo e capacidade antes de investir em fila e paralelismo. | Rodar o segundo teste em outra operação e medir p95, concorrência, tempo de integração e custo por lote. |
 | **6 · Proteção de dados** | Slide 7 informa o uso de dados fictícios na demo, a revisão humana e o tratamento proposto para um piloto. O BMC descreve responsabilidades, acesso, segurança, retenção e descarte. | Registrar os papéis e a base legal aplicável, testar isolamento e descarte antes de receber arquivos reais. |
-| **7 · Apresentação** | O deck mantém 12 slides claros e visuais, dados com fontes, roteiro sincronizado e versão PDF. O atalho End fecha o pitch após o slide 8. | Cronometrar com o apresentador, revisar áudio e permissões e testar a reprodução do vídeo na plataforma. |
+| **7 · Apresentação** | O deck mantém 13 slides claros e visuais, dados com fontes, roteiro sincronizado e versão PDF. O atalho End fecha o pitch após o slide 9. | Cronometrar com o apresentador, revisar áudio e permissões e testar a reprodução do vídeo na plataforma. |
 
 **Ordem de ensaio.** Apresente os slides 1–8 e pressione **End** para o agradecimento. Use os slides 9–11 como material de apoio. Para o vídeo oficial, o art. 20, §2º, restringe conteúdo de terceiros e observações depreciativas. Mantenha a matriz com marcas de terceiros no deck de apoio da equipe. Antes de gravar, revise a composição do vídeo e os direitos dos materiais incorporados. [Regulamento, arts. 20–21](../../docs/regulation/Regulamento%20Sebrae%20Supernova.pdf)
 
-**Conta da simulação no slide 4.** Os R$ 20.000 usam 2.000 documentos × 8 min × R$ 75/h. Os R$ 1.409 arredondam R$ 840 de execução mais R$ 568,75 de revisão. A revisão usa 0,65 min por documento e R$ 26,25/h no simulador. Com revisão a R$ 75/h, a mesma hipótese de tempo levaria a R$ 2.465. O teste usa 12 casos fictícios. Os custos e tempos são premissas de projeção. [Caso do MVP](../../apps/web/src/lib/fixtures/demo-evaluation.ts) · [Fórmula de custos](../../apps/web/src/lib/metrics.ts) · [Defesa do BMC](../bmc-estrategia-e-validacao.md)
+**Conta da simulação no slide 4.** Para 2.000 documentos por mês, o relatório mostra custo econômico mensal estimado de R$ 20.000 na rotina atual e R$ 4.690 na operação assistida. O resultado mensal projetado é de R$ 10.435 e considera converter 70% da capacidade liberada em valor financeiro. A economia realizada será medida em operação. [Caso do MVP](../../apps/web/src/lib/fixtures/demo-evaluation.ts) · [Captura do relatório](assets/captura-relatorio-mvp.webp)
 
 ## Conferência antes da submissão
 
@@ -69,7 +69,7 @@ O deck carrega os SVGs, as fontes Geist e os tokens do [brand kit do AgentPlace]
 
 ## Como usar a pesquisa nos slides
 
-O deck e o PDF têm 12 slides. Os slides 9, 10 e 11 tratam de concorrência, diferencial e mercado. Use **A** ou clique em **Apoio** para abrir esse material. Pressione **A** novamente para retornar ao slide do pitch. Na gravação, use **End** ao final do convite no slide 8 para ir direto ao agradecimento no slide 12. A duração-alvo permanece 2min48s.
+O deck e o PDF têm 13 slides. Os slides 10, 11 e 12 tratam de concorrência, diferencial e mercado. Use **A** ou clique em **Apoio** para abrir esse material. Pressione **A** novamente para retornar ao slide do pitch. Na gravação, use **End** ao final do convite no slide 9 para ir direto ao agradecimento no slide 13. A duração-alvo permanece 2min58s.
 
 ### Concorrência · A vantagem do Pulse na decisão de compra
 
@@ -77,7 +77,7 @@ Os nomes e logos no apoio identificam as alternativas da pesquisa. A matriz comp
 
 ### Diferencial · O teste orienta a compra. A revisão mede o resultado.
 
-No teste, o Pulse compara o agente com a rotina atual. No teste sintético, 10 acertos em 12 ficaram abaixo da meta de 90%, então o Pulse recomendou ajustar e retestar. Quando os critérios são atendidos, o gestor decide se contrata. Após 30 dias de uso, a revisão confronta a estimativa com o resultado em qualidade, tempo e custo. A equipe informa a entrega dessa revisão. O resultado de um ciclo com um cliente ainda precisa ser coletado. [Relatório sintético do MVP](assets/captura-relatorio-mvp.webp)
+No teste, o Pulse compara o agente com a rotina atual. Na demonstração atual, 11 acertos em 12 ficaram acima da meta de 90% e o Pulse recomendou um piloto supervisionado. Quando os critérios são atendidos, o gestor decide se contrata. Após 30 dias de uso, a revisão confronta a estimativa com o resultado em qualidade, tempo e custo. A equipe informa a entrega dessa revisão. O resultado de um ciclo com um cliente ainda precisa ser coletado. [Relatório sintético do MVP](assets/captura-relatorio-mvp.webp)
 
 ### Mercado · Onde faz sentido começar?
 
