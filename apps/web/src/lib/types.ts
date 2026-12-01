@@ -1,11 +1,27 @@
 export type AgentTier = "recommended" | "budget" | "specialist";
 
+export const AGENT_CATEGORIES = {
+  document_triage: "Triagem documental",
+  finance_ops: "Conferência financeira",
+  customer_service: "Atendimento ao cliente",
+  commercial: "Gestão comercial",
+  collections: "Cobrança",
+  admin_ops: "Operações administrativas",
+  hr_ops: "Recursos humanos",
+  software_ops: "Desenvolvimento de software",
+} as const;
+
+export type AgentCategory = keyof typeof AGENT_CATEGORIES;
+
+export type AgentExecutionMode = "local_trial" | "demo_only" | "integration_required";
+
 export type CatalogAgent = {
   id: string;
   name: string;
   vendor: string;
   tagline: string;
-  vertical: "document_triage";
+  vertical: AgentCategory;
+  category: AgentCategory;
   task: string;
   pricePerUnit: number;
   priceUnitLabel: string;
@@ -14,36 +30,89 @@ export type CatalogAgent = {
   knownFailureModes: string[];
   limits: string[];
   compatibility: string[];
+  integrations: string[];
+  securityNotes: string[];
+  executionMode: AgentExecutionMode;
   tier: AgentTier;
   recommended?: boolean;
+  demoBadge?: string;
+};
+
+export type FleetStatus =
+  | "evaluating"
+  | "hire_requested"
+  | "active_demo"
+  | "paused"
+  | "cancelled";
+
+export type FleetEvent = {
+  at: string;
+  status: FleetStatus;
+  detail: string;
+};
+
+export type FleetAgentRecord = {
+  id: string;
+  agentId: string;
+  status: FleetStatus;
+  routineLabel: string;
+  createdAt: string;
+  updatedAt: string;
+  reportId?: string;
+  discoveryId?: string;
+  monthlyEstimate: number;
+  contactNote?: string;
+  events: FleetEvent[];
+};
+
+export type DocumentLabel = "financeiro" | "juridico" | "operacoes" | "indefinido";
+
+export type DocumentInput = {
+  id: string;
+  title: string;
+  text: string;
 };
 
 export type SampleCase = {
   id: string;
-  title: string;
-  documentType: string;
-  expectedLabel: string;
+  expectedLabel: DocumentLabel;
   expectedCritical: boolean;
-  notes: string;
 };
 
 export type TrialCaseResult = {
   caseId: string;
-  predictedLabel: string;
+  predictedLabel: DocumentLabel;
+  flaggedForReview: boolean;
+  elapsedMs: number;
   matched: boolean;
   criticalError: boolean;
   reviewed: boolean;
   operatorNote?: string;
+  operatorCritical?: boolean;
+  correctedLabel?: Exclude<DocumentLabel, "indefinido">;
 };
 
 export type TrialStatus =
   | "queued"
   | "running"
   | "needs_review"
-  | "completed";
+  | "completed"
+  | "failed";
 
-export type DiscoverySession = {
-  id: string;
+export type TrialCriteria = {
+  minAccuracy: number;
+  maxCriticalErrors: number;
+  minMonthlyNetSavings: number;
+};
+
+export type TrialEconomics = {
+  recurringMonthlyCost: number;
+  initialInvestment: number;
+  realizableShare: number;
+  humanMinutesPerCase: number;
+};
+
+export type DiscoveryInput = {
   routineId: string;
   routineLabel: string;
   agentId: string;
@@ -53,7 +122,19 @@ export type DiscoverySession = {
   baselineMinutesPerCase: number;
   baselineHourlyCost: number;
   monthlyVolume: number;
+  opportunityId?: string;
+  opportunityEvidence?: string;
+  baselineEvidence?: "declared" | "observed" | "synthetic";
+  criteria?: TrialCriteria;
+  economics?: TrialEconomics;
+};
+
+export type DiscoverySession = DiscoveryInput & {
+  id: string;
   createdAt: string;
+  criteria: TrialCriteria;
+  economics: TrialEconomics;
+  agentPricePerUnit: number;
 };
 
 export type TrialJob = {
@@ -62,6 +143,12 @@ export type TrialJob = {
   agentId: string;
   status: TrialStatus;
   results: TrialCaseResult[];
+  datasetVersion: string;
+  executorVersion: string;
+  execution?: { id: string; elapsedMs: number };
+  documentIds: string[];
+  finishedExecutionAt?: string;
+  error?: "timeout" | "invalid_output" | "executor_failed" | "interrupted";
   startedAt?: string;
   completedAt?: string;
   humanReviewed: boolean;
@@ -70,6 +157,7 @@ export type TrialJob = {
 export type ReportMetrics = {
   accuracy: number;
   criticalErrors: number;
+  operatorCriticalErrors: number;
   casesTotal: number;
   casesMatched: number;
   baselineMinutesTotal: number;
@@ -78,7 +166,11 @@ export type ReportMetrics = {
   baselineCost: number;
   agentCost: number;
   netMonthlySavings: number;
-  roiMultiple: number | null;
+  potentialMonthlySavings: number;
+  realizedMonthlySavings: null;
+  recurringMonthlyCost: number;
+  initialInvestment: number;
+  annualRoi: number | null;
   paybackDays: number | null;
 };
 
@@ -95,7 +187,14 @@ export type PulseReport = {
     baselineMinutesPerCase: number;
     baselineHourlyCost: number;
     agentPricePerUnit: number;
+    baselineEvidence: DiscoveryInput["baselineEvidence"];
+    economics: TrialEconomics;
   };
+  criteria: TrialCriteria;
+  financialModel: "cash-v1";
+  unacceptableError: string;
+  opportunityId?: string;
+  opportunityEvidence?: string;
   recommendation: ReportDecision;
   narrative: string;
   createdAt: string;

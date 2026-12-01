@@ -177,3 +177,21 @@ body {
     animation: none;
   }
 }
+
+@media print {
+  body {
+    background: #fff;
+    color: #111;
+  }
+  .print\:hidden {
+    display: none !important;
+  }
+  #report-print-root {
+    max-width: 100%;
+    padding: 0;
+  }
+  #report-print-root figure,
+  #report-print-root section {
+    break-inside: avoid;
+  }
+}

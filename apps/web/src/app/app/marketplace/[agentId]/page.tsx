@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { getAgent } from "@/lib/fixtures/agents";
 import { formatPercent } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
@@ -13,13 +13,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { usePulseStore } from "@/lib/store/pulse-store";
 
 export default function AgentDetailPage() {
   const params = useParams<{ agentId: string }>();
-  const router = useRouter();
   const agent = getAgent(params.agentId);
-  const createDiscovery = usePulseStore((s) => s.createDiscovery);
 
   if (!agent) {
     return (
@@ -36,7 +33,7 @@ export default function AgentDetailPage() {
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
         <div className="flex flex-wrap gap-2">
-          {agent.recommended && <Badge variant="success">Recomendado</Badge>}
+          <Badge variant="outline">Catálogo de exemplo</Badge>
           <Badge variant="outline">{agent.vendor}</Badge>
           <Badge variant="secondary">{agent.tier}</Badge>
         </div>
@@ -116,34 +113,17 @@ export default function AgentDetailPage() {
       </Card>
 
       <div className="flex flex-wrap gap-3">
-        <Button
-          size="lg"
-          onClick={() => {
-            createDiscovery({
-              routineId: "doc-conference",
-              routineLabel: "Conferência documental mensal",
-              agentId: agent.id,
-              sampleSize: 12,
-              successCriteria:
-                "Acurácia ≥ 90% e zero erros críticos em documentos jurídicos sensíveis",
-              unacceptableError:
-                "Classificar contrato/procuração sensível sem flag de revisão humana",
-              baselineMinutesPerCase: 8,
-              baselineHourlyCost: 75,
-              monthlyVolume: 2000,
-            });
-            router.push("/app/pulse/discovery");
-          }}
-        >
-          Testar com Pulse
+        <Button size="lg" asChild>
+          <Link href="/app/pulse/discovery">Avaliar minha rotina com o Pulse</Link>
         </Button>
         <Button size="lg" variant="outline" asChild>
           <Link href="/app/marketplace">Voltar ao catálogo</Link>
         </Button>
       </div>
       <p className="text-xs text-muted-foreground">
-        *Estimativa ilustrativa para ~2.000 docs/mês. O relatório Pulse
-        recalcula o custo com os valores informados na preparação do teste.
+        *Estimativa ilustrativa para cerca de 2.000 documentos por mês. O Pulse
+        primeiro verifica a compatibilidade com a rotina, depois calcula a projeção
+        com os dados do diagnóstico.
       </p>
     </div>
   );

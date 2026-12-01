@@ -8,7 +8,7 @@ import { usePulseStore } from "@/lib/store/pulse-store";
 import { getAgent } from "@/lib/fixtures/agents";
 import { KpiStat } from "@/components/charts/kpi-stat";
 import { PulseCycleDiagram } from "@/components/demo/pulse-cycle-diagram";
-import { formatCurrency, formatPercent } from "@/lib/utils";
+import { formatCurrency, formatPercent, reportDecisionLabel, trialStatusLabel } from "@/lib/utils";
 
 export default function PulseHubPage() {
   const discovery = usePulseStore((s) => s.discovery);
@@ -19,30 +19,30 @@ export default function PulseHubPage() {
   const cyclePhases = [
     {
       id: "discovery",
-      label: "Discovery",
+      label: "Diagnóstico",
       hint: discovery
         ? discovery.routineLabel
-        : "Defina rotina, amostra e critérios de sucesso",
+        : "Mapeie sua operação e priorize os gargalos",
       href: "/app/pulse/discovery",
       active: !discovery,
       done: Boolean(discovery),
     },
     {
       id: "trial",
-      label: "Trial",
+      label: "Teste",
       hint: agent
-        ? `${agent.name} · ${trial?.status?.replace("_", " ") ?? "pronto para rodar"}`
-        : "Testar agente na amostra com revisão humana",
+        ? `${agent.name} · ${trial ? trialStatusLabel[trial.status] : "Pronto para testar"}`
+        : "Valide um agente compatível com revisão humana",
       href: trial ? `/app/pulse/trials/${trial.id}` : "/app/pulse/discovery",
       active: Boolean(discovery && !report),
       done: Boolean(trial?.status === "completed" || report),
     },
     {
       id: "roi",
-      label: "ROI",
+      label: "Relatório",
       hint: report
-        ? `Recomendação: ${report.recommendation}`
-        : "Ver relatório com custo, economia e decisão",
+        ? reportDecisionLabel[report.recommendation]
+        : "Compare esforço, qualidade e custos antes de decidir",
       href: report ? `/app/pulse/reports/${report.id}` : "/demo",
       active: Boolean(report),
       done: Boolean(report),
@@ -56,11 +56,11 @@ export default function PulseHubPage() {
           Pulse
         </p>
         <h1 className="mt-2 font-display text-3xl font-semibold md:text-4xl">
-          Hub do ciclo operacional
+          Diagnóstico e experimentação
         </h1>
         <p className="mt-2 max-w-2xl text-muted-foreground">
-          Discovery congela critérios. Trial gera evidência. Relatório decide —
-          com analytics na ponta.
+          Descubra onde vale automatizar, teste a oportunidade com controle e
+          decida com base nos resultados.
         </p>
       </div>
 
@@ -69,19 +69,19 @@ export default function PulseHubPage() {
       {report && (
         <div className="grid gap-4 sm:grid-cols-3">
           <KpiStat
-            label="Acurácia do trial"
+            label="Acurácia do teste"
             value={formatPercent(report.metrics.accuracy)}
             tone="brand"
           />
           <KpiStat
-            label="Economia / mês"
+            label="Economia líquida projetada / mês"
             value={formatCurrency(report.metrics.netMonthlySavings)}
-            tone="success"
+            tone={report.metrics.netMonthlySavings > 0 ? "success" : "default"}
             delay={0.05}
           />
           <KpiStat
             label="Recomendação"
-            value={report.recommendation}
+            value={reportDecisionLabel[report.recommendation]}
             delay={0.1}
           />
         </div>
@@ -92,26 +92,26 @@ export default function PulseHubPage() {
           {
             status: discovery ? "pronto" : "pendente",
             variant: discovery ? ("success" as const) : ("outline" as const),
-            title: "Discovery",
+            title: "Diagnóstico",
             body: discovery
               ? discovery.routineLabel
-              : "Defina rotina, amostra e critérios",
+              : "Revise a operação antes de selecionar um agente",
             href: "/app/pulse/discovery",
             cta: discovery ? "Revisar" : "Iniciar",
             primary: !discovery,
           },
           {
-            status: trial?.status ?? "pendente",
+            status: trial ? trialStatusLabel[trial.status] : "pendente",
             variant: trial ? ("warning" as const) : ("outline" as const),
-            title: "Trial",
-            body: agent ? agent.name : "Selecione um agente no Discovery",
+            title: "Teste supervisionado",
+            body: agent ? agent.name : "A oportunidade aprovada define os agentes compatíveis",
             href: trial ? `/app/pulse/trials/${trial.id}` : "#",
-            cta: "Testar agente",
+            cta: "Abrir teste",
             primary: false,
             disabled: !trial,
           },
           {
-            status: report ? report.recommendation : "pendente",
+            status: report ? reportDecisionLabel[report.recommendation] : "pendente",
             variant: report ? ("success" as const) : ("outline" as const),
             title: "Relatório",
             body: "ROI e recomendação com premissas explícitas",
@@ -133,19 +133,13 @@ export default function PulseHubPage() {
             </Badge>
             <p className="mt-4 font-display text-xl font-semibold">{item.title}</p>
             <p className="mt-2 flex-1 text-sm text-muted-foreground">{item.body}</p>
-            <Button
-              asChild
-              className="mt-5"
-              variant={item.primary ? "default" : "outline"}
-              disabled={item.disabled}
-            >
-              <Link
-                href={item.href}
-                className={item.disabled ? "pointer-events-none opacity-50" : undefined}
-              >
-                {item.cta}
-              </Link>
-            </Button>
+            {item.disabled ? (
+              <Button type="button" className="mt-5" variant="outline" disabled>{item.cta}</Button>
+            ) : (
+              <Button asChild className="mt-5" variant={item.primary ? "default" : "outline"}>
+                <Link href={item.href}>{item.cta}</Link>
+              </Button>
+            )}
           </motion.div>
         ))}
       </div>

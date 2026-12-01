@@ -1,249 +1,201 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { motion } from "motion/react";
+import { useState } from "react";
 import { toast } from "sonner";
-import { CheckCircle2, AlertTriangle } from "lucide-react";
-import { SAMPLE_CASES } from "@/lib/fixtures/sample-cases";
-import { getAgent } from "@/lib/fixtures/agents";
-import { usePulseStore } from "@/lib/store/pulse-store";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
-import { KpiStat } from "@/components/charts/kpi-stat";
-import { CaseOutcomePie } from "@/components/charts/roi-overview";
-import { formatPercent } from "@/lib/utils";
-import { trialStatusLabel } from "@/lib/utils";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { getAgent } from "@/lib/fixtures/agents";
+import { SYNTHETIC_DOCUMENTS } from "@/lib/fixtures/documents";
+import { SAMPLE_CASES } from "@/lib/fixtures/sample-cases";
+import { usePulseHydrated, usePulseStore } from "@/lib/store/pulse-store";
+import type { DocumentInput, SampleCase, TrialCaseResult } from "@/lib/types";
+import { formatPercent, trialStatusLabel } from "@/lib/utils";
+
+const errorMessages = {
+  timeout: "A execução excedeu o limite de tempo.",
+  invalid_output: "A amostra ou a resposta do executor não corresponde ao contrato.",
+  executor_failed: "O executor encerrou antes de concluir a amostra.",
+  interrupted: "A execução foi interrompida.",
+};
+
+const labels = {
+  financeiro: "Financeiro",
+  juridico: "Jurídico",
+  operacoes: "Operações",
+  indefinido: "Indefinido",
+} satisfies Record<TrialCaseResult["predictedLabel"], string>;
 
 export default function TrialJobPage() {
-  const params = useParams<{ trialId: string }>();
+  const { trialId } = useParams<{ trialId: string }>();
   const router = useRouter();
-  const trial = usePulseStore((s) => s.trial);
-  const discovery = usePulseStore((s) => s.discovery);
-  const report = usePulseStore((s) => s.report);
-  const advance = usePulseStore((s) => s.advanceTrialRunning);
-  const markReviewed = usePulseStore((s) => s.markCaseReviewed);
-  const completeReview = usePulseStore((s) => s.completeHumanReview);
+  const hydrated = usePulseHydrated();
+  const activeTrial = usePulseStore((state) => state.trial);
+  const activeReport = usePulseStore((state) => state.report);
+  const activeDiscovery = usePulseStore((state) => state.discovery);
+  const archived = usePulseStore((state) => Object.hasOwn(state.history, trialId) ? state.history[trialId] : null);
+  const execute = usePulseStore((state) => state.executeTrial);
+  const interrupt = usePulseStore((state) => state.interruptTrial);
+  const review = usePulseStore((state) => state.markCaseReviewed);
+  const finish = usePulseStore((state) => state.completeHumanReview);
 
-  useEffect(() => {
-    if (!trial || trial.id !== params.trialId) return;
-    if (trial.status === "queued") {
-      const t = setTimeout(() => advance(), 600);
-      return () => clearTimeout(t);
-    }
-    if (trial.status === "running") {
-      const t = setTimeout(() => advance(), 1100);
-      return () => clearTimeout(t);
-    }
-  }, [trial, params.trialId, advance]);
+  const active = activeTrial?.id === trialId;
+  const trial = active ? activeTrial : archived?.trial;
+  const discovery = active ? activeDiscovery : archived?.discovery;
+  const report = active ? activeReport : archived?.report;
 
-  const agent = trial ? getAgent(trial.agentId) : null;
-  const reviewedCount = trial?.results.filter((r) => r.reviewed).length ?? 0;
-  const progress = trial
-    ? trial.status === "queued"
-      ? 10
-      : trial.status === "running"
-        ? 55
-        : trial.status === "needs_review"
-          ? 55 + (reviewedCount / trial.results.length) * 40
-          : 100
-    : 0;
-
-  const liveStats = useMemo(() => {
-    if (!trial) return null;
-    const matched = trial.results.filter((r) => r.matched).length;
-    const critical = trial.results.filter((r) => r.criticalError).length;
-    return {
-      accuracy: matched / trial.results.length,
-      critical,
-      matched,
-      total: trial.results.length,
-    };
-  }, [trial]);
-
-  const cases = useMemo(() => {
-    if (!trial) return [];
-    return trial.results.map((r) => {
-      const sample = SAMPLE_CASES.find((s) => s.id === r.caseId)!;
-      return { ...r, sample };
-    });
-  }, [trial]);
-
-  if (!trial || trial.id !== params.trialId) {
+  if (!hydrated) return <p role="status">Recuperando a execução deste navegador…</p>;
+  if (!trial) {
     return (
-      <div className="mx-auto max-w-3xl space-y-4">
+      <div className="space-y-4">
         <h1 className="font-display text-2xl">Trial não encontrado</h1>
-        <p className="text-muted-foreground">
-          Inicie pelo Discovery ou carregue o modo demo.
-        </p>
-        <Button asChild>
-          <Link href="/app/pulse/discovery">Preparar teste</Link>
-        </Button>
+        <Button asChild><Link href="/app/pulse/discovery">Abrir Discovery</Link></Button>
       </div>
     );
   }
 
+  const agent = getAgent(trial.agentId);
+  const reviewed = trial.results.filter((result) => result.reviewed).length;
+  const matched = trial.results.filter((result) => result.matched).length;
+  const critical = trial.results.filter((result) => result.criticalError || result.operatorCritical).length;
+  const elapsed = trial.results.reduce((total, result) => total + result.elapsedMs, 0);
+  const canReview = active && trial.status === "needs_review";
+
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-brand">
-            Teste supervisionado
-          </p>
-          <h1 className="mt-2 font-display text-3xl font-semibold">
-            {agent?.name ?? "Agente"}
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {discovery?.routineLabel} · {trial.results.length} casos
-          </p>
-        </div>
-        <Badge
-          variant={
-            trial.status === "completed"
-              ? "success"
-              : trial.status === "needs_review"
-                ? "warning"
-                : "secondary"
-          }
-        >
-          {trialStatusLabel[trial.status]}
-        </Badge>
-      </div>
+    <div className="mx-auto max-w-4xl space-y-6">
+      <header className="space-y-2">
+        <p className="text-sm font-medium text-brand">Experimentação supervisionada</p>
+        <h1 className="font-display text-3xl font-semibold">{agent?.name ?? "Triagem documental"}</h1>
+        <p className="text-muted-foreground">{discovery?.routineLabel} · {trial.documentIds.length} documentos sintéticos</p>
+        <p className="max-w-2xl text-sm text-muted-foreground">Um perfil local classifica o texto por regras. O resultado mede o perfil deste teste e o desempenho do fornecedor precisa de validação própria.</p>
+      </header>
 
-      <div className="panel-glass rounded-3xl p-5">
-        <div className="mb-3 flex items-center justify-between text-sm">
-          <p className="font-medium">Progresso do teste</p>
-          <p className="text-muted-foreground">{Math.round(progress)}%</p>
-        </div>
-        <Progress value={progress} />
-        <p className="mt-2 text-xs text-muted-foreground">
-          O relatório fica disponível depois que todos os casos forem revisados.
+      <section aria-label="Estado da execução" className="space-y-3 rounded-xl border bg-card p-4 sm:p-5">
+        <Badge variant={trial.status === "failed" ? "danger" : "outline"}>{trialStatusLabel[trial.status]}</Badge>
+        <p className="text-xs text-muted-foreground">
+          Amostra {trial.datasetVersion} · Executor {trial.executorVersion}
+          {trial.finishedExecutionAt ? ` · ${new Date(trial.finishedExecutionAt).toLocaleString("pt-BR")}` : ""}
         </p>
-      </div>
-
-      {liveStats && trial.status !== "queued" && (
-        <div className="grid gap-4 lg:grid-cols-5">
-          <div className="grid gap-4 sm:grid-cols-3 lg:col-span-3 lg:grid-cols-3">
-            <KpiStat
-              label="Casos corretos"
-              value={formatPercent(liveStats.accuracy)}
-              hint={`${liveStats.matched}/${liveStats.total}`}
-              tone="brand"
-            />
-            <KpiStat
-              label="Críticos"
-              value={String(liveStats.critical)}
-              tone={liveStats.critical ? "danger" : "success"}
-              delay={0.05}
-            />
-            <KpiStat
-              label="Revisão humana"
-              value={`${reviewedCount}/${liveStats.total}`}
-              delay={0.1}
-            />
+        {trial.error && <p role="alert" className="text-sm">{errorMessages[trial.error]}</p>}
+        {active && (trial.status === "queued" || trial.status === "failed") && (
+          <Button onClick={() => void execute(trialId)}>{trial.status === "queued" ? "Executar triagem" : "Tentar novamente"}</Button>
+        )}
+        {trial.status === "running" && (
+          <div className="flex flex-wrap items-center gap-3" role="status">
+            <p className="text-sm">Classificando documentos…</p>
+            {active && <Button variant="ghost" onClick={() => interrupt(trialId)}>Recuperar execução interrompida</Button>}
           </div>
-          <div className="panel-glass rounded-3xl p-4 lg:col-span-2">
-            <p className="text-xs uppercase tracking-wider text-muted-foreground">
-              Desfechos
-            </p>
-            <div className="h-40">
-              <CaseOutcomePie results={trial.results} />
-            </div>
-          </div>
-        </div>
-      )}
+        )}
+      </section>
 
-      {(trial.status === "needs_review" || trial.status === "completed") && (
-        <div className="space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="font-display text-xl font-semibold">
-              Casos · esperado vs obtido
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              Revisados {reviewedCount}/{trial.results.length}
-            </p>
+      {trial.results.length > 0 && (
+        <section className="space-y-4" aria-label="Avaliação e revisão humana">
+          <dl className="grid grid-cols-2 gap-y-4 border-y py-4 sm:grid-cols-4">
+            <Stat label="Acurácia do perfil" value={formatPercent(matched / trial.results.length)} />
+            <Stat label="Erros críticos" value={String(critical)} />
+            <Stat label="Casos revisados" value={`${reviewed}/${trial.results.length}`} />
+            <Stat label="Tempo do executor" value={elapsed < 1 ? "< 1 ms" : `${Math.round(elapsed)} ms`} />
+          </dl>
+          <div className="space-y-1">
+            <h2 className="font-display text-xl font-semibold">Revise as classificações</h2>
+            <p className="text-sm text-muted-foreground">As correções ficam registradas à parte. A acurácia indica o resultado original do executor.</p>
+            {discovery?.unacceptableError && <p className="text-sm"><strong>Erro inaceitável definido pelo gestor</strong> · {discovery.unacceptableError}. Sinalize ocorrências ao revisar a amostra.</p>}
           </div>
-
-          {cases.map(({ sample, ...result }, i) => (
-            <motion.div
+          {trial.results.map((result) => (
+            <CaseReview
               key={result.caseId}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: Math.min(i * 0.03, 0.3) }}
-              className="panel-glass flex flex-col gap-3 rounded-2xl p-4 md:flex-row md:items-center md:justify-between"
-            >
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <p className="font-medium">{sample.title}</p>
-                  {result.criticalError && (
-                    <Badge variant="danger">
-                      <AlertTriangle className="mr-1 h-3 w-3" />
-                      erro crítico
-                    </Badge>
-                  )}
-                  {result.matched ? (
-                    <Badge variant="success">Correto</Badge>
-                  ) : (
-                    <Badge variant="warning">Divergência</Badge>
-                  )}
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  Esperado: <strong>{sample.expectedLabel}</strong>
-                  {sample.expectedCritical ? " (crítico)" : ""} · Obtido:{" "}
-                  <strong>{result.predictedLabel}</strong>
-                </p>
-              </div>
-              {trial.status === "needs_review" && (
-                <Button
-                  size="sm"
-                  variant={result.reviewed ? "secondary" : "outline"}
-                  disabled={result.reviewed}
-                  onClick={() => {
-                    markReviewed(result.caseId, "ok");
-                    toast.message(`Caso ${result.caseId} revisado`);
-                  }}
-                >
-                  {result.reviewed ? (
-                    <>
-                      <CheckCircle2 className="h-4 w-4" /> Revisado
-                    </>
-                  ) : (
-                    "Marcar revisão"
-                  )}
-                </Button>
-              )}
-            </motion.div>
-          ))}
-
-          {trial.status === "needs_review" && (
-            <Button
-              size="lg"
-              disabled={reviewedCount < trial.results.length}
-              onClick={() => {
-                const next = completeReview();
-                if (!next) {
-                  toast.error("Revise todos os casos antes de concluir");
-                  return;
+              result={result}
+              input={SYNTHETIC_DOCUMENTS.find((item) => item.id === result.caseId)}
+              reference={SAMPLE_CASES.find((item) => item.id === result.caseId)}
+              enabled={canReview}
+              onReview={(data) => {
+                if (!review(trialId, result.caseId, data) && !usePulseStore.getState().storageIssue) {
+                  toast.error("Não foi possível registrar a revisão.");
                 }
-                toast.success("Revisão concluída. Relatório disponível.");
-                router.push(`/app/pulse/reports/${next.id}`);
               }}
-            >
-              Concluir revisão humana
-            </Button>
+            />
+          ))}
+          {canReview && (
+            <Button disabled={reviewed !== trial.results.length} onClick={() => {
+              const next = finish(trialId);
+              if (next) router.push(`/app/pulse/reports/${next.id}`);
+              else if (!usePulseStore.getState().storageIssue) toast.error("Não foi possível concluir a revisão. Confira o estado do teste e tente novamente.");
+            }}>Concluir revisão e abrir relatório</Button>
           )}
-
-          {trial.status === "completed" && report && (
-            <Button asChild size="lg">
-              <Link href={`/app/pulse/reports/${report.id}`}>
-                Abrir relatório
-              </Link>
-            </Button>
-          )}
-        </div>
+          {report?.trialId === trial.id && <Button asChild><Link href={`/app/pulse/reports/${report.id}`}>Abrir relatório</Link></Button>}
+        </section>
       )}
     </div>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return <div><dt className="text-xs text-muted-foreground">{label}</dt><dd className="font-mono font-semibold">{value}</dd></div>;
+}
+
+function CaseReview({ result, input, reference, enabled, onReview }: {
+  result: TrialCaseResult;
+  input?: DocumentInput;
+  reference?: SampleCase;
+  enabled: boolean;
+  onReview: (data: { note: string; operatorCritical: boolean; correctedLabel?: TrialCaseResult["correctedLabel"] }) => void;
+}) {
+  const [note, setNote] = useState(result.operatorNote ?? "");
+  const [operatorCritical, setOperatorCritical] = useState(result.operatorCritical ?? false);
+  const [correction, setCorrection] = useState<TrialCaseResult["correctedLabel"]>(result.correctedLabel);
+  return (
+    <article className="space-y-3 rounded-xl border bg-card p-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <h3 className="font-medium">{input?.title ?? result.caseId}</h3>
+        <Badge variant={result.criticalError ? "danger" : result.matched ? "success" : "warning"}>
+          {result.criticalError ? "Erro crítico" : result.matched ? "Correto" : "Divergência"}
+        </Badge>
+        {result.reviewed && <Badge variant="outline">Revisado</Badge>}
+        {result.operatorCritical && <Badge variant="danger">Crítico na revisão humana</Badge>}
+      </div>
+      <details className="space-y-2 text-sm text-muted-foreground">
+        <summary className="cursor-pointer">Trecho avaliado</summary>
+        <p>{input?.text ?? "Trecho indisponível nesta versão."}</p>
+      </details>
+      <p className="text-sm">Referência <strong>{reference ? labels[reference.expectedLabel] : "—"}</strong> · Obtido <strong>{labels[result.predictedLabel]}</strong>{result.flaggedForReview ? " · Sinalizou revisão" : ""}</p>
+      {enabled ? (
+        <form className="grid items-end gap-3 sm:grid-cols-[minmax(8rem,1fr)_minmax(8rem,1.5fr)_auto]" onSubmit={(event) => {
+          event.preventDefault();
+          onReview({ note, operatorCritical, correctedLabel: correction });
+        }}>
+          <label className="flex min-h-9 gap-2 text-sm sm:col-span-3">
+            <input type="checkbox" className="size-4 accent-current" checked={operatorCritical} onChange={(event) => setOperatorCritical(event.currentTarget.checked)} />
+            Identifiquei uma falha no critério crítico do gestor
+          </label>
+          <div className="space-y-2">
+            <Label htmlFor={`${result.caseId}-correction`}>Correção de categoria</Label>
+            <select
+              className="h-9 w-full rounded-md border bg-background px-2 text-sm"
+              id={`${result.caseId}-correction`}
+              value={correction ?? ""}
+              onChange={(event) => {
+                const value = event.currentTarget.value;
+                setCorrection(value === "financeiro" || value === "juridico" || value === "operacoes" ? value : undefined);
+              }}
+            >
+              <option value="">Sem correção</option>
+              <option value="financeiro">Financeiro</option>
+              <option value="juridico">Jurídico</option>
+              <option value="operacoes">Operações</option>
+            </select>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor={`${result.caseId}-note`}>{result.criticalError || operatorCritical ? "Justificativa obrigatória" : "Nota opcional"}</Label>
+            <Input id={`${result.caseId}-note`} value={note} maxLength={400} required={result.criticalError || operatorCritical} onChange={(event) => setNote(event.currentTarget.value)} />
+          </div>
+          <Button type="submit" size="sm" variant={result.reviewed ? "secondary" : "outline"}>{result.reviewed ? "Salvar revisão" : "Confirmar revisão"}</Button>
+        </form>
+      ) : (result.correctedLabel || result.operatorNote) && (
+        <p className="text-sm text-muted-foreground">{result.correctedLabel ? `Correção: ${labels[result.correctedLabel]}. ` : ""}{result.operatorNote}</p>
+      )}
+    </article>
   );
 }

@@ -5,6 +5,10 @@
       {
         "command": ".cursor/hooks/transcription-gate-scan.py",
         "timeout": 15
+      },
+      {
+        "command": "python .cursor/hooks/context-manager-start.py cursor",
+        "timeout": 5
       }
     ],
     "afterFileEdit": [

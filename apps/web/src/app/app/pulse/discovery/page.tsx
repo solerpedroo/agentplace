@@ -1,264 +1,223 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { toast } from "sonner";
-import { CATALOG_AGENTS } from "@/lib/fixtures/agents";
-import { ROUTINES } from "@/lib/fixtures/routines";
-import { usePulseStore } from "@/lib/store/pulse-store";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ArrowUpRight, FlaskConical, ListChecks, MessageSquareText, ScanSearch } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { AdaptiveInterview } from "@/components/discovery/adaptive-interview";
+import { DiagnosisReview } from "@/components/discovery/diagnosis-review";
+import { IntakeForm } from "@/components/discovery/intake-form";
+import { TrialSetup } from "@/components/discovery/trial-setup";
+import { readCheckpoint, saveCheckpoint, toDraft } from "@/lib/discovery/checkpoint";
+import { diagnose, newProcess, parseIntake, type Intake, type IntakeDraft, type Opportunity } from "@/lib/discovery/diagnostic";
+import { syntheticIntake } from "@/lib/discovery/example";
+import { mergeInterviewDraft } from "@/lib/discovery/interview-draft";
+import { assessCatalog } from "@/lib/discovery/recommendations";
+import { usePulseStore } from "@/lib/store/pulse-store";
+import type { DiscoveryInput } from "@/lib/types";
+
+const steps = [
+  { id: "intake", label: "Entrevista", icon: ListChecks },
+  { id: "review", label: "Diagnóstico", icon: ScanSearch },
+  { id: "trial", label: "Experimentação", icon: FlaskConical },
+] as const;
+type Step = (typeof steps)[number]["id"];
 
 export default function DiscoveryPage() {
   const router = useRouter();
-  const existing = usePulseStore((s) => s.discovery);
-  const createDiscovery = usePulseStore((s) => s.createDiscovery);
-  const startTrial = usePulseStore((s) => s.startTrial);
+  const beginTrial = usePulseStore((state) => state.beginTrial);
+  const currentTrial = usePulseStore((state) => state.trial);
+  const [step, setStep] = useState<Step>("intake");
+  const [draft, setDraft] = useState<IntakeDraft | null>(null);
+  const [intake, setIntake] = useState<Intake | null>(null);
+  const [approved, setApproved] = useState(false);
+  const [edited, setEdited] = useState(false);
+  const [interviewOpen, setInterviewOpen] = useState(false);
+  const [interviewApplied, setInterviewApplied] = useState(false);
+  const [selection, setSelection] = useState<{ opportunity: Opportunity; agentId: string } | null>(null);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const saving = useRef(false);
+  const revision = useRef<string | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
 
-  const [step, setStep] = useState(0);
-  const [routineId, setRoutineId] = useState(
-    existing?.routineId ?? ROUTINES[0].id,
-  );
-  const routine = useMemo(
-    () => ROUTINES.find((r) => r.id === routineId) ?? ROUTINES[0],
-    [routineId],
-  );
-  const [agentId, setAgentId] = useState(
-    existing?.agentId ?? "doc-triage-prime",
-  );
-  const [sampleSize, setSampleSize] = useState(existing?.sampleSize ?? 12);
-  const [successCriteria, setSuccessCriteria] = useState(
-    existing?.successCriteria ??
-      "Acurácia ≥ 90% e zero erros críticos em documentos jurídicos sensíveis",
-  );
-  const [unacceptableError, setUnacceptableError] = useState(
-    existing?.unacceptableError ??
-      "Classificar contrato/procuração sensível sem flag de revisão humana",
-  );
-  const [baselineMinutes, setBaselineMinutes] = useState(
-    existing?.baselineMinutesPerCase ?? routine.defaultBaselineMinutes,
-  );
-  const [hourlyCost, setHourlyCost] = useState(
-    existing?.baselineHourlyCost ?? 75,
-  );
-  const [monthlyVolume, setMonthlyVolume] = useState(
-    existing?.monthlyVolume ?? routine.defaultMonthlyVolume,
-  );
+  useEffect(() => {
+    try {
+      const checkpoint = readCheckpoint();
+      if (checkpoint) {
+        revision.current = checkpoint.revision;
+        setDraft(toDraft(checkpoint.intake));
+        setIntake(checkpoint.intake);
+        setApproved(checkpoint.approvedAt !== null);
+        setStep("review");
+        return;
+      }
+    } catch {
+      setError("O diagnóstico salvo não pôde ser lido. Verifique o armazenamento local deste navegador.");
+    }
+    setDraft({ profile: { sector: "", team: "", objective: "" }, processes: [newProcess()] });
+  }, []);
 
-  function freezeAndStart() {
-    createDiscovery({
-      routineId: routine.id,
-      routineLabel: routine.label,
-      agentId,
-      sampleSize,
-      successCriteria,
-      unacceptableError,
-      baselineMinutesPerCase: baselineMinutes,
-      baselineHourlyCost: hourlyCost,
-      monthlyVolume,
-    });
-    const trial = startTrial();
-    if (!trial) {
-      toast.error("Não foi possível iniciar o teste");
+  function go(next: Step) {
+    setStep(next);
+    heading.current?.focus();
+  }
+
+  async function persist(value: Intake, approve: boolean) {
+    if (saving.current) return false;
+    saving.current = true;
+    setBusy(true);
+    setError("");
+    try {
+      const next = await saveCheckpoint(value, approve ? new Date().toISOString() : null, revision.current);
+      if (!next) {
+        setError("Outra aba atualizou o diagnóstico. Suas alterações desta tela foram mantidas. Reabra o diagnóstico salvo em outra aba para conferir antes de continuar.");
+        return false;
+      }
+      revision.current = next;
+      return true;
+    } catch {
+      setError("O diagnóstico não pôde ser salvo neste navegador.");
+      return false;
+    } finally {
+      saving.current = false;
+      setBusy(false);
+    }
+  }
+
+  async function analyze(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!draft) return;
+    const parsed = parseIntake(draft);
+    if (!parsed.success) {
+      const issue = parsed.error.issues[0];
+      const index = issue?.path[1];
+      setError(typeof index === "number"
+        ? `Confira os valores e campos obrigatórios da rotina ${index + 1}.`
+        : "Preencha o perfil da operação e inclua ao menos uma rotina.");
       return;
     }
-    toast.success("Critérios salvos. Teste pronto para execução.");
-    router.push(`/app/pulse/trials/${trial.id}`);
+    if (await persist(parsed.data, false)) {
+      setIntake(parsed.data);
+      setApproved(false);
+      go("review");
+    }
+  }
+
+  const opportunities = intake ? diagnose(intake) : [];
+
+  async function approveDiagnosis() {
+    if (!intake || opportunities.some(({ status }) => status === "clarify")) return;
+    if (await persist(intake, true)) {
+      setApproved(true);
+      heading.current?.focus();
+    }
+  }
+
+  function configure(opportunity: Opportunity, agentId: string) {
+    setError("");
+    setSelection({ opportunity, agentId });
+    go("trial");
+  }
+
+  async function startTrial(input: DiscoveryInput) {
+    try {
+      if (readCheckpoint()?.revision !== revision.current || !approved) {
+        setError("O diagnóstico mudou em outra aba. Reabra o diagnóstico salvo para validar o teste.");
+        return;
+      }
+      if (!selection || !assessCatalog(selection.opportunity).eligible.some(({ agent, canTrial }) => agent.id === input.agentId && canTrial)) {
+        setError("O agente não é elegível para o executor local nesta rotina.");
+        return;
+      }
+      if (selection.opportunity.process.risk === "high" && input.criteria?.maxCriticalErrors !== 0) {
+        setError("Rotinas de alto risco exigem zero erros críticos no teste.");
+        return;
+      }
+      const trial = await beginTrial(input);
+      if (!trial) {
+        setError(usePulseStore.getState().storageIssue ? "" : "Não foi possível iniciar o teste. Confira os critérios e se já existe um teste em andamento.");
+        return;
+      }
+      router.push(`/app/pulse/trials/${trial.id}`);
+    } catch {
+      setError("O teste não pôde ser salvo no armazenamento local deste navegador.");
+    }
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <div>
-        <p className="text-xs font-medium uppercase tracking-[0.16em] text-brand">
-          Pulse · Discovery
-        </p>
-        <h1 className="mt-2 font-display text-3xl font-semibold">
-          Prepare o teste do agente
-        </h1>
-        <p className="mt-2 text-muted-foreground">
-          Escolha uma rotina, defina como julgar as respostas e informe quanto a tarefa custa hoje.
-        </p>
-      </div>
-
-      <ol aria-label="Preparação do teste" className="grid grid-cols-3 gap-2">
-        {["Rotina", "Critérios", "Custo atual"].map((label, i) => (
-          <li key={label} aria-current={step === i ? "step" : undefined}
-            className={`rounded-lg border px-2 py-2 text-center text-sm ${step === i ? "border-brand bg-brand/10 font-semibold text-brand" : "bg-card text-muted-foreground"}`}>
-            {i + 1}. {label}
+    <div className="mx-auto max-w-4xl space-y-6">
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div className="space-y-2">
+          <h1 ref={heading} tabIndex={-1} className="font-display text-3xl font-semibold tracking-tight outline-none sm:text-4xl">Pulse Discovery</h1>
+          <p className="max-w-2xl text-muted-foreground">Entenda onde sua equipe perde tempo, documente as evidências e decida se vale testar uma automação.</p>
+        </div>
+        <Button asChild variant="ghost" size="sm">
+          <Link href="/workspace">Workspace empresarial <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
+        </Button>
+      </header>
+      <p role="note" className="rounded-lg border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
+        Entrevista, diagnóstico e experimento neste navegador são trabalho local ou sintético. Não constituem laudo certificado até revisão e cópia explícita em um workspace autorizado.
+      </p>
+      <ol aria-label="Etapas do Pulse Discovery" className="grid grid-cols-3 gap-1.5 rounded-xl border border-border bg-muted/40 p-1.5 sm:gap-2">
+        {steps.map(({ id, label, icon: Icon }) => (
+          <li key={id} aria-current={id === step ? "step" : undefined} className={id === step
+            ? "flex min-w-0 flex-col items-center gap-1 rounded-lg bg-card px-1 py-2 text-center text-xs font-semibold shadow-sm sm:flex-row sm:justify-center sm:gap-2 sm:text-sm"
+            : "flex min-w-0 flex-col items-center gap-1 rounded-lg px-1 py-2 text-center text-xs text-muted-foreground sm:flex-row sm:justify-center sm:gap-2 sm:text-sm"}>
+            <Icon className="size-4 shrink-0" aria-hidden="true" />{label}
           </li>
         ))}
       </ol>
-
-      {step === 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Rotina e agente</CardTitle>
-            <CardDescription>
-              A demonstração usa casos fictícios de triagem e conferência documental.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <p className="text-sm font-medium">Rotina</p>
-              <div className="grid gap-2">
-                {ROUTINES.map((r) => (
-                  <button
-                    key={r.id}
-                    type="button"
-                    aria-pressed={routineId === r.id}
-                    onClick={() => {
-                      setRoutineId(r.id);
-                      setBaselineMinutes(r.defaultBaselineMinutes);
-                      setMonthlyVolume(r.defaultMonthlyVolume);
-                    }}
-                    className={`rounded-xl border p-4 text-left transition-colors ${
-                      routineId === r.id
-                        ? "border-brand bg-brand/5"
-                        : "border-border hover:bg-accent/40"
-                    }`}
-                  >
-                    <p className="font-medium">{r.label}</p>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      {r.description}
-                    </p>
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="space-y-2">
-              <p className="text-sm font-medium">Agente</p>
-              <div className="grid gap-2">
-                {CATALOG_AGENTS.map((a) => (
-                  <button
-                    key={a.id}
-                    type="button"
-                    aria-pressed={agentId === a.id}
-                    onClick={() => setAgentId(a.id)}
-                    className={`rounded-xl border p-3 text-left ${
-                      agentId === a.id
-                        ? "border-brand bg-brand/5"
-                        : "border-border hover:bg-accent/40"
-                    }`}
-                  >
-                    <p className="font-medium">{a.name}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {a.vendor} · R$ {a.pricePerUnit.toFixed(2)}/doc
-                    </p>
-                  </button>
-                ))}
-              </div>
-            </div>
-            <Button onClick={() => setStep(1)}>Definir critérios</Button>
-          </CardContent>
-        </Card>
+      {error && (
+        <div role="alert" className="space-y-2 rounded-xl border border-destructive/50 p-4 text-sm">
+          <p>{error}</p>
+          {currentTrial && currentTrial.status !== "completed" && <Link className="inline-block font-medium underline" href={`/app/pulse/trials/${currentTrial.id}`}>Retomar teste em andamento</Link>}
+        </div>
       )}
-
-      {step === 1 && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Amostra e critérios</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="sample">Tamanho da amostra</Label>
-              <Input
-                id="sample"
-                type="number"
-                min={6}
-                max={12}
-                value={sampleSize}
-                onChange={(e) => setSampleSize(Number(e.target.value))}
-              />
-              <p className="text-xs text-muted-foreground">
-                Escolha entre 6 e 12 casos fictícios com respostas de referência.
-              </p>
+      {!draft && <p role="status" className="text-sm text-muted-foreground">Carregando diagnóstico deste navegador…</p>}
+      {step === "intake" && draft && (interviewOpen ? (
+        <AdaptiveInterview
+          onBack={() => { setInterviewOpen(false); heading.current?.focus(); }}
+          onApply={(state) => {
+            setDraft((current) => current ? mergeInterviewDraft(current, state) : current);
+            setInterviewOpen(false);
+            setInterviewApplied(true);
+            setEdited(true);
+            heading.current?.focus();
+          }}
+        />
+      ) : (
+        <>
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-3 sm:px-4">
+            <div className="flex min-w-0 items-start gap-2">
+              <MessageSquareText className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
+              <p className="text-sm">Comece pela conversa ou preencha as informações diretamente no formulário.</p>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="success">Critério de sucesso</Label>
-              <Textarea
-                id="success"
-                value={successCriteria}
-                onChange={(e) => setSuccessCriteria(e.target.value)}
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="bad">Erro inaceitável</Label>
-              <Textarea
-                id="bad"
-                value={unacceptableError}
-                onChange={(e) => setUnacceptableError(e.target.value)}
-              />
-            </div>
-            <div className="flex gap-2">
-              <Button variant="outline" onClick={() => setStep(0)}>
-                Voltar
+            <Button type="button" variant="outline" size="sm" onClick={() => setInterviewOpen(true)}>Abrir entrevista guiada</Button>
+            {!edited && !intake && (
+              <Button type="button" variant="ghost" size="sm" onClick={() => { setDraft(syntheticIntake()); setEdited(true); }}>
+                <FlaskConical className="size-4" aria-hidden="true" /> Preencher exemplo sintético
               </Button>
-              <Button onClick={() => setStep(2)}>Informar custo atual</Button>
-            </div>
-          </CardContent>
-        </Card>
+            )}
+          </div>
+          {interviewApplied && (
+            <p role="status" className="rounded-lg bg-muted/50 p-3 text-sm">Os campos em branco foram preenchidos onde havia informações da entrevista. Revise as sugestões e complete a baseline.</p>
+          )}
+          <IntakeForm draft={draft} update={(value) => { setDraft(value); setEdited(true); }} onAnalyze={analyze} busy={busy} />
+        </>
+      ))}
+      {step === "review" && intake && (
+        <DiagnosisReview
+          profile={intake.profile} opportunities={opportunities} approved={approved} busy={busy} onApprove={approveDiagnosis}
+          onEdit={() => { setError(""); go("intake"); }} onConfigure={configure}
+        />
       )}
-
-      {step === 2 && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Quanto custa a rotina atual?</CardTitle>
-            <CardDescription>
-              Esses valores servem de referência para estimar o ganho após o teste.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid gap-4 md:grid-cols-3">
-              <div className="space-y-2">
-                <Label htmlFor="mins">Minutos por caso</Label>
-                <Input
-                  id="mins"
-                  type="number"
-                  min={1}
-                  value={baselineMinutes}
-                  onChange={(e) => setBaselineMinutes(Number(e.target.value))}
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="cost">Custo por hora (R$)</Label>
-                <Input
-                  id="cost"
-                  type="number"
-                  min={1}
-                  value={hourlyCost}
-                  onChange={(e) => setHourlyCost(Number(e.target.value))}
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="vol">Casos por mês</Label>
-                <Input
-                  id="vol"
-                  type="number"
-                  min={100}
-                  value={monthlyVolume}
-                  onChange={(e) => setMonthlyVolume(Number(e.target.value))}
-                />
-              </div>
-            </div>
-            <div className="flex gap-2">
-              <Button variant="outline" onClick={() => setStep(1)}>
-                Voltar
-              </Button>
-              <Button onClick={freezeAndStart}>
-                Salvar critérios e abrir teste
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
+      {step === "trial" && selection && (
+        <TrialSetup
+          opportunity={selection.opportunity} agentId={selection.agentId} onStart={startTrial}
+          onBack={() => { setError(""); go("review"); }}
+        />
       )}
     </div>
   );

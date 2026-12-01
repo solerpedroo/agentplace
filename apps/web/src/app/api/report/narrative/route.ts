@@ -1,80 +1,65 @@
-import { NextResponse } from "next/server";
 import { z } from "zod";
-import { buildFallbackNarrative } from "@/lib/metrics";
-import type { ReportDecision, ReportMetrics } from "@/lib/types";
+import { getAgent } from "@/lib/fixtures/agents";
+import { summarizeTrialOutcomes } from "@/lib/metrics";
+import { SAMPLE_MAX, SAMPLE_MIN } from "@/lib/trial-contracts";
+
+const MAX_BODY_BYTES = 1024;
+const MAX_READ_MS = 2000;
 
 const bodySchema = z.object({
-  agentName: z.string(),
-  metrics: z.object({
-    accuracy: z.number(),
-    criticalErrors: z.number(),
-    casesTotal: z.number(),
-    casesMatched: z.number(),
-    baselineMinutesTotal: z.number(),
-    agentMinutesTotal: z.number(),
-    minutesSaved: z.number(),
-    baselineCost: z.number(),
-    agentCost: z.number(),
-    netMonthlySavings: z.number(),
-    roiMultiple: z.number().nullable(),
-    paybackDays: z.number().nullable(),
-  }),
-  recommendation: z.enum(["hire", "adjust", "keep"]),
-  premises: z.object({
-    monthlyVolume: z.number(),
-    baselineMinutesPerCase: z.number(),
-    baselineHourlyCost: z.number(),
-    agentPricePerUnit: z.number(),
-  }),
-});
+  agentId: z.string().min(1).max(100),
+  casesTotal: z.int().min(SAMPLE_MIN).max(SAMPLE_MAX),
+  casesMatched: z.int().min(0),
+  criticalErrors: z.int().min(0),
+}).strict().refine(({ casesTotal, casesMatched, criticalErrors }) =>
+  casesMatched <= casesTotal && criticalErrors <= casesTotal,
+);
 
+function invalid(status: 400 | 408 | 413 | 415) {
+  return Response.json({ error: "invalid_request" }, { status });
+}
+
+/** Resumo determinístico de contagens. Substitui o payload de métricas da API anterior. */
 export async function POST(req: Request) {
-  const json = await req.json();
-  const parsed = bodySchema.safeParse(json);
-  if (!parsed.success) {
-    return NextResponse.json({ error: "invalid body" }, { status: 400 });
-  }
+  const contentType = req.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
+  if (contentType !== "application/json") return invalid(415);
+  const declaredLength = Number(req.headers.get("content-length"));
+  if (declaredLength > MAX_BODY_BYTES) return invalid(413);
+  if (!req.body) return invalid(400);
 
-  const { agentName, metrics, recommendation, premises } = parsed.data;
-  const fallback = buildFallbackNarrative({
-    agentName,
-    metrics: metrics as ReportMetrics,
-    recommendation: recommendation as ReportDecision,
-    premises,
-  });
-
-  const apiKey = process.env.GROQ_API_KEY;
-  if (!apiKey) {
-    return NextResponse.json({ narrative: fallback, source: "fallback" });
-  }
-
+  const reader = req.body.getReader();
+  const buffer = new Uint8Array(MAX_BODY_BYTES);
+  let bytes = 0;
+  let timedOut = false;
+  const deadline = setTimeout(() => {
+    timedOut = true;
+    void reader.cancel().catch(() => undefined);
+  }, MAX_READ_MS);
   try {
-    const Groq = (await import("groq-sdk")).default;
-    const groq = new Groq({ apiKey });
-    const completion = await groq.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
-      temperature: 0.3,
-      messages: [
-        {
-          role: "system",
-          content:
-            "Você redige um parágrafo curto (3–5 frases) em português brasileiro para um relatório ROI B2B. NÃO invente números. Use apenas os métricas e premissas fornecidas. Tom profissional, direto.",
-        },
-        {
-          role: "user",
-          content: JSON.stringify({
-            agentName,
-            metrics,
-            recommendation,
-            premises,
-          }),
-        },
-      ],
-    });
-    const narrative =
-      completion.choices[0]?.message?.content?.trim() || fallback;
-    return NextResponse.json({ narrative, source: "groq" });
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      if (bytes + value.byteLength > MAX_BODY_BYTES) {
+        void reader.cancel().catch(() => undefined);
+        return invalid(413);
+      }
+      buffer.set(value, bytes);
+      bytes += value.byteLength;
+    }
+    if (timedOut) return invalid(408);
+    const body: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(buffer.subarray(0, bytes)));
+    const parsed = bodySchema.safeParse(body);
+    if (!parsed.success) return invalid(400);
+    const agent = getAgent(parsed.data.agentId);
+    if (!agent) return invalid(400);
+    return Response.json({
+      narrative: summarizeTrialOutcomes({ ...parsed.data, agentName: agent.name, source: "declared" }),
+      source: "deterministic",
+    }, { headers: { "Cache-Control": "no-store" } });
   } catch {
-    return NextResponse.json({ narrative: fallback, source: "fallback" });
+    return invalid(timedOut ? 408 : 400);
+  } finally {
+    clearTimeout(deadline);
+    reader.releaseLock();
   }
 }

@@ -27,7 +27,7 @@ export default function LandingPage() {
         <section aria-labelledby="hero-title" className="bg-atmosphere">
           <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-9 sm:px-8 sm:py-14 lg:grid-cols-[1.04fr_1fr] lg:gap-14 lg:py-18">
             <div>
-              <h1 id="hero-title" className="max-w-2xl text-4xl font-semibold leading-[1.04] tracking-tight sm:text-5xl xl:text-6xl">
+              <h1 id="hero-title" className="font-display max-w-2xl text-4xl font-semibold leading-[1.04] tracking-tight sm:text-5xl xl:text-6xl">
                 Saiba se um agente de IA vale a contratação
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
