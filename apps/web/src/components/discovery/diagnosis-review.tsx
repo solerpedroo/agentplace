@@ -3,9 +3,17 @@
 import { ArrowRight, CircleCheck, CircleHelp, CircleMinus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { EVIDENCE_LABELS, type DiagnosticStatus, type Intake, type Opportunity } from "@/lib/discovery/diagnostic";
+import {
+  EVIDENCE_LABELS,
+  INTERVIEW_TRANSFER_LABELS,
+  INTERVIEW_TRANSFER_ORIGINS,
+  type DiagnosticStatus,
+  type Intake,
+  type Opportunity,
+} from "@/lib/discovery/diagnostic";
 import { localInterviewQuestions } from "@/lib/discovery/interview";
 import { assessCatalog } from "@/lib/discovery/recommendations";
+import { ExecutiveDiagnosisSummary } from "./executive-summary";
 
 const STATUS: Record<DiagnosticStatus, { label: string; tone: "success" | "warning" | "secondary" }> = {
   ready: { label: "Pode investigar", tone: "success" },
@@ -40,21 +48,24 @@ export function DiagnosisReview({ profile, opportunities, approved, busy, onEdit
         </div>
         {approved && <Badge variant="success"><CircleCheck className="mr-1 size-4" aria-hidden="true" /> Aprovado pelo gestor</Badge>}
       </div>
+      <ExecutiveDiagnosisSummary opportunities={opportunities} approved={approved} />
       <dl className="grid gap-3 rounded-xl border border-border bg-muted/40 p-4 text-sm sm:grid-cols-3">
         <div className="min-w-0"><dt className="text-muted-foreground">Segmento</dt><dd className="break-words font-medium">{profile.sector}</dd></div>
         <div className="min-w-0"><dt className="text-muted-foreground">Equipe</dt><dd className="break-words font-medium">{profile.team}</dd></div>
         <div className="min-w-0"><dt className="text-muted-foreground">Objetivo da operação</dt><dd className="break-words font-medium">{profile.objective}</dd></div>
       </dl>
       <ol className="divide-y divide-border rounded-2xl border border-border bg-card">
-        {opportunities.map((entry) => {
+        {opportunities.map((entry, index) => {
           const { process, status, impact, monthlyHours, currentLaborCost, questions, reasons } = entry;
           const state = STATUS[status];
           const catalog = approved ? assessCatalog(entry) : null;
           const followUp = followUps.find(({ processId }) => processId === process.id);
           return (
-            <li key={process.id} className="space-y-4 p-4 sm:p-6">
+            <li key={process.id} id={`routine-${process.id}`} className="scroll-mt-20 space-y-4 p-4 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-display text-lg font-semibold">{process.name}</h3>
+                <h3 className="font-display text-lg font-semibold">
+                  <span className="mr-2 text-sm font-medium text-muted-foreground">{index + 1}.</span>{process.name}
+                </h3>
                 <Badge variant={state.tone}>{state.label}</Badge>
               </div>
               <p className="break-words text-sm text-muted-foreground">{process.description}</p>
@@ -70,10 +81,28 @@ export function DiagnosisReview({ profile, opportunities, approved, busy, onEdit
               <p className="text-sm">
                 Impacto {LEVEL[impact]} · esforço de implantação {LEVEL[process.effort]} · risco {LEVEL[process.risk]}
               </p>
-              <p className="break-words text-sm text-muted-foreground">
-                Fonte informada: {EVIDENCE_LABELS[process.evidence]}{process.evidenceNote ? ` · ${process.evidenceNote}` : ""}
-              </p>
-              <p className="text-sm text-muted-foreground">Tempo e custo são calculados a partir da baseline informada.</p>
+              <div className="space-y-1 text-sm">
+                <p className="break-words">
+                  <span className="font-medium">Origem da baseline:</span> {EVIDENCE_LABELS[process.evidence]}
+                </p>
+                {process.evidenceNote && <p className="break-words text-muted-foreground">{process.evidenceNote}</p>}
+                {process.interviewEvidence && process.interviewEvidence.length > 0 && (
+                  <ul className="space-y-1 rounded-lg border border-border bg-muted/30 p-3 text-muted-foreground">
+                    {process.interviewEvidence.map(({ field, origin, turnLabel }) => (
+                      <li key={`${field}-${turnLabel ?? origin}`}>
+                        <span className="font-medium text-foreground">{INTERVIEW_TRANSFER_LABELS[field]}</span>
+                        {" · "}{INTERVIEW_TRANSFER_ORIGINS[origin]}
+                        {turnLabel && <span className="block text-xs">Resposta vinculada: {turnLabel}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <details className="text-muted-foreground">
+                  <summary className="cursor-pointer py-1 font-medium text-foreground">Premissas e cálculo</summary>
+                  <p>{number.format(process.monthlyVolume)} casos/mês × {number.format(process.minutesPerCase)} min/caso ÷ 60 = {number.format(monthlyHours)} h/mês</p>
+                  <p>Esforço mensal sem arredondamento × {currency.format(process.hourlyCost)}/h = {currency.format(currentLaborCost)}/mês</p>
+                </details>
+              </div>
               {reasons.map((reason) => <p key={reason} className="text-sm">{reason}</p>)}
               {questions.length > 0 && (
                 <ul className="space-y-1 rounded-xl border border-amber-500/40 p-3 text-sm">

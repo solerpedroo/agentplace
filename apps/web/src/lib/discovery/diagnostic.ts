@@ -29,6 +29,26 @@ export const EVIDENCE_LABELS = {
 } as const;
 
 const requiredText = (max: number) => z.string().trim().min(1).max(max);
+export const transferableInterviewFields = ["sector", "process", "monthlyVolume", "handlingMinutes", "rework"] as const;
+export const INTERVIEW_TRANSFER_LABELS = {
+  sector: "Segmento",
+  process: "Rotina",
+  monthlyVolume: "Volume mensal",
+  handlingMinutes: "Minutos por caso",
+  rework: "Retrabalho",
+} as const satisfies Record<(typeof transferableInterviewFields)[number], string>;
+export const INTERVIEW_TRANSFER_ORIGINS = {
+  declared: "Declarado na entrevista",
+  confirmed: "Confirmado na entrevista",
+} as const;
+const interviewEvidenceSchema = z.object({
+  field: z.enum(transferableInterviewFields),
+  evidenceId: z.uuid(),
+  origin: z.enum(["declared", "confirmed"]),
+  turnLabel: z.string().trim().min(1).max(32).optional(),
+}).strict();
+export type IntakeInterviewEvidence = z.infer<typeof interviewEvidenceSchema>;
+
 const processSchema = z.object({
   id: z.uuid(),
   name: requiredText(100),
@@ -51,6 +71,7 @@ const processSchema = z.object({
   privacy: z.enum(["synthetic", "restricted"]),
   supervision: z.boolean(),
   budgetMonthly: z.number().min(0).max(10_000_000).nullable(),
+  interviewEvidence: z.array(interviewEvidenceSchema).max(transferableInterviewFields.length).optional(),
 });
 
 export const intakeSchema = z.object({

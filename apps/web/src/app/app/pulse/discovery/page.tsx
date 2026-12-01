@@ -3,14 +3,16 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { FlaskConical, ListChecks, ScanSearch } from "lucide-react";
+import { ArrowUpRight, FlaskConical, ListChecks, MessageSquareText, ScanSearch } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AdaptiveInterview } from "@/components/discovery/adaptive-interview";
 import { DiagnosisReview } from "@/components/discovery/diagnosis-review";
 import { IntakeForm } from "@/components/discovery/intake-form";
 import { TrialSetup } from "@/components/discovery/trial-setup";
 import { readCheckpoint, saveCheckpoint, toDraft } from "@/lib/discovery/checkpoint";
 import { diagnose, newProcess, parseIntake, type Intake, type IntakeDraft, type Opportunity } from "@/lib/discovery/diagnostic";
 import { syntheticIntake } from "@/lib/discovery/example";
+import { mergeInterviewDraft } from "@/lib/discovery/interview-draft";
 import { assessCatalog } from "@/lib/discovery/recommendations";
 import { usePulseStore } from "@/lib/store/pulse-store";
 import type { DiscoveryInput } from "@/lib/types";
@@ -31,6 +33,8 @@ export default function DiscoveryPage() {
   const [intake, setIntake] = useState<Intake | null>(null);
   const [approved, setApproved] = useState(false);
   const [edited, setEdited] = useState(false);
+  const [interviewOpen, setInterviewOpen] = useState(false);
+  const [interviewApplied, setInterviewApplied] = useState(false);
   const [selection, setSelection] = useState<{ opportunity: Opportunity; agentId: string } | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -144,10 +148,18 @@ export default function DiscoveryPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <header className="space-y-2">
-        <h1 ref={heading} tabIndex={-1} className="font-display text-3xl font-semibold tracking-tight outline-none sm:text-4xl">Pulse Discovery</h1>
-        <p className="max-w-2xl text-muted-foreground">Entenda onde sua equipe perde tempo, documente as evidências e decida se vale testar uma automação.</p>
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div className="space-y-2">
+          <h1 ref={heading} tabIndex={-1} className="font-display text-3xl font-semibold tracking-tight outline-none sm:text-4xl">Pulse Discovery</h1>
+          <p className="max-w-2xl text-muted-foreground">Entenda onde sua equipe perde tempo, documente as evidências e decida se vale testar uma automação.</p>
+        </div>
+        <Button asChild variant="ghost" size="sm">
+          <Link href="/workspace">Workspace empresarial <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
+        </Button>
       </header>
+      <p role="note" className="rounded-lg border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
+        Entrevista, diagnóstico e experimento neste navegador são trabalho local ou sintético. Não constituem laudo certificado até revisão e cópia explícita em um workspace autorizado.
+      </p>
       <ol aria-label="Etapas do Pulse Discovery" className="grid grid-cols-3 gap-1.5 rounded-xl border border-border bg-muted/40 p-1.5 sm:gap-2">
         {steps.map(({ id, label, icon: Icon }) => (
           <li key={id} aria-current={id === step ? "step" : undefined} className={id === step
@@ -164,16 +176,37 @@ export default function DiscoveryPage() {
         </div>
       )}
       {!draft && <p role="status" className="text-sm text-muted-foreground">Carregando diagnóstico deste navegador…</p>}
-      {step === "intake" && draft && (
+      {step === "intake" && draft && (interviewOpen ? (
+        <AdaptiveInterview
+          onBack={() => { setInterviewOpen(false); heading.current?.focus(); }}
+          onApply={(state) => {
+            setDraft((current) => current ? mergeInterviewDraft(current, state) : current);
+            setInterviewOpen(false);
+            setInterviewApplied(true);
+            setEdited(true);
+            heading.current?.focus();
+          }}
+        />
+      ) : (
         <>
-          {!edited && !intake && (
-            <Button type="button" variant="ghost" size="sm" onClick={() => { setDraft(syntheticIntake()); setEdited(true); }}>
-              <FlaskConical className="size-4" aria-hidden="true" /> Preencher exemplo sintético
-            </Button>
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-3 sm:px-4">
+            <div className="flex min-w-0 items-start gap-2">
+              <MessageSquareText className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
+              <p className="text-sm">Comece pela conversa ou preencha as informações diretamente no formulário.</p>
+            </div>
+            <Button type="button" variant="outline" size="sm" onClick={() => setInterviewOpen(true)}>Abrir entrevista guiada</Button>
+            {!edited && !intake && (
+              <Button type="button" variant="ghost" size="sm" onClick={() => { setDraft(syntheticIntake()); setEdited(true); }}>
+                <FlaskConical className="size-4" aria-hidden="true" /> Preencher exemplo sintético
+              </Button>
+            )}
+          </div>
+          {interviewApplied && (
+            <p role="status" className="rounded-lg bg-muted/50 p-3 text-sm">Os campos em branco foram preenchidos onde havia informações da entrevista. Revise as sugestões e complete a baseline.</p>
           )}
           <IntakeForm draft={draft} update={(value) => { setDraft(value); setEdited(true); }} onAnalyze={analyze} busy={busy} />
         </>
-      )}
+      ))}
       {step === "review" && intake && (
         <DiagnosisReview
           profile={intake.profile} opportunities={opportunities} approved={approved} busy={busy} onApprove={approveDiagnosis}

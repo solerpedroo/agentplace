@@ -18,9 +18,19 @@ export function readCheckpoint() {
   }
 }
 
+function readCheckpointRevision() {
+  const raw = localStorage.getItem(key);
+  if (raw === null) return null;
+  try {
+    return checkpointSchema.parse(JSON.parse(raw)).revision;
+  } catch {
+    return null;
+  }
+}
+
 export async function saveCheckpoint(intake: Intake, approvedAt: string | null, expectedRevision: string | null) {
   function save() {
-    if ((readCheckpoint()?.revision ?? null) !== expectedRevision) {
+    if (readCheckpointRevision() !== expectedRevision) {
       return null;
     }
     const checkpoint = { intake, approvedAt, revision: crypto.randomUUID() };

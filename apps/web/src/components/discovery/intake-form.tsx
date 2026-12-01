@@ -9,6 +9,7 @@ import {
   DOCUMENT_FORMATS, EVIDENCE_LABELS, INTEGRATIONS, PROCESS_TYPES, newProcess,
   type IntakeDraft, type ProcessDraft,
 } from "@/lib/discovery/diagnostic";
+import { removeInterviewTransferFields } from "@/lib/discovery/interview-draft";
 import { Choice, Field, Section } from "./form-fields";
 
 const PAINS = { repetition: "Trabalho repetitivo", rework: "Retrabalho", delay: "Atraso", none: "Sem gargalo relevante" } as const;
@@ -16,9 +17,35 @@ const LEVELS = { low: "Baixo", medium: "Médio", high: "Alto" } as const;
 const FREQUENCIES = { week: "Semanal", month: "Mensal" } as const;
 const PRIVACY = { synthetic: "Amostra sintética suficiente", restricted: "Exige dados reais ou restritos" } as const;
 
-function RoutineFields({ process, update }: { process: ProcessDraft; update: (next: ProcessDraft) => void }) {
+type RoutineEvidenceField = "process" | "monthlyVolume" | "handlingMinutes" | "rework";
+
+const routineEvidenceEdits: Partial<Record<keyof ProcessDraft, RoutineEvidenceField>> = {
+  name: "process",
+  description: "process",
+  monthlyVolume: "monthlyVolume",
+  minutesPerCase: "handlingMinutes",
+  reworkPercent: "rework",
+};
+
+function RoutineFields({ process, update, index }: {
+  process: ProcessDraft;
+  update: (next: ProcessDraft) => void;
+  index: number;
+}) {
   const descriptionId = useId();
-  const set = <K extends keyof ProcessDraft>(key: K, value: ProcessDraft[K]) => update({ ...process, [key]: value });
+  const set = <K extends keyof ProcessDraft>(key: K, value: ProcessDraft[K]) => {
+    const next = { ...process, [key]: value };
+    const field = index === 0 ? routineEvidenceEdits[key] : undefined;
+    if (field) {
+      const stripped = removeInterviewTransferFields(
+        { profile: { sector: "", team: "", objective: "" }, processes: [{ ...process, [key]: value }] },
+        [field],
+      ).processes[0];
+      update({ ...next, interviewEvidence: stripped.interviewEvidence });
+      return;
+    }
+    update(next);
+  };
   const document = process.type === "document" || process.type === "contract";
   return (
     <>
@@ -64,7 +91,10 @@ export function IntakeForm({ draft, update, onAnalyze, busy }: {
   draft: IntakeDraft; update: (next: IntakeDraft) => void; busy: boolean;
   onAnalyze: (event: FormEvent<HTMLFormElement>) => void;
 }) {
-  const setProfile = (field: keyof IntakeDraft["profile"], value: string) => update({ ...draft, profile: { ...draft.profile, [field]: value } });
+  const setProfile = (field: keyof IntakeDraft["profile"], value: string) => {
+    const next = { ...draft, profile: { ...draft.profile, [field]: value } };
+    update(field === "sector" ? removeInterviewTransferFields(next, ["sector"]) : next);
+  };
   return (
     <form onSubmit={onAnalyze}><fieldset disabled={busy} className="min-w-0 space-y-5">
       <Section title="Perfil da operação" detail="Use descrições gerais e medidas agregadas. Evite nomes de pessoas, documentos ou informações de clientes.">
@@ -76,7 +106,7 @@ export function IntakeForm({ draft, update, onAnalyze, busy }: {
       </Section>
       {draft.processes.map((process, index) => (
         <Section key={process.id} title={draft.processes.length === 1 ? "Rotina em análise" : `Rotina ${index + 1}`}>
-          <RoutineFields process={process} update={(next) => update({ ...draft, processes: draft.processes.map((item) => item.id === process.id ? next : item) })} />
+          <RoutineFields index={index} process={process} update={(next) => update({ ...draft, processes: draft.processes.map((item) => item.id === process.id ? next : item) })} />
           {draft.processes.length > 1 && (
             <Button type="button" variant="ghost" size="sm" onClick={() => update({ ...draft, processes: draft.processes.filter((item) => item.id !== process.id) })}>
               <Trash2 className="size-4" aria-hidden="true" /> Remover esta rotina
