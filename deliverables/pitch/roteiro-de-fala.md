@@ -2,31 +2,31 @@
 
 **Duração-alvo: 2min48s.** Os horários indicam quando avançar. Use as indicações de cena durante o ensaio. Abra a [apresentação interativa](index.html) e pressione **N** para consultar as mesmas falas.
 
-## Slide 1 · Você contrataria este agente de IA? · 0:00–0:19
+## Slide 1 · Você contrataria este agente? · 0:00–0:19
 
-**Em cena.** Comece olhando para a câmera. Faça uma pausa depois da pergunta e mostre as duas classificações.
+**Em cena.** Comece olhando para a câmera. Faça uma pausa depois da pergunta. Deixe a classificação “Operações” entrar antes de apontar a resposta esperada, “Financeiro”.
 
 > Você contrataria este agente? No fechamento mensal, um recibo borrado deveria ir para o financeiro. O agente enviou para operações. Alguém ainda precisa encontrar o erro e corrigir a classificação. Criamos o AgentPlace para ajudar o gestor a decidir se vale automatizar essa rotina.
 
 ## Slide 2 · O gargalo está na rotina · 0:19–0:41
 
-**Em cena.** Passe pelos três papéis e opções sem ler os rótulos. Destaque a diferença entre quem paga e quem conhece a rotina.
+**Em cena.** Percorra o fluxo de receber, classificar e corrigir. Pare em “Corrigir” e explique quem conhece o erro e quem aprova a compra.
 
 > Na conferência documental, o analista conhece as exceções e o gestor aprova o orçamento. A escolha dele é manter o checklist, usar a ferramenta que já paga ou contratar um agente. Começamos por essa rotina porque conseguimos comparar as respostas no mesmo lote.
 
 ## Slide 3 · Marketplace e Pulse · 0:41–1:02
 
-**Em cena.** Acompanhe a entrada das três etapas. Dê ênfase a “produto do AgentPlace” para deixar clara a origem do Pulse.
+**Em cena.** Mostre primeiro a captura do catálogo. Passe do fornecedor ao comprador à medida que as etapas aparecem. Dê ênfase a “produto do AgentPlace” para deixar clara a origem do Pulse.
 
 > Os fornecedores publicam agentes com tarefa, preço e integrações. O Pulse, produto do AgentPlace, usa a rotina atual como referência e testa um agente por vez. A compra fica com o gestor. Se houver implantação, o acompanhamento previsto compara o resultado com a estimativa após trinta dias.
 
-## Slide 4 · O custo cai na simulação. O agente passa no teste? · 1:02–1:24
+## Slide 4 · Mais barato. Abaixo da meta. · 1:02–1:24
 
-**Em cena.** Comece com “Neste exemplo simulado” enquanto as barras avançam. A recomendação aparece após o destaque da taxa de acerto. Diga “ajustar e retestar” quando o cartão estiver visível.
+**Em cena.** Comece pela captura do relatório. Quando o lote entrar, aponte para os dez acertos e as duas classificações incorretas. Diga “ajustar e retestar” quando a recomendação estiver visível.
 
 > O protótipo calcula o custo com doze documentos fictícios. A projeção cai de vinte mil para cerca de mil e quatrocentos reais por mês. Mas o agente acerta dez de doze, abaixo da meta de noventa por cento. O Pulse recomenda ajustar e retestar.
 
-## Slide 5 · Quanto sobra de uma venda? · 1:24–1:47
+## Slide 5 · Para onde vão os R$ 840? · 1:24–1:47
 
 **Em cena.** Mostre primeiro a divisão do pagamento. Depois, leve a atenção para os dois números na parte inferior.
 
@@ -38,7 +38,7 @@
 
 > Hoje já conseguimos mostrar o fluxo com dados fictícios. O próximo marco é testar com um operador e apresentar preço ao gestor. Depois, repetimos num segundo cliente para medir o custo de adaptar a integração e decidir quando vale investir em escala.
 
-## Slide 7 · O que o primeiro piloto precisa demonstrar · 2:07–2:28
+## Slide 7 · O que o piloto precisa provar · 2:07–2:28
 
 **Em cena.** Separe o que já é demonstrável do que ainda precisa de teste externo. Diferencie o teste proposto do exemplo simulado do slide 4.
 
