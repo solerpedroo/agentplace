@@ -1,42 +1,36 @@
-# AgentPlace · Missões 03–04 (em andamento)
+# AgentPlace · Missões 03–04 (finalização)
 
 ## 1. Visão geral
-AgentPlace · Sebrae Supernova 2026. Plataforma de inteligência operacional: Discovery → recomendação → experimentação → contratação demonstrativa → monitoring → recalibragem.
+AgentPlace · Sebrae Supernova 2026. Produto integrado: Discovery → marketplace → trial → relatório → hire/frota → monitoring → recalibragem + demonstração Contabilis Prime.
 
 ## 2. Branch
-`feat/product-mission-03-04` (base: `feat/pulse-mission-02` / `e601606`).
+`feat/product-mission-03-04` (publicada no remote).
 
-## 3. Entregue nesta sessão (viável)
-- **Fase A:** `materializeWorkspaceCheckpoint` + persistência sem `opportunities`/`recommendations` forjadas; SQL `202612010003`; GET BFF rematerializa.
-- **Marketplace:** 9 agentes em 8 categorias; busca, filtros, favoritos, comparação; `executionMode` explícito.
-- **Meus agentes:** frota local com máquina de estados (`fleet-store`) integrada ao hire.
-- **Monitoring + Recalibration:** motores determinísticos + UI `/app/pulse/monitoring` (cenários sintéticos).
-- **Playwright:** `e2e/smoke.spec.ts` — 4/4 (desktop 1280 + mobile 390) após `npx playwright install chromium`.
-- **Testes:** 54 unitários + build OK.
+## 3. Entregue (rodada finalização)
+- **P0:** Painel operacional em `/app` (`lib/operations/dashboard-snapshot.ts`, `OperationalDashboard`).
+- **P1:** `/demo/story` (7 momentos, rápida vs exploratória, motores reais linkados).
+- **P3:** Onboarding workspace; relatório com imprimir/PDF e CSV alinhado a métricas.
+- **P4:** 56 testes unitários; E2E smoke + journey; build OK.
 
-## 4. Parcial / pendente P1–P2
-- Dashboard `/app` ainda não consolidou monitoring/frota em KPIs centrais.
-- Jornada demo integrada (7 momentos) — usar `/demo` + runbook; página story dedicada não criada.
-- Exportação PDF/CSV de relatórios.
-- Refino visual amplo (P2).
-- Playwright: executar após `npm run build && npx playwright test` no ambiente local.
+## 4. Parcial
+- **P2:** Revisão visual Premium em todas as telas (incremental apenas onde houve gap; sem redesign massivo).
+- Playwright screenshots de catálogo completo (somente journey + smoke automatizados).
+- Validação RLS/Auth em ambiente sem secrets.
 
 ## 5. Real vs simulado
 | Real | Simulado |
 |------|----------|
-| Regras discovery, trial, ROI, catalog fit, monitoring/recalibration | Fornecedores, preços declarados, séries temporais monitoring |
-| Fleet hire states (localStorage) | Contrato/cobrança/pagamento |
-| local_trial (2 agentes) | Integrações ERP/CRM |
+| Discovery, trial, ROI, fleet transitions, monitoring/recalibration engines | Preços fornecedor, séries monitoring, narrativa Contabilis Prime |
+| Export CSV = campos do relatório calculado | Contrato/cobrança |
 
-## 6. Bloqueios
-- Groq real: sem `apps/web/.env.local`.
-- Push/CI: não executado (sem autorização).
+## 6. Demonstração
+- **Rápida:** `/demo/story` → modo banca → relatório `demo` → `/app` painel.
+- **Exploratória:** 7 botões na story + Discovery/Marketplace/Frota/Monitoring reais.
 
-## 7. Testes (2026-11-30)
-`npm test` 54/54 · `npm run build` OK · SQL `003` aplicável no Docker local · E2E: rodar `npm run test:e2e` após build.
+## 7. Testes (2026-12-01)
+`npm test` 56/56 · `npm run build` OK · `npx playwright test` (validar após pull).
 
-## 8. Próximo passo
-1. Evoluir dashboard operacional com frota + monitoring.
-2. Página `/demo/story` narrativa contábil.
-3. Export relatório (print/CSS).
-4. Commits seletivos + vault ADR marketplace/monitoring.
+## 8. Próximo passo (opcional)
+- Vault ADR marketplace/monitoring se promoção a accepted.
+- CI e2e no pipeline.
+- `.env.local` para validar Groq em staging.

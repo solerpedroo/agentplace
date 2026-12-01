@@ -125,7 +125,10 @@ export default function DemoPage() {
         </div>
 
         <p className="mt-5 text-sm text-muted-foreground">
-          Os relatórios de exemplo usam dados sintéticos e ficam separados da sua sessão.
+          Os relatórios de exemplo usam dados sintéticos e ficam separados da sua sessão.{" "}
+          <Link className="font-medium text-brand underline underline-offset-4" href="/demo/story">
+            Jornada completa Contabilis Prime
+          </Link>
         </p>
         {isLast && (
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium text-brand">

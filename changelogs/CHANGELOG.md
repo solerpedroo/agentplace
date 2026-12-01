@@ -9,6 +9,9 @@ e este projeto adere a [Semantic Versioning](https://semver.org/lang/pt-BR/) qua
 
 ### Added
 
+- Painel operacional em `/app` consolidando discovery, frota, monitoring sintético, alertas e próxima ação.
+- Jornada demonstrativa `/demo/story` (Contabilis Prime) com modos rápido e exploratório.
+- Onboarding contextual reiniciável na área de trabalho; exportação CSV e impressão/PDF nos relatórios Pulse.
 - Entrevista adaptativa no Pulse com retomada no navegador, revisão de evidências e transferência ao diagnóstico.
 - Workspaces autenticados com checkpoint sintético e histórico de atividade no PostgreSQL.
 - Avaliação documental versionada com métricas por classe e identificação da execução.

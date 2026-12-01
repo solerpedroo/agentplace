@@ -14,11 +14,13 @@ import {
   CaseOutcomePie,
   SavingsProjectionChart,
 } from "@/components/charts/roi-overview";
+import { OperationalDashboard } from "@/components/operations/operational-dashboard";
+import { WorkspaceOnboarding } from "@/components/onboarding/workspace-onboarding";
 import { usePulseStore } from "@/lib/store/pulse-store";
 import { getAgent } from "@/lib/fixtures/agents";
 import { formatCurrency, formatPercent, reportDecisionLabel, trialStatusLabel } from "@/lib/utils";
 
-function WorkspaceEntry() {
+function LegacyDemoRedirect() {
   const search = useSearchParams();
   const router = useRouter();
   const legacyDemo = search.get("demo") === "1";
@@ -27,7 +29,7 @@ function WorkspaceEntry() {
     if (legacyDemo) router.replace("/app/pulse/reports/demo");
   }, [legacyDemo, router]);
 
-  return legacyDemo ? <p role="status">Abrindo relatório de exemplo…</p> : <WorkspaceHomeInner />;
+  return legacyDemo ? <p role="status">Abrindo relatório de exemplo…</p> : null;
 }
 
 function WorkspaceHomeInner() {
@@ -43,40 +45,9 @@ function WorkspaceHomeInner() {
     )
     .reverse();
 
-  const nextStep = !discovery
-    ? {
-        title: "Descubra onde a automação pode ajudar",
-        body: "Mapeie uma rotina, identifique gargalos e compare oportunidades antes de testar um agente.",
-        href: "/app/pulse/discovery",
-        cta: "Começar diagnóstico",
-      }
-    : trial?.status !== "completed"
-      ? {
-          title: trial ? "Continue o teste do agente" : "Inicie o teste do agente",
-          body: trial
-            ? "Confira as respostas e conclua a revisão para gerar o relatório."
-            : "A configuração está pronta. Abra o diagnóstico para iniciar o teste.",
-          href: trial
-            ? `/app/pulse/trials/${trial.id}`
-            : "/app/pulse/discovery",
-          cta: trial ? "Abrir teste" : "Abrir diagnóstico",
-        }
-      : report
-        ? {
-            title: "Confira o resultado do teste",
-            body: "Veja os erros, a economia estimada e a recomendação antes de decidir sobre a contratação.",
-            href: `/app/pulse/reports/${report.id}`,
-            cta: "Ver relatório",
-          }
-        : {
-            title: "Marketplace",
-            body: "Compare agentes e limites antes do próximo teste.",
-            href: "/app/marketplace",
-            cta: "Ver catálogo",
-          };
-
   return (
     <div className="mx-auto max-w-6xl space-y-8">
+      <WorkspaceOnboarding />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <motion.div
           initial={{ opacity: 0, y: 8 }}
@@ -95,25 +66,7 @@ function WorkspaceHomeInner() {
         </motion.div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.05 }}
-        className="flex flex-col gap-5 rounded-2xl bg-[var(--ap-pulse-surface)] p-6 text-[var(--ap-pulse-text)] shadow-sm md:flex-row md:items-center md:justify-between"
-      >
-        <div>
-          <h2 className="font-display text-2xl font-semibold">{nextStep.title}</h2>
-          <p className="mt-2 max-w-xl text-sm text-[var(--ap-ice)]/85">
-            {nextStep.body}
-          </p>
-        </div>
-        <Button asChild size="lg" className="w-fit bg-[var(--ap-ice)] text-[var(--ap-navy)] hover:bg-white">
-          <Link href={nextStep.href}>
-            {nextStep.cta}
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </Button>
-      </motion.div>
+      <OperationalDashboard />
 
       <ol aria-label="Progresso do teste" className="grid gap-2 sm:grid-cols-3">
         {[
@@ -344,8 +297,11 @@ function Meta({ label, value }: { label: string; value: string }) {
 
 export default function WorkspaceHome() {
   return (
-    <Suspense fallback={<p role="status">Carregando área de trabalho…</p>}>
-      <WorkspaceEntry />
-    </Suspense>
+    <>
+      <Suspense fallback={null}>
+        <LegacyDemoRedirect />
+      </Suspense>
+      <WorkspaceHomeInner />
+    </>
   );
 }

@@ -8,6 +8,7 @@ import { CostCompareChart, SavingsProjectionChart } from "@/components/charts/ro
 import { createDemoEvaluation, isDemoScenario } from "@/lib/fixtures/demo-evaluation";
 import { getAgent } from "@/lib/fixtures/agents";
 import { usePulseHydrated, usePulseStore } from "@/lib/store/pulse-store";
+import { downloadTextFile, printReportSection, reportMetricsCsv } from "@/lib/reports/export";
 import { formatCurrency, formatMinutes, formatPercent, reportDecisionLabel } from "@/lib/utils";
 
 const demoDate = "2026-11-30T00:00:00.000Z";
@@ -63,7 +64,7 @@ export default function ReportPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-5xl space-y-7">
+    <div id="report-print-root" className="mx-auto max-w-5xl space-y-7">
       <header className="space-y-3">
         <p className="text-sm font-medium text-brand">Pulse · Relatório de impacto</p>
         <h1 className="font-display text-3xl font-semibold sm:text-4xl">{agent?.name ?? "Triagem documental"}</h1>
@@ -145,8 +146,21 @@ export default function ReportPage() {
         <p className="text-sm text-muted-foreground">{report.narrative}</p>
       </section>
 
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-3 print:hidden">
         {activeMatch && !demo && recommendation === "hire" && <Button asChild><Link href="/app/pulse/hire">Registrar intenção de contratação</Link></Button>}
+        <Button type="button" variant="outline" onClick={() => printReportSection("report-print-root")}>Imprimir / PDF</Button>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() =>
+            downloadTextFile(
+              `${report.id}-metrics.csv`,
+              reportMetricsCsv(report, { demo: Boolean(demo), datasetVersion: trial?.datasetVersion }),
+            )
+          }
+        >
+          Exportar CSV
+        </Button>
         <Button asChild variant="outline"><Link href="/app/pulse/discovery">Abrir Discovery</Link></Button>
         {!demo && trial && <Button asChild variant="outline"><Link href={`/app/pulse/trials/${trial.id}`}>Ver execução e revisões</Link></Button>}
       </div>
