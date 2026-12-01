@@ -20,4 +20,6 @@ A referência local `slides_ia_agi` orientou as entradas em sequência, o movime
 
 O deck usa os logos oficiais, as fontes e os tokens CSS da [[Identidade AgentPlace]]. Cobalto identifica elementos da plataforma, lima destaca o Pulse e o estado de erro usa o par semântico de perigo.
 
+A revisão pós-mentoria substituiu o caso de atendimento pela conferência documental do MVP. O deck apresenta 10 acertos em 12 casos sintéticos, abaixo da meta de 90%, e o Pulse recomenda ajustar e retestar. O slide financeiro, o BMC e o [[Modelo Financeiro AgentPlace]] agora usam a mesma cobrança por documento. O guia de ensaio linka a captura do relatório do MVP.
+
 [[MOC Product]] · [[modulo-6-pitch-e-dicas-de-apresentacao-videoaula-1-pitch-deck]]
