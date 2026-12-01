@@ -93,7 +93,7 @@ dd { margin: .3cqw 0 0; font-size: 1.9cqw; font-weight: 700; }
 .metrics b { font-size: 2.5cqw; white-space: nowrap; }
 .time-track { margin: .35cqw 0 .55cqw; height: .52cqw; background: #263e63; border-radius: 2cqw; }
 .time-track i { display: block; width: 100%; height: 100%; border-radius: inherit; background: #88b3ff; }
-.assisted .time-track i { width: 62.5%; background: var(--accent); }
+.assisted .time-track i { width: 7.05%; background: var(--accent); }
 .metrics .error-row { margin-top: .7cqw; padding: .5cqw 1cqw; border-left: .25cqw solid var(--ap-danger); background: var(--ap-danger-surface); color: var(--ap-danger); }
 .decision { min-height: 14cqw; }
 .decision p { font-size: 1.65cqw; }
