@@ -23,7 +23,7 @@ O regulamento soma cinco critérios de até cinco pontos. A nota pode chegar a 2
 
 Abra [os slides no navegador](index.html). Use **← / →** para avançar e voltar, **F** para tela cheia e **N** para ler a fala e o tempo previsto do slide. A transição acompanha a direção da navegação. As etapas entram em sequência e a barra de divisão do pagamento cresce até as proporções indicadas. Use **R** ou **Repetir** para reiniciar a animação do slide atual. No slide 4, isso reinicia a sequência completa da recomendação. O deck respeita a preferência de movimento reduzido do sistema. No slide 4, a captura do relatório e o lote de doze documentos aparecem antes da recomendação. A recomendação entra automaticamente em seguida. A [versão PDF](agentplace-pitch.pdf) inclui essa recomendação na própria página. A [captura do relatório real do MVP com dados sintéticos](assets/captura-relatorio-mvp.webp) é a referência visual para os números do slide 4. Edite `index.html` para ajustar os textos e as notas.
 
-O [roteiro de fala dos oito slides](roteiro-de-fala.md) mira **2min48s**, com 12 segundos de folga até o limite. Cronometre uma passagem completa com o apresentador escolhido. O vídeo deve ser apresentado por estudante e ter o link enviado na plataforma, conforme o art. 20. [Regulamento do Supernova](../../docs/regulation/Regulamento%20Sebrae%20Supernova.pdf)
+O [roteiro de fala](roteiro-de-fala.md) mira **2min48s**, com 12 segundos de folga até o limite. Cronometre uma passagem completa com o apresentador escolhido. O vídeo deve ser apresentado por estudante e ter o link enviado na plataforma, conforme o art. 20. [Regulamento do Supernova](../../docs/regulation/Regulamento%20Sebrae%20Supernova.pdf)
 
 As referências do SiDi orientaram a hierarquia tipográfica, os planos claros e o uso contido do verde. A apresentação de Sistemas Operacionais orientou a navegação por teclado, as notas e a revelação do resultado em cena. O pitch Safe Vision orientou a composição em torno de um elemento visual por slide, com capturas do MVP, fluxo de receita e linha do tempo.
 
@@ -50,3 +50,23 @@ O deck carrega os SVGs, as fontes Geist e os tokens do [brand kit do AgentPlace]
 2. Conferir com a Pessoa 2 os números de teste e capturar o relatório do MVP. Se o teste com usuário ainda estiver pendente, rotular a demonstração como sintética. Para dados observados posteriormente, informar amostra, data, método e se a revisão está incluída.
 3. Replicar no slide, na fala e no BMC qualquer valor de custo, preço ou comissão que a equipe substitua na planilha. Conferir se os cinco critérios acima têm evidência ou próximo teste explícito.
 4. Cronometrar uma gravação completa, revisar áudio e visual, preencher os nove campos do BMC e enviar BMC e link do vídeo na plataforma. Testar acesso e reprodução do link pelo fluxo da plataforma. [Regulamento, arts. 19–25](../../docs/regulation/Regulamento%20Sebrae%20Supernova.pdf)
+
+## Como usar a pesquisa nos slides
+
+O deck e o PDF têm 12 slides. Os slides 9, 10 e 11 tratam de concorrência, diferencial e mercado. Use **A** ou clique em **Apoio** para abrir esse material. Pressione **A** novamente para retornar ao slide do pitch. Na gravação, use **End** ao final do convite no slide 8 para ir direto ao agradecimento no slide 12. A duração-alvo permanece 2min48s.
+
+### Concorrência · A vantagem do Pulse na decisão de compra
+
+A matriz compara a avaliação de um agente no Pulse com fluxos específicos de coleta, compartilhamento ou validação documental publicados pelos fornecedores. **✓** indica capacidade disponível ou documentada. **—** indica função sem verificação. **×** indica capacidade fora do fluxo descrito na fonte do cabeçalho. A linha sobre recomendar contratação ou reteste usa como referência a finalidade descrita em cada fonte. O × em comparação de custo do Bentifiles se refere à validação de legibilidade de imagens. O MVP demonstra as etapas anteriores à compra com dados sintéticos. A equipe informa que o Pulse entrega a revisão após 30 dias. [Pesquisa e fontes por fornecedor](../../docs/pesquisa_Mercado/publico_alvo/pesquisa-mercado-validacao-pulse.md)
+
+### Diferencial · O teste orienta a compra. A revisão mede o resultado.
+
+No teste, o Pulse compara o agente com a rotina atual. No teste sintético, 10 acertos em 12 ficaram abaixo da meta de 90%, então o Pulse recomendou ajustar e retestar. Quando os critérios são atendidos, o gestor decide se contrata. Após 30 dias de uso, a revisão confronta a estimativa com o resultado em qualidade, tempo e custo. A equipe informa a entrega dessa revisão. O resultado de um ciclo com um cliente ainda precisa ser coletado. [Relatório sintético do MVP](assets/captura-relatorio-mvp.webp)
+
+### Mercado · Onde faz sentido começar?
+
+O painel do CFC registrou **107.721 organizações contábeis ativas no Brasil** e **29.933 em São Paulo** na consulta de 30/11/2026. A base dimensiona o setor. O primeiro passo comercial é uma rodada com **12 escritórios para abordar em Campinas e região**, selecionados no diretório do Sescon. Registrem abordados, respondentes, elegíveis, pilotos e compras com o denominador de cada etapa. A pesquisa de campo ainda precisa determinar a parcela do setor com dor e orçamento. [Painel CFC](https://www3.cfc.org.br/spw/crcs/ConselhoRegionalAtivo.aspx) · [Diretório Sescon Campinas](https://sesconcampinas.org.br/regiao-de-campinas/)
+
+**Ficha para cada evidência que entrar nos slides:** recorte e data da coleta, fonte ou método, numerador e denominador, resultado observado e decisão que ele mudou. Para o vídeo, depois da coleta, priorizem um único achado com esse padrão no slide sobre o problema. Cronometrem o trecho substituído para manter o limite.
+
+As marcas de terceiros aparecem no slide de apoio para identificar os produtos comparados. Os logos foram obtidos nas páginas oficiais. Para o vídeo do concurso, observem as regras de conteúdo de terceiros do art. 20. [Regulamento](../../docs/regulation/Regulamento%20Sebrae%20Supernova.pdf)
