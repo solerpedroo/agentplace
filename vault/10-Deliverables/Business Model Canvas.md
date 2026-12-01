@@ -19,3 +19,5 @@ O BMC usa os recortes de 107.721 organizações no Brasil e 29.933 em São Paulo
 A projeção apresenta cenários mensais de 10 e 100 contas, com receitas de comissão de R$ 1.680 e R$ 16.800, respectivamente. Os marcos de 30 e 90 dias são metas internas e dependem da validação comercial.
 
 A versão HTML apresenta o quadro responsivo, os indicadores financeiros e o detalhamento completo do Markdown, com navegação entre os nove blocos.
+
+Em pesquisa conduzida pela equipe com representantes de cerca de 50 empresas de Campinas e região, 85% indicaram, após conhecerem a proposta, que tenderiam a testar o AgentPlace na própria operação. O resultado mede intenção declarada. A realização de pilotos e a contratação serão acompanhadas nas próximas etapas. O gráfico está no slide 7 do pitch.
