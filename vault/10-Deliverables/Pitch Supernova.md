@@ -22,4 +22,8 @@ O deck usa os logos oficiais, as fontes e os tokens CSS da [[Identidade AgentPla
 
 A revisão pós-mentoria substituiu o caso de atendimento pela conferência documental do MVP. O deck apresenta 10 acertos em 12 casos sintéticos, abaixo da meta de 90%, e o Pulse recomenda ajustar e retestar. O slide financeiro, o BMC e o [[Modelo Financeiro AgentPlace]] agora usam a mesma cobrança por documento. O guia de ensaio linka a captura do relatório do MVP.
 
+A referência Safe Vision orientou a revisão visual. A apresentação usa um recibo ilustrado, fluxos, capturas do catálogo e do relatório, uma barra de repasse e uma linha do tempo. Os detalhes ficam no roteiro e nas notas. O diagnóstico do slide 4 conserva a entrada automática da recomendação após a leitura do lote de 12 documentos.
+
+O acabamento editorial atual usa fundo de papel, azul em áreas de destaque e capturas reais no lugar dos fundos fotográficos. A abertura mostra as duas classificações em sequência, e a linha do tempo e a barra financeira são animadas. A recomendação do Pulse continua entrando após os erros do lote.
+
 [[MOC Product]] · [[modulo-6-pitch-e-dicas-de-apresentacao-videoaula-1-pitch-deck]]
