@@ -56,7 +56,7 @@
 
 ## Slide 13 · Agradecimento · 2:54–2:58
 
-> Agradecemos ao Sebrae Supernova e à banca pela atenção.
+> Agradecemos ao Sebrae Supernova e à banca pela atenção. Escaneiem o QR ou abram o link para testar o AgentPlace ao vivo.
 
 ## Ensaio
 

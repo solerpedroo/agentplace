@@ -1,6 +1,7 @@
 ---
 tags: [deliverables, supernova, pitch]
 created: 2026-11-30
+updated: 2026-12-02
 status: active
 ---
 
@@ -49,3 +50,5 @@ As capturas do release candidate mostram o marketplace atual no slide 3 e o rela
 Em pesquisa conduzida pela equipe com representantes de cerca de 50 empresas de Campinas e região, 85% indicaram, após conhecerem a proposta, que tenderiam a testar o AgentPlace na própria operação. O resultado mede intenção declarada. A realização de pilotos e a contratação serão acompanhadas nas próximas etapas. O slide 7 do pitch destaca os 85% em um gráfico de rosca em cobalto sobre o fundo claro do deck, com o recorte regional e o tamanho da amostra ao lado. No deck interativo, a rosca é preenchida até 85% na entrada e pode ser repetida com R.
 
 O slide 3 demonstra o MVP populado com agentes e dados sintéticos no [vídeo gravado da interface](../../deliverables/pitch/assets/demo-plataforma.webm). O slide 4 explica o relatório de referência e o slide 11 abre a discussão sobre acompanhamento. O slide 7 mostra processos manuais e repetitivos como dor em foco e serviços contábeis como segmento documentado. O slide 10 tem mais espaço entre tabela, legenda e fontes.
+
+O slide 13 de agradecimento inclui QR code da plataforma publicada (`https://web-eight-puce-72.vercel.app`), CTA de uma linha (“Escaneie e teste o AgentPlace ao vivo.”) e o URL legível abaixo. [Captura do slide](../../deliverables/pitch/assets/captura-agradecimento-qr.png) · [QR SVG](../../deliverables/pitch/assets/plataforma-qr.svg)
