@@ -10,7 +10,7 @@
 4. **Alcance de mercado.** Atendimento, finanças, software e serviços profissionais mostram usos possíveis. A evidência mais forte de escala seria repetir o teste em um segundo cliente com a mesma tarefa. Estimar alcance pelo número de contas que o canal consegue abordar e pelas taxas de teste e compra. O cenário do BMC de 40 contatos, 10 diagnósticos e 2 compras serve para planejar uma rodada, com conversões ainda hipotéticas.
 5. **Viabilidade técnica.** O deck reproduz os números calculados pelo MVP para doze documentos sintéticos. A validação seguinte usa um lote de casos sintéticos, respostas de referência definidas pelo operador, tempo de revisão e erros críticos registrados. Em seguida, apresentar a recomendação a um comprador e documentar a decisão. Em um teste com dados reais, delimitar o acesso e a autorização antes de coletar a amostra.
 
-O regulamento soma cinco critérios de até cinco pontos. A nota pode chegar a 26 com o ponto adicional previsto para professor orientador integrante da equipe. Inovação é o primeiro critério de desempenho no desempate após a presença de orientador. [Regulamento, arts. 22–25](../../docs/regulation/Regulamento%20Sebrae%20Supernova.pdf)
+O regulamento soma cinco critérios de até cinco pontos. A nota pode chegar a 26 com o ponto adicional previsto para professor orientador integrante da equipe. Inovação é o primeiro critério de desempenho no desempate após a presença de orientador. [Regulamento, arts. 22–25](../../docs/regulation/Regulamento-Sebrae-Supernova-2026-Capitulos-Selecionados.md)
 
 ## O que produzir antes de gravar
 
@@ -23,7 +23,7 @@ O regulamento soma cinco critérios de até cinco pontos. A nota pode chegar a 2
 
 Abra [os slides no navegador](index.html). Use **← / →** para avançar e voltar, **F** para tela cheia e **N** para ler a fala e o tempo previsto do slide. A transição acompanha a direção da navegação. As etapas entram em sequência e a barra de divisão do pagamento cresce até as proporções indicadas. Use **R** ou **Repetir** para reiniciar a animação do slide atual. No slide 4, isso reinicia a sequência completa da recomendação. O deck respeita a preferência de movimento reduzido do sistema. No slide 4, a captura do relatório e o lote de doze documentos aparecem antes da recomendação. A recomendação entra automaticamente em seguida. A [versão PDF](agentplace-pitch.pdf) inclui essa recomendação na própria página. A [captura do relatório real do MVP com dados sintéticos](assets/captura-relatorio-mvp.webp) é a referência visual para os números do slide 4. Edite `index.html` para ajustar os textos e as notas.
 
-O [roteiro de fala](roteiro-de-fala.md) mira **2min58s**, com 2 segundos de folga até o limite. Cronometre uma passagem completa com o apresentador escolhido. O vídeo deve ser apresentado por estudante e ter o link enviado na plataforma, conforme o art. 20. [Regulamento do Supernova](../../docs/regulation/Regulamento%20Sebrae%20Supernova.pdf)
+O [roteiro de fala](roteiro-de-fala.md) mira **2min58s**, com 2 segundos de folga até o limite. Cronometre uma passagem completa com o apresentador escolhido. O vídeo deve ser apresentado por estudante e ter o link enviado na plataforma, conforme o art. 20. [Regulamento do Supernova](../../docs/regulation/Regulamento-Sebrae-Supernova-2026-Capitulos-Selecionados.md)
 
 As referências do SiDi orientaram a hierarquia tipográfica, os planos claros e o uso contido do verde. A apresentação de Sistemas Operacionais orientou a navegação por teclado, as notas e a revelação do resultado em cena. O pitch Safe Vision orientou a composição em torno de um elemento visual por slide, com capturas do MVP, fluxo de receita e linha do tempo.
 
@@ -56,7 +56,7 @@ O deck carrega os SVGs, as fontes Geist e os tokens do [brand kit do AgentPlace]
 | **6 · Proteção de dados** | Slide 7 informa o uso de dados fictícios na demo, a revisão humana e o tratamento proposto para um piloto. O BMC descreve responsabilidades, acesso, segurança, retenção e descarte. | Registrar os papéis e a base legal aplicável, testar isolamento e descarte antes de receber arquivos reais. |
 | **7 · Apresentação** | O deck mantém 13 slides claros e visuais, dados com fontes, roteiro sincronizado e versão PDF. O atalho End fecha o pitch após o slide 9. | Cronometrar com o apresentador, revisar áudio e permissões e testar a reprodução do vídeo na plataforma. |
 
-**Ordem de ensaio.** Apresente os slides 1–8 e pressione **End** para o agradecimento. Use os slides 9–11 como material de apoio. Para o vídeo oficial, o art. 20, §2º, restringe conteúdo de terceiros e observações depreciativas. Mantenha a matriz com marcas de terceiros no deck de apoio da equipe. Antes de gravar, revise a composição do vídeo e os direitos dos materiais incorporados. [Regulamento, arts. 20–21](../../docs/regulation/Regulamento%20Sebrae%20Supernova.pdf)
+**Ordem de ensaio.** Apresente os slides 1–9 e pressione **End** para o agradecimento. Use os slides 10–12 como material de apoio. Para o vídeo oficial, o art. 20, §2º, restringe conteúdo de terceiros e observações depreciativas. Mantenha a matriz com marcas de terceiros no deck de apoio da equipe. Antes de gravar, revise a composição do vídeo e os direitos dos materiais incorporados. [Regulamento, arts. 20–21](../../docs/regulation/Regulamento-Sebrae-Supernova-2026-Capitulos-Selecionados.md)
 
 **Conta da simulação no slide 4.** Para 2.000 documentos por mês, o relatório mostra custo econômico mensal estimado de R$ 20.000 na rotina atual e R$ 4.690 na operação assistida. O resultado mensal projetado é de R$ 10.435 e considera converter 70% da capacidade liberada em valor financeiro. A economia realizada será medida em operação. [Caso do MVP](../../apps/web/src/lib/fixtures/demo-evaluation.ts) · [Captura do relatório](assets/captura-relatorio-mvp.webp)
 
@@ -65,7 +65,7 @@ O deck carrega os SVGs, as fontes Geist e os tokens do [brand kit do AgentPlace]
 1. Fazer a passagem com a Pessoa 1 para inserir uma evidência anonimizada do problema, uma alternativa realmente usada e a fonte do mercado inicial. Conferir recorte, data e abrangência.
 2. Conferir com a Pessoa 2 os números de teste e capturar o relatório do MVP. Se o teste com usuário ainda estiver pendente, rotular a demonstração como sintética. Para dados observados posteriormente, informar amostra, data, método e se a revisão está incluída.
 3. Replicar no slide, na fala e no BMC qualquer valor de custo, preço ou comissão que a equipe substitua na planilha. Conferir se os cinco critérios acima têm evidência ou próximo teste explícito.
-4. Cronometrar uma gravação completa, revisar áudio e visual, preencher os nove campos do BMC e enviar BMC e link do vídeo na plataforma. Testar acesso e reprodução do link pelo fluxo da plataforma. [Regulamento, arts. 19–25](../../docs/regulation/Regulamento%20Sebrae%20Supernova.pdf)
+4. Cronometrar uma gravação completa, revisar áudio e visual, preencher os nove campos do BMC e enviar BMC e link do vídeo na plataforma. Testar acesso e reprodução do link pelo fluxo da plataforma. [Regulamento, arts. 20–25](../../docs/regulation/Regulamento-Sebrae-Supernova-2026-Capitulos-Selecionados.md)
 
 ## Como usar a pesquisa nos slides
 
@@ -85,4 +85,6 @@ O painel do CFC registrou **107.721 organizações contábeis ativas no Brasil**
 
 **Ficha para cada evidência que entrar nos slides:** recorte e data da coleta, fonte ou método, numerador e denominador, resultado observado e decisão que ele mudou. Para o vídeo, depois da coleta, priorizem um único achado com esse padrão no slide sobre o problema. Cronometrem o trecho substituído para manter o limite.
 
-As marcas de terceiros aparecem no slide de apoio para identificar os produtos comparados. Os logos foram obtidos nas páginas oficiais. Para o vídeo do concurso, observem as regras de conteúdo de terceiros do art. 20. [Regulamento](../../docs/regulation/Regulamento%20Sebrae%20Supernova.pdf)
+As marcas de terceiros aparecem no slide de apoio para identificar os produtos comparados. Os logos foram obtidos nas páginas oficiais. Para o vídeo do concurso, observem as regras de conteúdo de terceiros do art. 20. [Regulamento](../../docs/regulation/Regulamento-Sebrae-Supernova-2026-Capitulos-Selecionados.md)
+
+O slide 3 é o ponto principal para demonstrar a plataforma. Na versão interativa, o vídeo mostra catálogo, diagnóstico, execução do teste, revisão e relatório com dados sintéticos. No slide 4, explique o resultado do relatório de referência. O slide 11 aprofunda o acompanhamento após a adoção.
