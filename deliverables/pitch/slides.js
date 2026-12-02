@@ -40,6 +40,11 @@ function playScene(slide) {
   // Flush the class change so an explicit replay restarts the CSS animations.
   void slide.offsetWidth;
   slide.classList.add("scene-playing");
+  const video = slide.querySelector(".pitch-demo");
+  if (video) {
+    video.currentTime = 0;
+    if (!reduceMotion.matches) video.play().catch(() => {});
+  }
 }
 
 function replayCurrentScene() {
@@ -54,7 +59,10 @@ function showSlide(index) {
     const isCurrent = position === current;
     slide.classList.toggle("active", isCurrent);
     slide.inert = !isCurrent;
-    if (!isCurrent) slide.classList.remove("scene-playing");
+    if (!isCurrent) {
+      slide.classList.remove("scene-playing");
+      slide.querySelector(".pitch-demo")?.pause();
+    }
   });
   if (previousIndex !== current) {
     if (previousIndex >= 0) {
@@ -115,6 +123,7 @@ window.addEventListener("keydown", (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
   const key = event.key.toLowerCase();
   if (speaker.open && key !== "n") return;
+  if (event.target instanceof HTMLVideoElement && [" ", "arrowleft", "arrowright"].includes(key)) return;
   if (event.target instanceof HTMLButtonElement && ["enter", " "].includes(key)) return;
   const navigation = { arrowright: current + 1, arrowleft: current - 1, pagedown: current + 1, pageup: current - 1, home: 0, end: slides.length - 1, " ": current + 1 };
   if (Object.hasOwn(navigation, key)) {
