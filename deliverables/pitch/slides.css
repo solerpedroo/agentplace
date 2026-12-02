@@ -370,7 +370,7 @@ nav { z-index: 3; }
 .comparison-matrix thead img { display: block; height: 3.25cqw; max-width: 9.9cqw; object-fit: contain; margin: 0 auto; }
 .comparison-matrix tbody tr:nth-child(even) { background: #e6edf685; }
 .comparison-matrix tbody th { font-weight: 645; }
-.comparison-matrix tbody td { height: 4.1cqw; text-align: center; }
+.comparison-matrix tbody td { height: 4.5cqw; text-align: center; }
 .comparison-matrix tbody .competitive-edge { background: #e5edfb; }
 .competitive-edge th { color: var(--blue); }
 .competitive-edge td:nth-child(2) { background: #c3d9f6; }
@@ -383,10 +383,10 @@ nav { z-index: 3; }
 .matrix-mark.yes { background: var(--blue); color: white; }
 .matrix-mark.unknown { background: #e1e6ee; color: #43566f; }
 .matrix-mark.no { background: #a82b3c; color: #fff; }
-.matrix-legend { display: flex; flex-wrap: wrap; gap: .65cqw 1.2cqw; margin: 1cqw 0 0; padding: 0; list-style: none; }
+.matrix-legend { display: flex; flex-wrap: wrap; gap: .75cqw 2cqw; margin: 1.9cqw 0 0; padding: 0; list-style: none; }
 .matrix-legend li { display: flex; align-items: center; gap: .4cqw; font-size: 1.08cqw; color: var(--slate); }
 .matrix-legend .matrix-mark { width: 1.43cqw; height: 1.17cqw; font-size: .95cqw; }
-.competition .appendix-source { margin-top: .75cqw; }
+.competition .appendix-source { margin-top: 1.35cqw; }
 .research-evidence { margin: 1.2cqw 0 0; }
 .research-evidence b { color: var(--blue); font-size: 2.55cqw; }
 .research-reference { margin-top: .5cqw; text-align: center; }
@@ -594,3 +594,31 @@ nav { z-index: 3; }
     animation: survey-fill 1s .16s cubic-bezier(.2,.7,.25,1) both;
   }
 }
+
+
+.demo-frame video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--ap-navy);
+}
+
+.demo-frame .demo-print { display: none; }
+
+@media print {
+  .demo-frame video { display: none; }
+  .demo-frame .demo-print { display: block; }
+}
+
+.survey-pain {
+  display: grid;
+  gap: .3cqw;
+  margin-top: 1.55cqw;
+  color: var(--ink);
+  font-size: 1.55cqw;
+}
+
+.survey-pain strong { color: var(--blue); font-size: 1.15cqw; }
+.survey-sector { margin-top: .65cqw; color: var(--slate); font-size: 1.15cqw; }
+.survey-copy .survey-source { margin-top: 1.25cqw; }
