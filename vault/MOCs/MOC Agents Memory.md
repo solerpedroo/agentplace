@@ -28,6 +28,7 @@ status: active
 ## Coleções
 
 - Sessions → `04-Agents-Memory/sessions/`
+  - [[2026-12-02-pitch-qr-agradecimento]] — QR + CTA no slide 13 do pitch
   - [[2026-11-30-frontend-demo-first-contact]] — demo guiada + coach first-contact
   - [[2026-11-30-frontend-brand-kit]] — brand kit oficial em `apps/web`
 - Learnings → `04-Agents-Memory/learnings/`
