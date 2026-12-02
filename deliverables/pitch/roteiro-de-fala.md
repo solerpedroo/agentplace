@@ -16,9 +16,9 @@
 
 ## Slide 3 · Marketplace e Pulse · 0:41–1:02
 
-**Em cena.** Mostre primeiro a captura do catálogo. Passe do fornecedor ao comprador à medida que as etapas aparecem. Dê ênfase a “produto do AgentPlace” para deixar clara a origem do Pulse.
+**Em cena.** Acompanhe a gravação do slide 3 desde o catálogo até o relatório. Pressione R para reiniciar o vídeo. No slide 4, destaque os números do relatório de referência com 12 casos.
 
-> Fornecedores publicam agentes com tarefa, preço e integrações. O Pulse, produto do AgentPlace, compara um agente por vez com a rotina atual. A demo guiada apresenta catálogo, teste e relatório. O gestor decide se compra. Com a contratação, o Pulse revê os resultados após trinta dias de uso.
+> O catálogo reúne agentes de vários fornecedores. Nesta demonstração, abrimos o Pulse, carregamos uma rotina de exemplo e executamos um teste supervisionado. Depois de revisar as classificações, vemos o relatório que ajuda o gestor a decidir se vale a pena contratar.
 
 ## Slide 4 · Menor custo. Meta atingida. · 1:02–1:24
 
